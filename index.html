@@ -390,82 +390,89 @@ button.save.demo:hover{background:#ffd357}
 .sh h2{font-size:1.75rem;font-weight:800;letter-spacing:-.04em;line-height:1.2}
 .sh h2 span{margin-left:.7rem;font-weight:500;color:var(--slate);font-size:.72em;letter-spacing:-.02em}
 .sa{display:flex;align-items:center;gap:.45rem}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.86fr);background:var(--basalt);color:#fff;border-radius:.9rem;padding:1rem .3rem;flex:none;--fc:#fff}
-.kp{min-width:0;padding:0 1rem}
-.kr{border-right:1px solid var(--basalt-3);display:grid;grid-template-columns:minmax(0,1fr) minmax(6.7rem,max-content);grid-template-rows:auto minmax(0,1fr) auto;column-gap:.9rem;row-gap:.35rem;align-items:center}
-.kp>p{grid-column:1/-1;font-size:1.12rem;font-weight:700;white-space:nowrap}
-.kp>p small{margin-left:.5rem;font-size:.82em;font-weight:500;color:var(--on-b)}
-.rw{position:relative;display:grid;place-items:center;container-type:inline-size}
-.rg{display:block;width:100%;max-width:24vh}
-.rg path{fill:none;stroke-width:15;stroke-linecap:round}
-.rg .seg path{stroke-linecap:butt}
+/* 위: 지역 전체 (어두운 판) */
+.hero{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:.6rem;background:var(--basalt);color:#fff;border-radius:.9rem;padding:1.1rem 1.2rem .2rem;--fc:#fff}
+.hrs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.hk{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;text-align:center}
+.hr{position:relative;flex:1;min-height:0;width:100%;container-type:size;display:grid;place-items:center;margin-bottom:.45rem}
+.rg{position:absolute;inset:0;width:100%;height:100%}
+.rg circle{fill:none;stroke-width:21}
 .rg .gt0{stroke:var(--basalt-3)}
-.rg .gv{stroke:var(--td)}
-.rg .ge{stroke:color-mix(in srgb,var(--td) 42%,var(--basalt))}
+.rg .gv{stroke:#fff}
+.rg .ge{stroke:#66757b}
 .ready .rg .gv,.ready .rg .ge{animation:sweep .9s cubic-bezier(.25,.8,.25,1) backwards}
 @keyframes sweep{from{stroke-dasharray:0 200}}
-.kp .v{display:flex;align-items:baseline;gap:.2rem;line-height:1;white-space:nowrap}
-.kp .v b{font-size:2.9rem;font-weight:800;letter-spacing:-.055em}
-.kp .v i{font-size:1.15rem;font-weight:600;color:#d5dedf}
-.rw .v{position:absolute}
-.rw .v:has(b+i):not(:has(i:empty)){gap:.15rem}
-.kr ul{display:grid;gap:.1rem}
-.kr li button{display:flex;align-items:center;gap:.45rem;width:100%;border:0;background:none;padding:.22rem .3rem;border-radius:.4rem;text-align:left;white-space:nowrap}
-.kr li button:hover{background:rgba(255,255,255,.1)}
-.kr li i{width:.7rem;height:.7rem;border-radius:50%;background:var(--td);flex:none}
-.kr li span{font-size:1rem;color:#d5dedf;font-weight:500}
-.kr li b{margin-left:auto;font-size:1.42rem;font-weight:800;letter-spacing:-.04em;line-height:1.15}
-.kr li b small{font-size:.68em;font-weight:600;color:#d5dedf;margin-left:.08em}
-.kr li b.nil{font-size:.95rem}
-.kp .ft{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 .8rem;font-size:.95rem;color:var(--on-b);line-height:1.4;min-height:1.4em}
-.ek{display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;border-radius:.2rem;background:rgba(255,255,255,.42);vertical-align:-.08em}
-.kp .df.up{color:#8fe0c4}.kp .df.dn{color:#ffc0a0}
-.ko{display:grid;grid-template-rows:1fr 1fr;gap:.7rem}
-.ko .kp{display:flex;flex-direction:column;justify-content:center;gap:.3rem}
-.ko .kp+.kp{border-top:1px solid var(--basalt-3);padding-top:.7rem;margin:0}
-.ko .v b{font-size:2.6rem}
-.ko .bar{height:.5rem}
-.sst{display:flex;gap:.45rem;flex:none}
-.ss{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.25rem .5rem;background:var(--paper);border-radius:.7rem;padding:.5rem .95rem .6rem}
-.ss>span:first-child{font-size:1rem;font-weight:600;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ss b{font-size:1.65rem;font-weight:800;letter-spacing:-.04em;line-height:1}
-.ss div i{font-size:.95rem;font-weight:500;color:var(--slate);margin-left:.1rem}
-.sk{grid-column:1/-1;display:flex;gap:2px;height:.4rem;border-radius:99px;background:var(--line2);overflow:hidden}
-.sk i{background:var(--tc)}
-.sb2{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:.6rem}
-.zones{background:var(--paper);border-radius:.9rem;padding:.9rem 1.1rem 1rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;min-height:0}
-.zg{display:grid;column-gap:.3rem;position:relative;flex:none}
-.zg.bars{flex:1.15;min-height:3.6rem}
-.zg.bars+.zg.bars{flex:1}
-.zones h3{grid-column:1;grid-row:1/3;font-size:1.25rem;font-weight:800;align-self:center}
-.zt{grid-row:1;display:flex;align-items:baseline;gap:.5rem;justify-content:center;border:0;border-bottom:3px solid var(--tc);border-radius:.4rem .4rem 0 0;background:none;padding:.1rem 0 .25rem;white-space:nowrap;--fc:var(--tc)}
+.hc{position:relative;max-width:78cqmin}
+.hc h3{max-width:64cqmin;margin:auto;font-size:9.6cqmin;font-weight:600;color:#d5dedf;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc .v{display:flex;align-items:baseline;justify-content:center;gap:.6cqmin;line-height:1;white-space:nowrap}
+.hc .v b{font-size:35cqmin;font-weight:800;letter-spacing:-.055em}
+.hc .v.w3 b{font-size:29cqmin}
+.hc .v i{font-size:14cqmin;font-weight:700;color:#d5dedf}
+.hm{font-size:1.15rem;font-weight:500;color:#d5dedf;line-height:1.3;white-space:nowrap}
+.hm b{font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:-.03em}
+.hk .ft{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .8rem;font-size:1rem;color:var(--on-b);line-height:1.4;min-height:1.4em}
+.ek{display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;border-radius:.2rem;background:#66757b;vertical-align:-.08em}
+.hk .df.up{color:#8fe0c4}.hk .df.dn{color:#ffc0a0}
+.sst{display:flex;flex:none;border-top:1px solid var(--basalt-3)}
+.ss{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.2rem .6rem;padding:.55rem 1rem .75rem}
+.ss+.ss{border-left:1px solid var(--basalt-3)}
+.ss>span:first-child{font-size:1rem;font-weight:500;color:#d5dedf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss>div{white-space:nowrap}
+.ss b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ss div i{font-size:.95rem;font-weight:500;color:#d5dedf;margin-left:.1rem}
+.sk{grid-column:1/-1;display:flex;gap:2px;height:.36rem;border-radius:99px;background:var(--basalt-3);overflow:hidden}
+.sk i{background:var(--td,#fff)}
+/* 아래: 팀별 (팀 색) */
+.tsh{flex:none;display:flex;align-items:baseline;justify-content:space-between;padding:.1rem .3rem 0;line-height:1.3}
+.tsh h3{font-size:1.25rem;font-weight:800;letter-spacing:-.03em}
+.tsh span{display:inline-flex;align-items:center;gap:.45rem;font-size:.95rem;color:var(--slate)}
+.tsh i{width:3px;height:1.1rem;background:var(--ink);border-radius:2px}
+.tcs{flex:1.36 1 0;min-height:0;display:grid;grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:.6rem}
+.tcs.memo{grid-template-columns:repeat(var(--t),minmax(0,1fr)) minmax(0,.72fr)}
+.tcs.far{grid-template-columns:repeat(var(--t),minmax(0,1fr)) minmax(0,1.08fr)}
+.tcd{background:var(--paper);border-radius:.9rem;border-top:.35rem solid var(--tc);padding:.55rem 1.1rem .9rem;display:flex;flex-direction:column;gap:.5rem;min-width:0;min-height:0}
+.zt{display:flex;align-items:baseline;gap:.55rem;border:0;background:none;border-radius:.4rem;padding:.1rem .3rem;margin:0 -.3rem;white-space:nowrap;text-align:left;--fc:var(--tc)}
 .zt:hover{background:color-mix(in srgb,var(--tc) 9%,#fff)}
-.zt b{font-size:1.25rem;font-weight:800;color:var(--tc)}
-.zt span{font-size:1rem;font-weight:600;color:var(--slate)}
-.zh2{grid-row:2;text-align:center;line-height:1.2;padding-top:.3rem;min-width:0}
-.zh2 b{display:block;font-size:1.15rem;font-weight:800}
-.zh2 b span{font-size:.76em;font-weight:600;color:var(--slate)}
+.zt b{font-size:1.5rem;font-weight:800;color:var(--tc);letter-spacing:-.03em;line-height:1.3}
+.zt span{font-size:1.08rem;font-weight:600;color:var(--slate)}
+.zt em{font-size:.9rem;font-weight:600;color:var(--mute)}
+.zt .ic{margin-left:auto;align-self:center;color:var(--tc)}
+.tbs{display:grid;gap:.28rem;flex:none}
+.tb{display:grid;grid-template-columns:4.4rem minmax(0,1fr) 4.5rem 4.6rem;align-items:center;gap:.6rem}
+.tbn{font-size:1.08rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk3{position:relative;height:1.35rem;border-radius:.3rem;background:color-mix(in srgb,var(--tc) 13%,#fff)}
+.tk3 i{display:block;height:100%;border-radius:.3rem;background:var(--tc)}
+.tk3 em{position:absolute;top:-.2rem;bottom:-.2rem;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1.5px #fff}
+.tb b{font-size:1.75rem;font-weight:800;letter-spacing:-.045em;line-height:1.15;text-align:right;white-space:nowrap}
+.tb b small{font-size:.6em;font-weight:700;color:var(--slate);margin-left:.05em}
+.tf{font-size:.98rem;font-weight:500;color:var(--slate);white-space:nowrap}
+.ready .tk3 i{animation:growx .7s cubic-bezier(.25,.8,.25,1) backwards}
+@keyframes growx{from{width:0}}
+.zz{flex:1;min-height:0;display:grid;grid-template-columns:4.7rem repeat(var(--n),minmax(0,1fr));grid-template-rows:auto minmax(3.4rem,1fr);grid-auto-rows:auto;gap:.28rem .35rem;border-top:1px solid var(--line2);padding-top:.45rem}
+.zh2{text-align:center;line-height:1.2;min-width:0}
+.zh2 b{display:block;font-size:1.1rem;font-weight:800}
+.zh2 b span{font-size:.78em;font-weight:600;color:var(--slate)}
 .zh2 small{font-size:.88rem;color:var(--mute);white-space:nowrap}
-.zl{grid-column:1;grid-row:1;align-self:center;line-height:1.25;padding-right:.4rem;min-width:0}
-.zl b{display:block;font-size:1.08rem;font-weight:700;overflow-wrap:anywhere}
-.zl small{font-size:.92rem;color:var(--slate);font-weight:600}
-.zb{grid-row:1;display:grid;padding-top:1.7rem;min-width:0}
-.zb>span{position:relative;display:block;border-radius:.35rem .35rem 0 0;background:linear-gradient(to top,var(--tint),var(--tint))}
-.zb i{position:absolute;left:0;right:0;bottom:0;border-radius:.35rem .35rem 0 0;background:var(--tc);transition:height .4s cubic-bezier(.2,.8,.2,1)}
-.zb b.tp{background:none}
-.zb b{white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);padding:0 .3rem;background:var(--tint);border-radius:.3rem;font-size:1.32rem;font-weight:800;letter-spacing:-.04em;line-height:1.7rem;z-index:2}
+.zl{align-self:center;font-size:1rem;font-weight:600;line-height:1.15;min-width:0}
+.zl.ky{display:grid;gap:.35rem;align-self:end;padding-bottom:.2rem;font-size:.98rem}
+.ky span{display:flex;align-items:center;gap:.35rem;white-space:nowrap}
+.ky i{width:.85rem;height:.85rem;border-radius:.2rem;background:var(--tc);flex:none}
+.ky i.v,.zb.v i{background:color-mix(in srgb,var(--tc) 42%,#fff)}
+.zp{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding-top:1.5rem;min-width:0;border-bottom:1.5px solid #a9b5b8}
+.zb{position:relative;min-width:0}
+.zb i[style='height:0%']{display:none}
+.zb i{position:absolute;left:0;right:0;bottom:0;border-radius:.3rem .3rem 0 0;background:var(--tc);transition:height .4s cubic-bezier(.2,.8,.2,1)}
+.zb b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.2rem;font-weight:800;letter-spacing:-.05em;line-height:1.5rem}
+.zb.v b{color:var(--slate)}
 .ready .zb i{animation:grow .7s cubic-bezier(.25,.8,.25,1) backwards}
 @keyframes grow{from{height:0}}
-.av{grid-row:1;grid-column:2/-1;padding-top:1.7rem;display:grid;pointer-events:none;z-index:1;margin:0 -.3rem}
-.av span{position:relative}
-.av i{position:absolute;left:0;right:0;border-top:2px dashed #1720249c}
-.zn{grid-row:1;align-self:center;display:grid;place-items:center;height:2rem;border-radius:.35rem;background:var(--tint);color:#7d8a8e;font-weight:500;font-size:1.05rem}
-.zn.on{background:color-mix(in srgb,var(--tc) 20%,#fff);color:var(--ink);font-weight:800;font-size:1.25rem}
-.hi .zn.on{background:var(--tc);color:#fff}
+.zn{align-self:center;display:grid;place-items:center;height:1.75rem;border-radius:.35rem;background:var(--tint);color:#7d8a8e;font-weight:500;font-size:1.02rem}
+.zn.on{background:color-mix(in srgb,var(--tc) 20%,#fff);color:var(--ink);font-weight:800;font-size:1.15rem}
+.zn.hi.on{background:var(--tc);color:#fff}
 .zn.yes{background:color-mix(in srgb,var(--tc) 20%,#fff);color:var(--tc);font-weight:800}
-.zn.yes .ic{stroke-width:3.4;font-size:1.15rem}
+.zn.yes .ic{stroke-width:3.4;font-size:1.1rem}
 .zn.no{background:#f6e3e1;color:var(--bad);font-weight:800}
-.sc{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.6rem;min-height:0}
+.tcs .nts li{grid-template-columns:minmax(0,1fr);gap:0;padding:.35rem 0}
 .tw{flex:none;background:var(--paper);border-radius:.8rem;padding:.4rem .8rem .5rem;overflow-x:auto}
 .sumwrap .tw{flex:1.6 1 auto}
 table.all{width:100%;border-collapse:separate;border-spacing:3px 2px;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:1.12rem}
@@ -843,36 +850,23 @@ dialog:focus{outline:none}
   .all th,.all td{height:2.1rem}
   .sh{flex-direction:column;align-items:flex-start;gap:.5rem}
   .sa{flex-wrap:wrap}
-  .sumwrap .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem 0;padding:1.1rem .1rem}
-  .kp{padding:0 .9rem}
-  .kr:nth-child(even){border-right:0}
-  .kr{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start;row-gap:.5rem}
-  .rg{max-width:9rem;margin:auto}
-  .kp .v b{font-size:2.2rem}.kp .v i{font-size:1rem}
-  .kr li b{font-size:1.15rem}
-  .kr li button{padding:.28rem .1rem}
-  .kp>p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;line-height:1.25}
-  .kp>p small{margin-left:0;white-space:nowrap}
-  .ko{grid-column:1/-1;grid-template:none;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--basalt-3);padding-top:1.1rem}
-  .ko .kp{justify-content:flex-start}
-  .ko .kp+.kp{border-top:0;border-left:1px solid var(--basalt-3);padding-top:0}
+  .hero{flex:none;padding:1.2rem .8rem .2rem;gap:1rem}
+  .hrs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem .8rem}
+  .hr{flex:none;aspect-ratio:1;max-width:11rem;margin-bottom:.6rem}
+  .hm{font-size:1rem}.hm b{font-size:1.3rem}
+  .hk .ft{font-size:.92rem;gap:0 .6rem}
   .sst{display:grid;grid-template-columns:1fr 1fr}
-  .ss:last-child:nth-child(odd){grid-column:1/-1}
+  .ss{padding:.6rem .5rem .7rem}
+  .ss+.ss{border-left:0}
+  .ss:nth-child(even){border-left:1px solid var(--basalt-3)}
+  .ss:nth-child(n+3){border-top:1px solid var(--basalt-3)}
+  .ss.op2{grid-column:1/-1;border-left:0}
   .ss b{font-size:1.4rem}
-  .sb2{display:flex;flex-direction:column}
-  .zones{--lab:0px;--tgap:.45rem;padding:.9rem .7rem 1rem;gap:.7rem}
-  .zg{column-gap:.16rem}
-  .zones h3{display:none}
-  .zh2 small,.zh2 b span{display:none}
-  .zt span{display:none}
-  .zl{grid-column:1/-1;display:flex;align-items:baseline;gap:.5rem;padding:0 0 .25rem}
-  .zl b{display:inline}
-  .zb,.av,.zn{grid-row:2}
-  .zg.bars,.zg.bars+.zg.bars{flex:none;grid-template-rows:auto 7.6rem}
-  .zb b{font-size:.98rem;letter-spacing:-.06em}
-  .zn{height:1.9rem;font-size:.95rem}.zn.on{font-size:1.05rem}
-  .meet .zn{font-size:.86rem;letter-spacing:-.06em}
-  .sc{display:flex;flex-direction:column}
+  .tcs,.tcs.memo,.tcs.far{flex:none;grid-template-columns:minmax(0,1fr)}
+  .tcd{padding:.6rem .9rem 1rem;gap:.7rem}
+  .tb{grid-template-columns:4rem minmax(0,1fr) 3.9rem 4.2rem;gap:.45rem}
+  .tbn{font-size:1rem}.tb b{font-size:1.5rem}
+  .zz{grid-template-rows:auto 8rem;grid-template-columns:4.2rem repeat(var(--n),minmax(0,1fr))}
   .tw{padding:.4rem;-webkit-overflow-scrolling:touch}
   table.all{min-width:52rem}
   .all tr>:first-child{position:sticky;left:0;background:var(--paper);z-index:1;width:7rem;border-radius:0}
@@ -966,18 +960,23 @@ dialog:focus{outline:none}
   .evn dl{gap:.6rem 1rem}.evn dd b{font-size:1.7rem}.evn .bar{margin:.8rem 0 1rem}
   .ev{padding-top:1rem}
   .slab.lite{height:3.2rem}
-  .kpis{padding:.65rem .2rem}
-  .kr{row-gap:.1rem}
-  .kp .ft{font-size:.88rem;gap:0 .6rem}
+  .hero{flex-grow:1.08;padding:.7rem 1rem .1rem;gap:.35rem}
+  .tcs{flex-grow:1.24}
+  .hr{margin-bottom:.25rem}
+  .hm{font-size:1.02rem;line-height:1.2}.hm b{font-size:1.3rem}
+  .hk .ft{font-size:.92rem;line-height:1.3}
+  .ss{padding:.35rem .8rem .5rem}.ss b{font-size:1.4rem}
+  .tsh h3{font-size:1.08rem}.tsh{line-height:1.15;padding-top:0}
+  .tcd{padding:.25rem .85rem .55rem;gap:.25rem}
+  .zt b{font-size:1.3rem;line-height:1.2}
+  .tbs{gap:.1rem}
+  .tb{grid-template-columns:4.1rem minmax(0,1fr) 3.75rem 4.1rem;gap:.45rem}
+  .tb b{font-size:1.45rem}.tbn{font-size:1rem}.tf{font-size:.92rem}.tk3{height:1.1rem}
+  .zz{gap:.18rem .3rem;padding-top:.25rem;grid-template-columns:4.3rem repeat(var(--n),minmax(0,1fr))}
+  .zh2 b{font-size:1rem}.zh2 small{font-size:.82rem}
+  .zp{padding-top:1.25rem}.zb b{font-size:1.05rem;line-height:1.25rem}
+  .zn{height:1.4rem}.zl{font-size:.94rem}.zl.ky{font-size:.9rem}
   .rail{width:1.85rem;height:5.6rem;margin-top:-2.8rem}.rail.prev{left:.15rem}.rail.next{right:.15rem}
-  .kp .v b{font-size:2.3rem}.ko .v b{font-size:2rem}
-  .kr li button{padding:.1rem .3rem}
-  .ko{gap:.4rem}.ko .kp{gap:.15rem}.ko .kp+.kp{padding-top:.4rem}
-  .ss{padding:.3rem .8rem .4rem}.ss b{font-size:1.4rem}
-  .zones{padding:.55rem .9rem .65rem 1rem;gap:.2rem}
-  .zb,.av{padding-top:1.4rem}.zb b{font-size:1.15rem;line-height:1.4rem}
-  .zn{height:1.6rem}
-  .zh2{padding-top:.1rem}
   .sumwrap,.trend{gap:.4rem}
   .sh h2{font-size:1.45rem}
   .sumwrap .tw{padding:.2rem .8rem .3rem}
@@ -1003,6 +1002,9 @@ dialog:focus{outline:none}
   .slab{gap:1.4rem}.s-m{gap:1.5rem}
   .m.sm{display:none}
   .eh .est{display:none}
+  .tb{grid-template-columns:4.1rem minmax(0,1fr) 3.75rem}.tf{display:none}
+  .zb b{font-size:.92rem;letter-spacing:-.07em}
+  .hrs{gap:.5rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
@@ -1016,14 +1018,17 @@ dialog:focus{outline:none}
   .page{position:static;height:192mm}
   .p-sum.page{height:auto}
   .p-sum .sumwrap{height:auto;min-height:192mm;padding-right:1px}
-  .p-sum .zones{max-height:41rem}
-  .p-sum .zones,.p-sum .kpis,.p-sum .tw{break-inside:avoid}
+  .p-sum .sumwrap:not(.tbl){height:192mm;position:relative}
+  .p-sum .tcs.far{grid-template-columns:repeat(var(--t),minmax(0,1fr))}
+  .p-sum .tcs .far{position:absolute;top:195mm;left:0;right:1px}
+  .p-sum .tcs .far li{grid-template-columns:4.2rem minmax(0,1fr);font-size:1.15rem}
+  .p-sum .hero,.p-sum .tcd,.p-sum .tw{break-inside:avoid}
   .p-sum .look{overflow:visible}
   .p-sum .tw{flex:none}
   .p-sum .all th,.p-sum .all td{height:3.35rem}
   .p-sum .two{flex:1 1 auto}
   .p-sum .nts li{break-inside:avoid}
-  .tw,.look,.pn,.op,.ch{box-shadow:inset 0 0 0 1px var(--line)}
+  .tw,.look,.pn,.op,.ch,.tcd{box-shadow:inset 0 0 0 1px var(--line)}
 }
 
 </style>
@@ -1861,48 +1866,46 @@ function colsHTML(cols, top, label, goal) {
 }
 
 /* ───────── 지역 전체 결과: 이 한 장으로 끝 ───────── */
-/* 코어 고리: 로고처럼 팀마다 호 하나. 호가 찬 만큼이 그 팀의 비율.
-   f(팀) = { v: 0~1 채움, e: 0~1 예정까지 } 또는 { parts: [구역마다 0~1] } */
-function gaugeHTML(R, f, label) {
-  const N = R.teams.length, span = 360 / N, D = Math.PI / 180, r = 84;
-  const pt = d => `${(100 + r * Math.sin(d * D)).toFixed(2)} ${(100 - r * Math.cos(d * D)).toFixed(2)}`;
-  const arc = (a, b, cls, k) => `<path class="${cls}" d="M${pt(a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${pt(b)}" pathLength="100"${k == null ? '' : ` stroke-dasharray="${(clamp(k, 0, 1) * 100).toFixed(1)} 200"`}/>`;
-  return `<svg class="rg" viewBox="0 0 200 200" role="img" aria-label="${esc(label)}">${R.teams.map((t, i) => {
-    const u = f(t), at = span * i, fill = (a, b, k, cls) => k ? arc(a, b, cls, k) : '';
-    if (u.parts) {
-      const a = at + 3.5, w = (span - 7) / u.parts.length;
-      return `<g class="t${t.no} seg">${u.parts.map((p, k) => arc(a + w * k + 1.1, a + w * (k + 1) - 1.1, 'gt0') + fill(a + w * k + 1.1, a + w * (k + 1) - 1.1, p, 'gv')).join('')}</g>`;
-    }
-    const a = at + 8.5, b = at + span - 8.5;
-    return `<g class="t${t.no}">${arc(a, b, 'gt0')}${u.e > (u.v || 0) ? fill(a, b, u.e, 'ge') : ''}${fill(a, b, u.v, 'gv')}</g>`;
-  }).join('')}</svg>`;
+/* 지역 고리: 한 바퀴가 100%. r = 채움, e = 예정까지 더한 비율(흐리게) */
+function gaugeHTML(r, e, label) {
+  const ring = (k, cls) => k > 0 ? `<circle class="${cls}" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="${(clamp(k, 0, 1) * 100).toFixed(1)} 200"/>` : '';
+  return `<svg class="rg" viewBox="0 0 200 200" role="img" aria-label="${esc(label)} ${r == null ? '기입 전' : p100(r) + '%'}"><g transform="rotate(-90 100 100)"><circle class="gt0" cx="100" cy="100" r="88"/>${e > (r || 0) ? ring(e, 'ge') : ''}${ring(r, 'gv')}</g></svg>`;
 }
 function pageSum(C) {
-  const { R, L } = C, G = C.region, O = openInfo(C.last), gi = goalItem(), P = C.pv.region, zs = zonesOf(R), W = C.month;
-  const nz = zs.length * Math.max(1, C.W), nt = R.teams.length * Math.max(1, C.W), T = t => C.t[t.no], pc = r => r == null ? '–' : `${p100(r)}<small>%</small>`;
-  const ring = (name, note, f, value, list, foot) => `<section class="kp kr"><p>${name}${note ? `<small>${note}</small>` : ''}</p>
-      <div class="rw">${gaugeHTML(R, f, `${name}: ${R.teams.map(t => `${t.no}팀 ${String(list(T(t), t)).replace(/<[^>]+>/g, '')}`).join(', ')}`)}<div class="v">${value}</div></div>
-      <ul>${R.teams.map(t => `<li class="t${t.no}"><button type="button" data-do="team:${t.no}" data-team="${t.no}"><i></i><span>${t.no}팀</span><b class="${T(t).touched ? '' : 'nil'}">${T(t).touched ? list(T(t), t) : '기입 전'}</b></button></li>`).join('')}</ul>
-      <small class="ft">${foot}</small></section>`;
-  const band = `<div class="kpis">
-    ${ring('활동률', W ? '주 평균' : '', t => ({ v: T(t).aRate }), rateHTML(G.aRate), u => pc(u.aRate), G.touched ? `<span>활동자 ${f1(G.aN)}/${G.in}명</span>${diffRate(G.aRate, P.aRate)}` : '기입 전')}
-    ${ring(esc(gi.name), '목표 대비', t => ({ v: T(t).gRate, e: T(t).goal ? (T(t).tool + T(t).exp) / T(t).goal : 0 }), G.hasGoal || G.touched ? `<b>${f1(G.tool)}</b><i>/ ${G.hasGoal ? G.goal : '–'}명</i>` : '<b class="nil">–</b>', u => `${f1(u.tool)}<small>/${u.hasGoal ? u.goal : '–'}</small>`, G.touched ? `<span>${G.gRate == null ? '목표 미정' : `달성률 ${p100(G.gRate)}%`}</span><span>${G.exp ? '<i class="ek"></i>' : ''}예정 ${G.exp}명</span>` : '기입 전')}
-    ${ring('심방률', W ? '한 번이라도 받은 사람' : '', t => ({ v: T(t).vRate }), rateHTML(G.vRate), u => pc(u.vRate), G.touched ? `<span>받음 ${G.v.size}명 · ${G.vn}회</span>${diffRate(G.vRate, P.vRate)}` : '기입 전')}
-    ${ring('구역회의', '', t => ({ parts: t.zones.map(z => C.z[z].weeks ? C.z[z].m1 / C.z[z].weeks : 0) }), G.touched ? `<b>${G.zm1}</b><i>/ ${nz}</i>` : '<b class="nil">–</b>', (u, t) => `${u.zm1 || 0}<small>/${t.zones.length * u.weeks}</small>`, G.touched ? `<span>팀회의 ${G.m1}/${nt}</span>` : '기입 전')}
-    <div class="ko"><section class="kp op1"><p>개강 진행 인원</p><div class="v">${O.bi.any ? `<b>${O.bi.total}</b><i>명 진행</i>` : '<b class="nil">–</b>'}</div><small class="ft">${O.bi.any ? O.bi.rows.map(r => `<span>${openName(r.k)} ${r.n == null ? '–' : r.n + '명'}</span>`).join('') : '기입 전'}</small></section>
-      <section class="kp op2"><p>${openName(O.ev.o)} 도구받기</p><div class="v"><b>${O.ev.cum}</b><i>/ ${O.ev.goal}명</i></div>${barHTML(O.ev.goal ? O.ev.cum / O.ev.goal : null)}<small class="ft"><span>${O.ev.no ? O.ev.no + '주차' : ''}</span><span>남은 수 ${O.ev.need}명</span></small></section></div></div>`;
+  const { R } = C, G = C.region, O = openInfo(C.last), gi = goalItem(), P = C.pv.region, zs = zonesOf(R), W = C.month, on = G.touched;
+  const nz = zs.length * Math.max(1, C.W), nt = R.teams.length * Math.max(1, C.W), T = t => C.t[t.no];
+  const meet = (u, n) => u.touched && n * u.weeks ? (u.zm1 || 0) / (n * u.weeks) : null, mR = meet(G, zs.length);
 
-  // 작은 합계: 숫자 + 어느 팀에서 나왔는지
-  const tot = (i, key) => { const n = G.touched ? G[key][i.id] || 0 : null; return `<div class="ss" data-tip="${esc(i.name)}|${R.teams.map(t => `#${t.no} ${T(t).touched ? f1(T(t)[key][i.id] || 0) + esc(i.unit) : '기입전'} ${t.no}팀`).join('|')}"><span>${esc(i.name)}</span><div>${numHTML(n, esc(i.unit))}</div><span class="sk">${n ? R.teams.map(t => T(t)[key][i.id] ? `<i class="t${t.no}" style="flex:${T(t)[key][i.id]}"></i>` : '').join('') : ''}</span></div>`; };
-  const strip = `<div class="sst">${cfg('items').filter(i => i !== gi).map(i => tot(i, 'r')).join('')}${cfg('social').map(i => tot(i, 's')).join('')}</div>`;
+  // 1. 지역 전체: 비율 네 개를 큰 고리로, 인원은 그 아래 한 줄로
+  const big = (key, name, r, e, main, sub) => `<section class="hk" data-k="${key}"><div class="hr">${gaugeHTML(r, e, `지역 ${name}`)}<div class="hc"><h3>${esc(name)}</h3><div class="v${p100(r) > 99 ? ' w3' : ''}">${rateHTML(r)}</div></div></div>
+      <p class="hm">${on ? main : '기입 전'}</p><p class="ft">${on ? sub : ''}</p></section>`;
+  const tot = (name, unit, n, tip, parts, cls = '') => `<div class="ss ${cls}" data-tip="${esc(name)}|${tip}"><span>${esc(name)}</span><div>${n}${n.includes('nil') ? '' : `<i>${unit}</i>`}</div><span class="sk">${parts}</span></div>`;
+  const cnt = (i, key) => tot(i.name, esc(i.unit), on ? `<b>${f1(G[key][i.id] || 0)}</b>` : '<b class="nil">–</b>', R.teams.map(t => `#${t.no} ${T(t).touched ? f1(T(t)[key][i.id] || 0) + esc(i.unit) : '기입전'} ${t.no}팀`).join('|'),
+    R.teams.map(t => T(t)[key][i.id] ? `<i class="t${t.no}" style="flex:${T(t)[key][i.id]}"></i>` : '').join(''));
+  const hero = `<div class="hero"><div class="hrs">
+      ${big('act', '활동률', G.aRate, 0, `활동자 <b>${f1(G.aN)}</b> / ${G.in}명`, `${W ? '<span>주 평균</span>' : ''}${diffRate(G.aRate, P.aRate)}`)}
+      ${big('tool', gi.name, G.gRate, G.goal ? (G.tool + G.exp) / G.goal : 0, `${G.hasGoal ? `목표 ${G.goal}명 중 ` : ''}<b>${f1(G.tool)}</b>명`, `<span>${G.exp ? '<i class="ek"></i>' : ''}예정 ${G.exp}명</span>${G.hasGoal ? diffRate(G.gRate, P.gRate) : '<span>목표 미정</span>'}`)}
+      ${big('care', '심방률', G.vRate, 0, `받은 사람 <b>${G.v.size}</b> / ${G.in}명`, `<span>모두 ${G.vn}회</span>${diffRate(G.vRate, P.vRate)}`)}
+      ${big('meet', '구역회의', mR, 0, W ? `<b>${G.zm1}</b> / ${nz}회` : `<b>${G.zm1}</b> / ${nz}구역`, `<span>팀회의 ${G.m1}/${nt}</span>${diffRate(mR, meet(P, zs.length))}`)}</div>
+    <div class="sst">${cfg('items').filter(i => i !== gi).map(i => cnt(i, 'r')).join('')}${cfg('social').map(i => cnt(i, 's')).join('')}
+      ${tot('개강 진행 인원', '명', O.bi.any ? `<b>${O.bi.total}</b>` : '<b class="nil">–</b>', O.bi.any ? O.bi.rows.map(r => `${openName(r.k)} ${r.n == null ? '–' : r.n + '명'}`).join('|') : '기입 전', O.bi.any ? O.bi.rows.map((r, k) => r.n ? `<i style="flex:${r.n};opacity:${Math.max(.35, 1 - k * .35)}"></i>` : '').join('') : '', 'op1')}
+      ${tot(`${openName(O.ev.o)} ${gi.name}`, ` / ${O.ev.goal}명`, `<b>${O.ev.cum}</b>`, `${O.ev.no ? O.ev.no + '주차 · ' : ''}남은 수 ${O.ev.need}명`, O.ev.goal ? `<i style="flex:0 0 ${clamp(O.ev.cum / O.ev.goal * 100, 0, 100)}%"></i>` : '', 'op2')}</div></div>`;
 
-  // 구역 한눈에: 열 = 구역, 줄 = 활동률 · 심방률(막대) · 결과(숫자) · 구역회의
-  const grid = (cls, name, note, cells, extra = '') => `<div class="zg ${cls}" style="grid-template-columns:${L.tpl}"><div class="zl"><b>${name}</b>${note ? `<small>${note}</small>` : ''}</div>${zs.map(([z, t]) => cells(C.z[z], t, z)).join('')}${extra}</div>`;
-  const bars = (name, f, reg, tip) => grid('bars', name, reg == null ? '' : `지역 ${p100(reg)}%`, (Z, t, z) => { const r = f(Z), v = p100(r) || 0; return `<div class="zb t${t.no}" style="grid-column:${L.z[z]}" data-tip="${z}구역 ${name}|${r == null ? '기입 전' : `${v}% · ${tip(Z)}`}"><span><i style="height:${clamp(v, 0, 100)}%"></i><b class="${r == null ? 'nil' : v > 92 ? 'tp' : ''}" style="bottom:${clamp(v, 0, 100)}%">${r == null ? '–' : v}</b></span></div>`; }, reg == null ? '' : `<div class="av"><span><i style="bottom:${clamp(p100(reg), 0, 100)}%"></i></span></div>`);
-  const nums = i => grid('num' + (i === gi ? ' hi' : ''), esc(i.name), '', (Z, t, z) => { const n = Z.r[i.id] || 0; return `<div class="zn t${t.no}${n ? ' on' : ''}" style="grid-column:${L.z[z]}">${Z.touched ? f1(n) : '–'}</div>`; });
-  const chart = `<section class="zones"><div class="zg hd" style="grid-template-columns:${L.tpl}"><h3>구역별</h3>${R.teams.map(t => `<button type="button" class="zt t${t.no}" style="grid-column:${L.t[t.no]}" data-do="team:${t.no}" data-team="${t.no}"><b>${t.no}팀</b><span>${esc(t.lead.n)}</span></button>`).join('')}${zs.map(([z, t]) => `<div class="zh2" style="grid-column:${L.z[z]}"><b>${z}<span>구역</span></b><small>${esc(jangOf(R, z))}</small></div>`).join('')}</div>
-    ${bars('활동률', Z => Z.aRate, G.aRate, Z => `활동 ${f1(Z.aN)}/${Z.base}명`)}${bars('심방률', Z => Z.vRate, G.vRate, Z => `받은 사람 ${Z.v.size}/${Z.base}명 · ${Z.vn}회`)}${cfg('items').map(nums).join('')}
-    ${grid('num meet', '구역회의', '', (Z, t, z) => `<div class="zn t${t.no}${Z.m1 ? ' yes' : Z.m0 ? ' no' : ''}" style="grid-column:${L.z[z]}">${!Z.touched ? '–' : W ? `${Z.m1}/${Z.weeks}` : Z.m1 ? icon('check') : Z.m0 ? '✕' : '–'}</div>`)}</section>`;
+  // 2. 팀별: 같은 비율 네 개를 막대로(세로선 = 지역 전체), 그 아래 구역
+  const line = (name, r, reg, frac) => `<div class="tb" data-tip="${esc(name)}|${r == null ? '–' : p100(r) + '%'} · ${frac}${reg == null ? '' : `|지역 전체 ${p100(reg)}%`}"><span class="tbn">${esc(name)}</span><span class="tk3"><i style="width:${clamp(p100(r) || 0, 0, 100)}%"></i>${reg == null ? '' : `<em style="left:${clamp(p100(reg), 0, 100)}%"></em>`}</span><b class="${r == null ? 'nil' : ''}">${r == null ? '–' : `${p100(r)}<small>%</small>`}</b><small class="tf">${frac}</small></div>`;
+  const pole = (cls, z, name, Z, r, tip) => { const v = p100(r) || 0; return `<div class="zb ${cls}" data-tip="${z}구역 ${name}|${r == null ? '기입 전' : `${v}% · ${tip}`}"><i style="height:${clamp(v, 0, 100)}%"></i><b class="${r == null ? 'nil' : ''}" style="bottom:${clamp(v, 0, 100)}%">${r == null ? '–' : v}</b></div>`; };
+  const cards = R.teams.map(t => {
+    const u = T(t), n = t.zones.length, no = '기입 전', cells = f => t.zones.map(z => f(C.z[z], z)).join('');
+    return `<section class="tcd t${t.no}"><button type="button" class="zt t${t.no}" data-do="team:${t.no}" data-team="${t.no}"><b>${t.no}팀</b><span>${esc(t.lead.n)}</span>${u.touched ? '' : `<em>${no}</em>`}${icon('next')}</button>
+      <div class="tbs">${line('활동률', u.aRate, G.aRate, u.touched ? `${f1(u.aN)}/${u.in}명` : no)}
+        ${line(gi.name, u.touched ? u.gRate : null, G.gRate, u.touched ? `${f1(u.tool)}${u.hasGoal ? '/' + u.goal : ''}명` : no)}
+        ${line('심방률', u.vRate, G.vRate, u.touched ? `${u.v.size}/${u.in}명` : no)}
+        ${line('구역회의', meet(u, n), mR, u.touched ? `${u.zm1 || 0}/${n * u.weeks}` : no)}</div>
+      <div class="zz" style="--n:${n}"><span></span>${cells((Z, z) => `<div class="zh2"><b>${z}<span>구역</span></b><small>${esc(jangOf(R, z))}</small></div>`)}
+        <div class="zl ky"><span><i></i>활동률</span><span><i class="v"></i>심방률</span></div>${cells((Z, z) => `<div class="zp">${pole('a', z, '활동률', Z, Z.aRate, `활동 ${f1(Z.aN)}/${Z.base}명`)}${pole('v', z, '심방률', Z, Z.vRate, `받은 사람 ${Z.v.size}/${Z.base}명 · ${Z.vn}회`)}</div>`)}
+        ${cfg('items').map(i => `<div class="zl">${esc(i.name)}</div>${cells(Z => { const v = Z.r[i.id] || 0; return `<div class="zn${i === gi ? ' hi' : ''}${v ? ' on' : ''}">${Z.touched ? f1(v) : '–'}</div>`; })}`).join('')}
+        <div class="zl">구역회의</div>${cells(Z => `<div class="zn zmt${Z.m1 ? ' yes' : Z.m0 ? ' no' : ''}">${!Z.touched ? '–' : W ? `${Z.m1}/${Z.weeks}` : Z.m1 ? icon('check') : Z.m0 ? '✕' : '–'}</div>`)}</div></section>`;
+  }).join('');
 
   const seen = zs.filter(([z]) => C.z[z].touched).map(([z]) => z), low = f => [...seen].filter(z => f(z) != null).sort((a, b) => f(a) - f(b) || a - b).slice(0, 3);
   const chip = (z, v) => `<span class="cp t${teamOf(R, z).no}"><b>${z}구역</b>${v}</span>`;
@@ -1917,9 +1920,10 @@ function pageSum(C) {
   }
   const notes = [];
   R.teams.forEach(t => { T(t).notes.forEach(x => notes.push([`${t.no}팀`, x, t.no])); t.zones.forEach(z => C.z[z].notes.forEach(x => notes.push([`${z}구역`, x, t.no]))); });
+  const far = sum(notes, x => 1 + Math.ceil(x[1].x.length / 18)) > 20;      // 특이사항이 길면: 칸을 넓히고, 인쇄에서는 다음 장으로
   const lookBox = `<section class="look"><h3>챙겨볼 곳</h3>${look.length ? `<dl>${look.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '<p class="empty">팀 기입이 들어오면 자동으로 나옵니다</p>'}</section>`;
-  const noteBox = `<section class="look nts ${notes.length > 6 ? 'many' : notes.length && notes.length < 5 ? fit(notes.map(x => x[1].x + '                    ')) : ''}"><h3>특이사항${notes.length ? `<small>${notes.length}건</small>` : ''}</h3>${notes.length ? `<ul>${notes.map(([a, x, t]) => `<li class="t${t}"><b>${a}</b><p>${weekTag(C, x.w)}${oneLine(x.x)}</p></li>`).join('')}</ul>` : '<p class="empty">없음</p>'}</section>`;
-  const body = ui.stable ? `<div class="tw">${sumTable(C)}</div><div class="two">${lookBox}${noteBox}</div>` : `${band}${strip}<div class="sb2">${chart}<div class="sc">${lookBox}${noteBox}</div></div>`;
+  const noteBox = `<section class="look nts ${far ? 'many far' : notes.length > 6 ? 'many' : notes.length && notes.length < 5 ? fit(notes.map(x => x[1].x + '                    ')) : ''}"><h3>특이사항${notes.length ? `<small>${notes.length}건</small>` : ''}</h3>${notes.length ? `<ul>${notes.map(([a, x, t]) => `<li class="t${t}"><b>${a}</b><p>${weekTag(C, x.w)}${oneLine(x.x)}</p></li>`).join('')}</ul>` : '<p class="empty">없음</p>'}</section>`;
+  const body = ui.stable ? `<div class="tw">${sumTable(C)}</div><div class="two">${lookBox}${noteBox}</div>` : `${hero}<div class="tsh"><h3>팀별 결과</h3><span><i></i>세로선은 지역 전체</span></div><div class="tcs${notes.length ? far ? ' memo far' : ' memo' : ''}" style="--t:${R.teams.length}">${cards}${notes.length ? noteBox : ''}</div>`;
   return `<div class="sumwrap${ui.stable ? ' tbl' : ''}"><header class="sh"><div><p>${APP.org} 지역장 ${esc(R.leaders[0]?.n || '')}</p><h2>지역 전체 결과<span>${C.label}</span></h2></div>
       <div class="sa">${missText(C) ? `<span class="miss">${missText(C)}</span>` : ''}<div class="seg" role="group" aria-label="보는 방식"><button type="button" data-do="stable:0" aria-pressed="${!ui.stable}">그림</button><button type="button" data-do="stable:1" aria-pressed="${ui.stable}">표</button></div><button type="button" class="btn line sm" data-do="trend">${icon('trend')}추이 보기</button><button type="button" class="btn line sm" data-do="copy">${icon('copy')}글로 복사</button><button type="button" class="btn line sm hide-p" data-do="print">${icon('print')}인쇄</button></div></header>
     ${body}</div>`;
