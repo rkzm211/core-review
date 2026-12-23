@@ -1258,6 +1258,8 @@ function openInfo(week) {
    인터넷이 끊겨도 이 기기에 저장해 두었다가 다시 이어지면 보냄 */
 const okUrl = u => /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test(u || '') || /^http:\/\/(127\.0\.0\.1|localhost):\d+\/exec$/.test(u || '');
 const urlFromInvite = c => { c = (c || '').trim(); return okUrl(c) ? c : /^[\w-]{20,}$/.test(c) ? `https://script.google.com/macros/s/${c}/exec` : ''; };
+/* 웹 앱 주소든 받은 링크(…#c=번호~열 화면)든 → [웹 앱 주소, 열 화면]. 뒤에 다른 글자가 붙어 와도 읽음 */
+const readLink = s => { const m = s.match(/#c=([^~]+)(?:~([a-z0-9]+))?/); try { return [urlFromInvite(decodeURIComponent(m ? m[1] : s)), m?.[2] || '']; } catch { return ['', '']; } };
 const inviteFromUrl = u => (u.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec$/) || [])[1] || encodeURIComponent(u);
 
 async function callSheet(url, body, ms = 30000, bye = false) {
@@ -2372,13 +2374,14 @@ document.addEventListener('submit', async e => {
   const f = e.target.closest('[data-form]'); if (!f) return;
   e.preventDefault();
   const gate = f.dataset.form === 'gate', box = gate ? GATE : SET, again = () => gate ? render() : paintSet();
-  const raw = f.url ? f.url.value.trim() : Link.url, url = urlFromInvite(decodeURIComponent((raw.match(/#c=(.+)$/) || [, raw])[1])), code = f.code.value.trim();
+  const [url, to] = readLink(f.url ? f.url.value.trim() : Link.url), code = f.code.value.trim();
   if (!url) { box.msg = '웹 앱 주소를 확인해 주세요. https://script.google.com/macros/s/ 로 시작해 /exec 로 끝나야 합니다.'; again(); return; }
   if (!code) { box.msg = '입장 코드를 넣어 주세요.'; again(); return; }
   box.busy = true; box.msg = ''; again();
   let r;
   try { r = await Link.login(url, code); } catch { r = { ok: false, message: '주소에 연결하지 못했습니다. 인터넷 연결과 웹 앱 배포 설정(액세스 권한: 모든 사용자)을 확인해 주세요.' }; }
   box.busy = false; box.msg = r.ok ? '' : r.message || '입장 코드가 맞지 않습니다.';
+  if (r.ok && gate && to) goAfter = to;                    // 받은 링크를 붙여 넣은 경우에도 그 링크의 화면으로
   render(); again();
   if (r.ok) { box.url = box.code = ''; hash(ui.view === 'deck' ? 'p' + (ui.page + 1) : spot()); toast('연결됐습니다. 이제 기입한 내용이 함께 모입니다'); }
 });
@@ -2408,13 +2411,10 @@ addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { i
 /* ───────── 시작 ───────── */
 (function boot() {
   loadLocal(); Link.load();
-  const inv = location.hash.match(/^#c=([^~]+)(?:~(\w+))?$/);
-  if (inv) {
-    const url = urlFromInvite(decodeURIComponent(inv[1]));
-    if (url && url !== Link.url) { Link.leave(); Object.assign(Link, { url, st: 'lock' }); if (!window.__ROSTER__) S = blank(); Link.save(); }
-  }
+  const [url, to] = readLink(location.hash);
+  if (url && url !== Link.url) { Link.leave(); Object.assign(Link, { url, st: 'lock' }); if (!window.__ROSTER__) S = blank(); Link.save(); }
   ui.week = defaultWeek(new Date(), cfg('day')); ui.month = monthOf(ui.week);
-  goAfter = spot();
+  goAfter = to || spot();
   const at = goAfter.match(/^p(\d)$/);
   if (at && !gated()) { ui.page = clamp(+at[1] - 1, 0, PAGES.length - 1); goAfter = ''; }
   if (!gated()) hash('p' + (ui.page + 1));                 // 입장 전에는 받은 주소를 그대로 둠
