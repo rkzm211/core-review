@@ -9,7 +9,7 @@
 <title>중부2 코어리뷰</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="중부2 코어리뷰">
-<meta property="og:description" content="입장 코드를 넣으면 바로 열립니다.">
+<meta property="og:description" content="암호를 넣으면 바로 열립니다.">
 <meta property="og:image" content="https://rkzm211.github.io/core-review/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -899,6 +899,7 @@ dialog:focus{outline:none}
 <div id="tip" role="tooltip"></div>
 <script>
 window.__SITE__="https://rkzm211.github.io/core-review/";
+window.__SERVER__="https://script.google.com/macros/s/AKfycbyqigsvm9HvZ8C6arxE-tRZFWdJI3bMHSm0EkjIsDOlBWmPhBppUNRznlKfk2FOFviS/exec";
 </script>
 <script>
 'use strict';
@@ -1254,13 +1255,10 @@ function openInfo(week) {
   };
 }
 
-/* ───────── 구글 시트 연결: 고친 칸만 보내고, 남이 고친 주만 받아 옴 ─────────
+/* ───────── 함께 쓰기: 고친 칸만 보내고, 남이 고친 주만 받아 옴 ─────────
+   기록은 구글 시트에 모임. 그 주소는 만들 때 넣어 두므로(source/server_url.txt) 쓰는 사람은 암호만 넣으면 됨.
    인터넷이 끊겨도 이 기기에 저장해 두었다가 다시 이어지면 보냄 */
-const okUrl = u => /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test(u || '') || /^http:\/\/(127\.0\.0\.1|localhost):\d+\/exec$/.test(u || '');
-const urlFromInvite = c => { c = (c || '').trim(); return okUrl(c) ? c : /^[\w-]{20,}$/.test(c) ? `https://script.google.com/macros/s/${c}/exec` : ''; };
-/* 웹 앱 주소든 받은 링크(…#c=번호~열 화면)든 → [웹 앱 주소, 열 화면]. 뒤에 다른 글자가 붙어 와도 읽음 */
-const readLink = s => { const m = s.match(/#c=([^~]+)(?:~([a-z0-9]+))?/); try { return [urlFromInvite(decodeURIComponent(m ? m[1] : s)), m?.[2] || '']; } catch { return ['', '']; } };
-const inviteFromUrl = u => (u.match(/^https:\/\/script\.google\.com\/macros\/s\/([\w-]+)\/exec$/) || [])[1] || encodeURIComponent(u);
+const SERVER = window.__SERVER__ || '';
 
 async function callSheet(url, body, ms = 30000, bye = false) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms), text = JSON.stringify(body);
@@ -1276,18 +1274,23 @@ const joinOps = (a, b) => { const m = new Map(); [...a, ...b].forEach(o => { m.d
 
 const Link = {
   url: '', key: '', rev: 0, q: [], fly: null, st: 'off', at: 0, last: 0, fails: 0, timer: 0,
+  busyAt: Date.now(),                               // 마지막으로 누가 무언가 적은 때
   get on() { return !!(this.url && this.key); },
+  /* 남이 적은 것을 받으러 가는 간격: 서로 적는 중이면 4초, 보통 8초, 10분 넘게 조용하면 30초 */
+  get gap() { const q = Date.now() - this.busyAt; return q < 90e3 ? 4000 : q < 600e3 ? 8000 : 30000; },
   load() {
+    this.url = SERVER;
     try {
       const x = JSON.parse(localStorage.getItem(KEY.link)) || {};
-      if (okUrl(x.url)) { this.url = x.url; this.key = x.key || ''; this.rev = x.rev || 0; this.q = Array.isArray(x.q) ? x.q : []; }
-    } catch { /* 연결한 적 없음 */ }
+      this.key = x.key || ''; this.q = Array.isArray(x.q) ? x.q : [];
+      this.rev = x.url === SERVER ? x.rev || 0 : 0;                // 주소가 바뀌었으면 처음부터 다시 받음
+    } catch { /* 들어온 적 없음 */ }
     this.st = !this.url ? 'off' : this.key ? 'busy' : 'lock';
   },
   save() { try { localStorage.setItem(KEY.link, JSON.stringify({ url: this.url, key: this.key, rev: this.rev, q: joinOps(this.fly || [], this.q) })); } catch { /* 저장 공간 없음 */ } },
   push(ops) {
     if (!this.url) return;
-    this.q = joinOps(this.q, ops); this.save();
+    this.q = joinOps(this.q, ops); this.busyAt = Date.now(); this.save();
     if (this.key) { this.set('busy'); this.plan(700); }
   },
   plan(ms) { clearTimeout(this.timer); this.timer = setTimeout(() => this.sync(), ms); },
@@ -1306,6 +1309,7 @@ const Link = {
       }
       this.fails = 0; this.rev = r.rev; this.at = Date.now();
       const T = REAL || S;
+      if (r.docs.length) this.busyAt = this.at;
       if (r.full) { T.cfg = {}; T.rosters = {}; T.weeks = {}; }
       r.docs.forEach(d => { if (d.k === 'cfg') T.cfg = cleanCfg(d.v); else if (d.k === 'roster') T.rosters = cleanRosters(d.v); else if (d.k.startsWith('w:')) T.weeks[d.k.slice(2)] = cleanWeek(d.v); });
       this.q.forEach(o => applyOp(T, o));
@@ -1326,23 +1330,34 @@ const Link = {
     if (this.fly) callSheet(this.url, { a: 'sync', key: this.key, since: this.rev, ops: this.q }, 30000, true).catch(() => {});
     else this.sync(true);
   },
-  /* 입장: 코드가 맞으면 이 기기용 열쇠를 받아 둠 */
-  async login(url, code) {
-    const r = await callSheet(url, { a: 'login', code: String(code).trim() });
+  /* 들어오기: 암호가 맞으면 열쇠를 이 기기에 넣어 둠 (다음부터는 암호를 묻지 않음) */
+  async login(code) {
+    const r = await callSheet(this.url, { a: 'login', code: String(code).trim() });
     if (!r.ok) return r;
-    const same = this.url === url, pend = this.q, T = REAL || S;
-    if (r.empty) {                                   // 새 시트: 이 기기에 있는 조직도와 기록을 올림
-      if (!Object.keys(T.rosters).length) return { ok: false, message: '아직 조직도가 올라가 있지 않습니다. 관리자 PC에서 먼저 연결해 주세요.' };
-      Object.assign(this, { url, key: r.key, rev: 0, q: wholeOps(T) });
-    } else {
-      if (!same && dataWeeks().length) try { localStorage.setItem(KEY.data + ':before-link', JSON.stringify(T)); } catch { /* 저장 공간 없음 */ }
-      Object.assign(this, { url, key: r.key, rev: 0, q: same ? pend : [] });
+    const T = REAL || S, was = JSON.stringify(T), mine = JSON.parse(was).weeks;
+    if (r.empty) {                                   // 시트가 비어 있음: 이 기기에 있는 조직도와 기록을 올림
+      if (!Object.keys(T.rosters).length) return { ok: false, message: '구글 시트에 조직도가 없습니다. 전에 쓰던 기기에서 먼저 들어와 주세요.' };
+      this.q = joinOps(wholeOps(T), this.q);
     }
-    this.save(); this.st = 'busy';
+    Object.assign(T, { cfg: {}, rosters: {}, weeks: {} });               // 시트에 있는 것만으로 다시 채움
+    Object.assign(this, { key: r.key, rev: 0, st: 'busy' }); this.save();
     await this.sync();
-    return { ok: this.st === 'ok' || this.st === 'busy', message: '연결은 됐지만 데이터를 받지 못했습니다. 잠시 후 다시 시도해 주세요.' };
+    if (this.st !== 'ok' && this.st !== 'busy') {                        // 받지 못함: 있던 것을 되살리고 다시 누르게 함
+      clearTimeout(this.timer); Object.assign(T, JSON.parse(was)); saveLocal();
+      Object.assign(this, { key: '', st: 'lock' }); this.save();
+      return { ok: false, message: '암호는 맞지만 기록을 받지 못했습니다. 잠시 후 다시 눌러 주세요.' };
+    }
+    // 이 기기에만 있던 주차(함께 쓰기 전에 적어 둔 것)는 물어보고 올림
+    const only = Object.keys(mine).filter(w => filled(mine[w]) && !filled((REAL || S).weeks[w])).sort();
+    if (only.length && confirm(`이 기기에만 적어 둔 기록이 있습니다(${only.map(w => weekInfo(w).label).join(', ')}).\n함께 쓰는 기록에 올릴까요?`)) put(only.flatMap(w => Object.entries(mine[w]).map(([k, v]) => ({ d: 'w:' + w, p: [k], v }))));
+    return { ok: true };
   },
-  leave() { clearTimeout(this.timer); Object.assign(this, { url: '', key: '', rev: 0, q: [], fly: null, st: 'off' }); try { localStorage.removeItem(KEY.link); } catch { /* 없음 */ } },
+  /* 이 기기에서 나가기: 받아 둔 이름과 기록도 이 기기에서 지움 */
+  leave() {
+    clearTimeout(this.timer); Object.assign(this, { key: '', rev: 0, q: [], fly: null, st: 'lock' });
+    S = blank(); REAL = null;
+    try { localStorage.removeItem(KEY.link); localStorage.removeItem(KEY.data); } catch { /* 없음 */ }
+  },
 };
 function wholeOps(T) {
   const ops = [];
@@ -1351,7 +1366,8 @@ function wholeOps(T) {
   Object.entries(T.weeks).forEach(([w, W]) => Object.entries(W).forEach(([k, v]) => ops.push({ d: 'w:' + w, p: [k], v })));
   return ops;
 }
-setInterval(() => { if (Link.on && !Link.fly && document.visibilityState === 'visible' && Date.now() - Link.last > 12000 && Link.st !== 'wait') Link.sync(); }, 3000);
+setInterval(() => { if (Link.on && !Link.fly && document.visibilityState === 'visible' && Date.now() - Link.last > Link.gap && Link.st !== 'wait') Link.sync(); }, 1000);
+['pointerdown', 'keydown'].forEach(n => addEventListener(n, () => { if (Link.on && !Link.fly && Link.st === 'ok' && Date.now() - Link.last > 8000) Link.plan(50); }, true));   // 오래 두었다가 만지면 바로 새로 받음
 addEventListener('online', () => { if (Link.on) Link.plan(200); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Link.on && Date.now() - Link.last > 3000) Link.plan(100); });
 addEventListener('storage', e => {
@@ -1363,7 +1379,7 @@ function linkText() {
   if (!Link.url) return canStore ? ['off', '이 PC에만 저장'] : ['wait', '저장 안 됨'];
   if (Link.st === 'busy') return ['busy', '저장 중'];
   if (Link.st === 'wait') return ['wait', '인터넷 끊김 · 이 기기에 저장해 둠'];
-  if (Link.st === 'lock') return ['wait', '입장 코드 필요'];
+  if (Link.st === 'lock') return ['wait', '암호 필요'];
   const d = new Date(Link.at || Date.now());
   return ['ok', `저장됨 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`];
 }
@@ -1974,7 +1990,7 @@ function colChart(c, pts, R, w, h) {
 }
 
 /* ───────── 설정 창 ───────── */
-const SET = { open: false, tab: 'link', zone: '1', draft: null, msg: '', busy: false, url: '', code: '' };
+const SET = { open: false, tab: 'link', zone: '1', draft: null, msg: '' };
 const SETTABS = [['link', '함께 쓰기'], ['org', '조직도'], ['item', '항목'], ['back', '백업']];
 function openSet(tab) { SET.open = true; SET.tab = tab || SET.tab; SET.msg = ''; SET.draft = null; paintSet(); const d = $('#dlg'); if (!d.open) { d.showModal(); d.focus(); } }
 function closeSet() { SET.open = false; SET.draft = null; const d = $('#dlg'); if (d.open) d.close(); }
@@ -1983,21 +1999,14 @@ function paintSet() {
   const body = { link: setLink, org: setOrg, item: setItem, back: setBack }[SET.tab]();
   paint($('#dlg'), `<div class="dg"><header><h2>설정</h2><nav>${SETTABS.map(([k, n]) => `<button type="button" data-do="settab:${k}"${k === SET.tab ? ' aria-current="true"' : ''}>${n}</button>`).join('')}</nav><button type="button" class="ib" data-do="setclose" aria-label="닫기">${icon('close')}</button></header><div class="db" data-key="${SET.tab}">${demo() && SET.tab !== 'link' ? '<p class="note">예시 화면에서는 바꾼 내용이 저장되지 않습니다.</p>' : ''}${body}${SET.msg ? `<p class="note warn" role="alert">${esc(SET.msg)}</p>` : ''}</div></div>`);
 }
-/* 끝에 늘 열 화면(~p1 …)을 붙임: 구글이 준 번호가 '-'로 끝나면 메신저가 링크에서 그 글자를 빼 버릴 수 있음 */
-const inviteLink = to => window.__SITE__ + '#c=' + inviteFromUrl(Link.url) + '~' + to;
 function setLink() {
-  if (demo()) return '<p>예시 화면입니다. 예시를 끝낸 뒤 연결해 주세요.</p>';
-  if (Link.on) {
-    const R = rosterFor(ui.week), L = r => R.leaders.find(p => p.role === r)?.n || '';
-    return `<h3>구글 시트와 연결됨</h3><p>${linkText()[1]} · 보낼 내용 ${Link.q.length + (Link.fly?.length || 0)}건</p>
-      <h3>보낼 링크</h3><p class="hint2">받은 사람은 입장 코드를 한 번만 넣으면 다음부터 바로 자기 화면이 열립니다. 코드는 링크와 따로 알려 주세요.</p>
-        <div class="ol">${[['p1', '함께 보는 링크', '메인 화면'], ...R.teams.map(t => ['t' + t.no, `${t.no}팀 ${t.lead.n}`, '1팀 기입 화면'.replace('1', t.no)]), ['lead', `${L('복음방팀장')} · ${L('전도팀장')}`, '복음방팀장·전도팀장 기입 화면'], ['p8', L('지역장') || '지역장', '지역 전체 결과 화면']].map(([to, a, b]) => `<div class="ow lk"><span>${esc(a)}<small>${b}</small></span><button type="button" class="btn line sm" data-do="invite:${to}">${icon('copy')}링크 복사</button></div>`).join('')}</div>
-      <div class="f end"><button type="button" class="btn line" data-do="unlink">이 기기 연결 끊기</button></div>`;
-  }
-  return `<h3>팀장들이 각자 기기에서 기입하려면</h3><p>기록이 모일 구글 시트를 한 번 연결합니다. 순서는 함께 드린 <b>구글시트_연결하기</b> 파일에 있습니다. 연결 전에는 이 PC에만 저장됩니다.</p>
-    <form class="fs" data-form="link"><label>웹 앱 주소<input name="url" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(SET.url || Link.url)}"></label>
-      <label>입장 코드<input name="code" type="text" inputmode="numeric" autocomplete="off" placeholder="시트의 '안내' 탭에 있는 6자리" value="${esc(SET.code)}"></label>
-      <button type="submit" class="btn go"${SET.busy ? ' disabled' : ''}>${icon('link')}${SET.busy ? '연결하는 중' : '연결하기'}</button></form>`;
+  if (demo()) return '<p>예시 화면입니다. 예시를 끝내면 함께 쓰는 기록으로 돌아갑니다.</p>';
+  if (!Link.on) return '<p>이 PC에만 저장하고 있습니다.</p>';
+  const n = Link.q.length + (Link.fly?.length || 0);
+  return `<h3>함께 쓰는 주소</h3><p class="hint2">이 주소를 열고 암호만 넣으면 누구나 같은 기록을 보고 적을 수 있습니다. 한 번 들어온 기기에서는 다음부터 바로 열립니다.</p>
+      <div class="ol"><div class="ow lk"><span>${esc(window.__SITE__.replace(/^https:\/\/|\/$/g, ''))}</span><button type="button" class="btn line sm" data-do="invite">${icon('copy')}주소 복사</button></div></div>
+    <h3>저장 상태</h3><p>${linkText()[1]}${n ? ` · 보낼 내용 ${n}건` : ''}</p>
+    <div class="f end"><button type="button" class="btn line" data-do="unlink">이 기기에서 나가기</button></div>`;
 }
 function setOrg() {
   const R = SET.draft ??= JSON.parse(JSON.stringify(rosterFor(ui.week))), z = SET.zone, zs = zonesOf(R).map(x => x[0]);
@@ -2071,15 +2080,13 @@ function topHTML() {
 }
 const MARK = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="t1" d="M17.6 4.1A12 12 0 0 1 26.9 21"/><path class="t2" d="M25.2 23.7A12 12 0 0 1 6.8 23.7"/><path class="t3" d="M5.1 21A12 12 0 0 1 14.4 4.1"/><circle cx="16" cy="16" r="4.2"/></svg>`;
 
-/* ───────── 처음 들어온 기기: 입장 코드 ───────── */
-const GATE = { msg: '', busy: false, url: '', code: '' };
+/* ───────── 처음 들어온 기기: 암호 ───────── */
+const GATE = { msg: '', busy: false, code: '' };
 function viewGate() {
-  const known = !!Link.url;
   return `<div class="gate"><div class="gb1">${MARK}<p>${APP.org}</p><h1>${APP.name}</h1>
-    ${GATE.loading ? '<p class="gm1">기록을 받아 오는 중입니다</p>' : `<form data-form="gate">${known ? '' : `<label>받은 링크 또는 웹 앱 주소<input name="url" type="text" autocomplete="off" placeholder="https://" value="${esc(GATE.url)}"></label>`}
-      <label>입장 코드<input name="code" type="text" inputmode="numeric" autocomplete="off" required placeholder="6자리" value="${esc(GATE.code)}"></label>
+    ${GATE.loading ? '<p class="gm1">기록을 받아 오는 중입니다</p>' : `<form data-form="gate"><label>암호<input name="code" type="text" inputmode="numeric" autocomplete="off" required value="${esc(GATE.code)}"></label>
       <button type="submit" class="btn go"${GATE.busy ? ' disabled' : ''}>${GATE.busy ? '확인하는 중' : '들어가기'}</button></form>
-      <p class="gm1">${known ? '이 기기에 기억해 두므로 다음부터는 바로 열립니다. 오래 열지 않으면 다시 물을 수 있습니다.' : '받은 링크를 누르면 입장 코드만 넣으면 됩니다.'}</p>`}
+      <p class="gm1">한 번 넣으면 이 기기에서는 다음부터 바로 열립니다. 오래 열지 않으면 다시 물을 수 있습니다.</p>`}
     ${GATE.msg ? `<p class="note warn" role="alert">${esc(GATE.msg)}</p>` : ''}</div></div>`;
 }
 const gated = () => !demo() && (Link.st === 'lock' || !Object.keys(S.rosters).length);
@@ -2125,9 +2132,8 @@ function goTo(to) {
 }
 
 /* ───────── 이동 ───────── */
-/* 웹 주소에서는 받은 링크(#c=…)를 주소에 남겨 둠: 즐겨찾기로 열거나 휴대폰이 저장을 지워도 입장 코드만 넣으면 됨 */
-const webPage = location.protocol.startsWith('http'), spot = () => location.hash.slice(1).replace(/^c=[^~]*~?/, '');
-const hash = (h, push) => { try { history[push ? 'pushState' : 'replaceState']({ in: push ? 1 : 0 }, '', '#' + (webPage && Link.url ? `c=${inviteFromUrl(Link.url)}~` : '') + h); } catch { /* 일부 환경에서는 주소를 못 바꿈 */ } };
+const spot = () => location.hash.slice(1);
+const hash = (h, push) => { try { history[push ? 'pushState' : 'replaceState']({ in: push ? 1 : 0 }, '', '#' + h); } catch { /* 일부 환경에서는 주소를 못 바꿈 */ } };
 function goPage(i) {
   i = clamp(i, 0, PAGES.length - 1);
   if (ui.view !== 'deck') { ui.view = 'deck'; ui.page = i; hash('p' + (i + 1)); render(); return; }
@@ -2239,7 +2245,7 @@ const ACT = {
   set: () => openSet(), settab(k) { SET.tab = k; SET.msg = ''; SET.draft = null; paintSet(); }, setclose: closeSet,
   print: () => window.print(),
   copy: () => copyText(sumText(), '결과를 글로 복사했습니다'),
-  invite: to => copyText(inviteLink(to), '링크를 복사했습니다'),
+  invite: () => copyText(window.__SITE__, '주소를 복사했습니다'),
   demo() {
     if (demo()) { S = REAL; REAL = null; toast('예시를 끝냈습니다. 내 기록으로 돌아왔습니다'); }
     else { REAL = S; S = makeDemo(); toast('예시 숫자를 넣었습니다. 저장되지 않으니 마음껏 눌러 보세요'); }
@@ -2287,11 +2293,15 @@ const ACT = {
   },
   wipe() {
     const W = S.weeks[ui.week]; if (!W || !filled(W)) { toast('이번 주차에는 지울 기록이 없습니다'); return; }
-    if (!confirm(`${weekInfo(ui.week).label}(${weekInfo(ui.week).short})에 기입한 내용을 모두 지울까요?${Link.on ? '\n연결된 모든 기기에서 지워집니다.' : ''}`)) return;
+    if (!confirm(`${weekInfo(ui.week).label}(${weekInfo(ui.week).short})에 기입한 내용을 모두 지울까요?${Link.on ? '\n함께 쓰는 모든 기기에서 지워집니다.' : ''}`)) return;
     const keep = JSON.parse(JSON.stringify(W)), week = ui.week;
     put(Object.keys(W).map(k => wk([k], null))); toast('기록을 지웠습니다', '되돌리기', () => put(Object.entries(keep).map(([k, v]) => ({ d: 'w:' + week, p: [k], v }))));
   },
-  unlink() { if (!confirm('이 기기의 연결을 끊을까요? 구글 시트의 기록은 그대로 남습니다.')) return; Link.leave(); if (!window.__ROSTER__) { S = blank(); saveLocal(); closeSet(); } render(); paintSet(); },
+  unlink() {
+    const n = Link.q.length + (Link.fly?.length || 0);
+    if (!confirm(n ? `아직 보내지 못한 내용이 ${n}건 있습니다. 지금 나가면 그 내용은 사라집니다. 그래도 나갈까요?` : '이 기기에서 나갈까요? 기록은 그대로 남고, 다시 들어올 때 암호가 필요합니다.')) return;
+    closeSet(); Link.leave(); ui.view = 'deck'; ui.page = 0; hash('p1'); render();
+  },
 };
 function stepBy(box, d) {
   if (!box) return;
@@ -2337,7 +2347,7 @@ function commit(el) {
 }
 document.addEventListener('input', e => {
   const el = e.target, week = ui.week, form = el.closest('[data-form]'), later = f => { clearTimeout(typing.get(el)?.t); typing.set(el, { f, t: setTimeout(() => commit(el), 600) }); };
-  if (form) (form.dataset.form === 'gate' ? GATE : SET)[el.name] = el.value;                   // 다시 그려도 적은 것이 남게
+  if (form) GATE[el.name] = el.value;                   // 다시 그려도 적은 것이 남게
   else if (el.dataset.text !== undefined) { const p = el.dataset.text.split('/'); later(() => put({ d: 'w:' + week, p, v: el.value.trim() ? el.value : null })); }
   else if (el.dataset.num !== undefined) {
     const s = el.value.replace(/\D/g, '').slice(0, 3); if (s !== el.value) el.value = s;
@@ -2361,7 +2371,7 @@ document.addEventListener('change', async e => {
       const x = JSON.parse(await el.files[0].text());
       if (x.app !== APP.id || !isObj(x.state)) throw 0;
       const T = tidy(x.state), n = Object.keys(T.weeks).length;
-      if (confirm(`백업 파일의 ${n}주치 기록으로 바꿀까요?${Link.on ? '\n연결된 구글 시트에도 덮어씁니다.' : ' 지금 이 PC의 기록은 사라집니다.'}`)) {
+      if (confirm(`백업 파일의 ${n}주치 기록으로 바꿀까요?${Link.on ? '\n함께 쓰는 기록에 덮어씁니다.' : ' 지금 이 PC의 기록은 사라집니다.'}`)) {
         if (demo()) { S = REAL; REAL = null; }
         if (Link.on) put(wholeOps(T)); else { S = T; saveLocal(); render(); }
         toast('백업을 불러왔습니다'); paintSet();
@@ -2371,19 +2381,16 @@ document.addEventListener('change', async e => {
   }
 });
 document.addEventListener('submit', async e => {
-  const f = e.target.closest('[data-form]'); if (!f) return;
+  if (!e.target.closest('[data-form="gate"]')) return;
   e.preventDefault();
-  const gate = f.dataset.form === 'gate', box = gate ? GATE : SET, again = () => gate ? render() : paintSet();
-  const [url, to] = readLink(f.url ? f.url.value.trim() : Link.url), code = f.code.value.trim();
-  if (!url) { box.msg = '웹 앱 주소를 확인해 주세요. https://script.google.com/macros/s/ 로 시작해 /exec 로 끝나야 합니다.'; again(); return; }
-  if (!code) { box.msg = '입장 코드를 넣어 주세요.'; again(); return; }
-  box.busy = true; box.msg = ''; again();
+  const code = e.target.code.value.trim(); if (!code || GATE.busy) return;
+  document.activeElement?.blur?.();                       // 휴대폰 자판을 내림
+  GATE.busy = true; GATE.msg = ''; render();
   let r;
-  try { r = await Link.login(url, code); } catch { r = { ok: false, message: '주소에 연결하지 못했습니다. 인터넷 연결과 웹 앱 배포 설정(액세스 권한: 모든 사용자)을 확인해 주세요.' }; }
-  box.busy = false; box.msg = r.ok ? '' : r.message || '입장 코드가 맞지 않습니다.';
-  if (r.ok && gate && to) goAfter = to;                    // 받은 링크를 붙여 넣은 경우에도 그 링크의 화면으로
-  render(); again();
-  if (r.ok) { box.url = box.code = ''; hash(ui.view === 'deck' ? 'p' + (ui.page + 1) : spot()); toast('연결됐습니다. 이제 기입한 내용이 함께 모입니다'); }
+  try { r = await Link.login(code); } catch { r = { ok: false, message: '연결하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.' }; }
+  GATE.busy = false; GATE.msg = r.ok ? '' : r.message || '암호가 맞지 않습니다.'; if (r.ok) GATE.code = '';
+  render();
+  if (r.ok) hash(ui.view === 'deck' ? 'p' + (ui.page + 1) : spot());
 });
 $('#dlg').addEventListener('close', () => { SET.open = false; SET.draft = null; });
 $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) closeSet(); });
@@ -2411,10 +2418,8 @@ addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { i
 /* ───────── 시작 ───────── */
 (function boot() {
   loadLocal(); Link.load();
-  const [url, to] = readLink(location.hash);
-  if (url && url !== Link.url) { Link.leave(); Object.assign(Link, { url, st: 'lock' }); if (!window.__ROSTER__) S = blank(); Link.save(); }
   ui.week = defaultWeek(new Date(), cfg('day')); ui.month = monthOf(ui.week);
-  goAfter = to || spot();
+  goAfter = spot();                                       // 주소 끝에 #t1처럼 붙어 있으면 그 화면으로
   const at = goAfter.match(/^p(\d)$/);
   if (at && !gated()) { ui.page = clamp(+at[1] - 1, 0, PAGES.length - 1); goAfter = ''; }
   if (!gated()) hash('p' + (ui.page + 1));                 // 입장 전에는 받은 주소를 그대로 둠
