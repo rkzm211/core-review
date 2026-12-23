@@ -33,6 +33,11 @@
   --lab:5.6rem; --tgap:.8rem; --rgap:.3rem; --nrow:2.5rem;
 }
 .t1{--tc:var(--t1);--td:var(--t1d)} .t2{--tc:var(--t2);--td:var(--t2d)} .t3{--tc:var(--t3);--td:var(--t3d)}
+.l1{--lv:color-mix(in srgb,var(--tc) 26%,#fff);--li:var(--ink)}
+.l2{--lv:color-mix(in srgb,var(--tc) 52%,#fff);--li:var(--ink)}
+.l3{--lv:var(--tc);--li:#fff}
+.l4{--lv:color-mix(in srgb,var(--tc) 68%,#0b1114);--li:#fff}
+.l5{--lv:color-mix(in srgb,var(--tc) 36%,#0b1114);--li:#fff}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{font-size:clamp(14px,calc(.36vw + .93vh),44px);-webkit-text-size-adjust:100%}
@@ -102,13 +107,13 @@ button.save.demo:hover{background:#ffd357}
 .btn.danger{color:var(--bad)}
 
 /* ═════════ 좌우 넘김 ═════════ */
-.rail{position:absolute;top:0;bottom:0;width:2.4rem;border:0;background:none;color:var(--mute);display:grid;place-items:center;font-size:1.25rem;opacity:.75}
-.rail.prev{left:0}.rail.next{right:0}
-.rail:hover:not(:disabled){opacity:1;color:var(--ink);background:linear-gradient(to right,rgba(23,32,36,.07),transparent)}
-.rail.next:hover:not(:disabled){background:linear-gradient(to left,rgba(23,32,36,.07),transparent)}
-.rail:disabled{opacity:0}
-.v-main .rail{color:var(--on-b)}
-.v-main .rail:hover:not(:disabled){color:#fff;background:linear-gradient(to left,rgba(255,255,255,.07),transparent)}
+.rail{position:absolute;top:50%;width:2.1rem;height:6.4rem;margin-top:-3.2rem;border:0;border-radius:.7rem;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:1.3rem;transition:background .15s}
+.rail.prev{left:.25rem}.rail.next{right:.25rem;background:var(--basalt);color:#fff}
+.rail:hover:not(:disabled){background:#dbe3e3}
+.rail.next:hover:not(:disabled){background:var(--basalt-3)}
+.rail:disabled{visibility:hidden}
+.v-main .rail.next{background:rgba(255,255,255,.13)}
+.v-main .rail.next:hover:not(:disabled){background:rgba(255,255,255,.26)}
 .foot{display:none}
 
 /* ═════════ 메인 ═════════ */
@@ -195,6 +200,11 @@ button.save.demo:hover{background:#ffd357}
 .lg .lo3{background:none;border:1.5px solid rgba(255,255,255,.34)}
 .lg .lk{width:3.2rem;background:linear-gradient(to right,rgba(255,255,255,.16),#fff)}
 .bd{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:#fff;color:var(--basalt);font-size:.78em;font-weight:800}
+.lvk{display:inline-flex;gap:2px;--tc:#4e5c61}
+.lvk i{min-width:1.7rem;padding:.05rem .4rem;text-align:center;background:var(--lv);color:var(--li);font-size:.84rem;font-weight:700}
+.brush .lvk{--tc:unset}
+.slab .lvk i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.lvk i:first-child{border-radius:.3rem 0 0 .3rem}.lvk i:last-child{border-radius:0 .3rem .3rem 0}
 .bar{display:block;height:.42rem;border-radius:99px;background:color-mix(in srgb,var(--bc,#fff) 20%,transparent);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--bc,#fff);transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .gb{display:flex;gap:3px}
@@ -242,6 +252,10 @@ button.save.demo:hover{background:#ffd357}
 .c em{display:grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:var(--tc);color:#fff;font-size:.74em;font-weight:800}
 .c.on em{background:#fff;color:var(--tc)}
 .c.k.lo em{background:var(--tc);color:#fff}
+.c.on[class*=" l"]:not(.lo){background:var(--lv);color:var(--li)}
+.c.on[class*=" l"] em{background:#fff;color:var(--ink)}
+.c .q{font-weight:800}
+.c em{white-space:nowrap;width:auto;min-width:1.35em;padding:0 .3em;border-radius:1em}
 .hold .c{visibility:hidden}
 .fly{position:fixed;inset:0;z-index:40;pointer-events:none}
 .fly i{position:absolute;background:#cfd9d9;transform-origin:0 0}
@@ -317,13 +331,19 @@ button.save.demo:hover{background:#ffd357}
 .op>header h2{font-size:1.75rem;font-weight:800;letter-spacing:-.035em}
 .op .tot{position:absolute;right:0;bottom:.3rem;font-size:1.1rem;color:var(--slate)}
 .op .tot b{color:var(--ink);font-size:1.5rem;font-weight:800;margin-left:.3rem}
-.ops{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:1.1rem;padding-top:1.2rem}
-.or{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:1.6rem;min-height:0;border-top:1px solid var(--line);padding-top:1rem}
+.ops{flex:1 0 auto;display:grid;grid-auto-rows:minmax(min-content,1fr);gap:1.1rem;padding-top:1.2rem}
+.or{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:minmax(9rem,1fr) auto;column-gap:1.6rem;min-height:0;border-top:1px solid var(--line);padding-top:1rem}
 .or h3{font-size:1.3rem;font-weight:700;color:var(--slate)}
 .oh{align-self:center}
 .oh p{color:var(--mute);font-size:1.05rem;min-height:1.4em;margin-top:.5rem}
 .or .om{grid-column:1/-1}
-.ops.one .or{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;row-gap:1.4rem}
+.or.mm:not(.ch1){grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
+.or.mm:not(.ch1) .oh{align-self:start;padding-top:.6rem}
+.or.mm:not(.ch1) .om{grid-column:2;margin:0 0 .3rem;align-self:start}
+.or .om.fx{font-size:1.5rem}.or .om.fl{font-size:1.32rem}.or .om.fm{font-size:1.2rem}
+.ops.one .or{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(11rem,1fr) auto;row-gap:1.4rem}
+.ops.one .or.mm:not(.ch1){grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.ops.one .or.mm:not(.ch1) .om{grid-column:1}
 .ops.one .oh{padding-top:.6rem}
 .onum{display:flex;align-items:baseline;gap:.6rem;line-height:1;white-space:nowrap}
 .onum b{font-size:4.6rem;font-weight:800;letter-spacing:-.06em}
@@ -370,18 +390,82 @@ button.save.demo:hover{background:#ffd357}
 .sh h2{font-size:1.75rem;font-weight:800;letter-spacing:-.04em;line-height:1.2}
 .sh h2 span{margin-left:.7rem;font-weight:500;color:var(--slate);font-size:.72em;letter-spacing:-.02em}
 .sa{display:flex;align-items:center;gap:.45rem}
-.kpis{display:grid;grid-template-columns:1.1fr 1.15fr 1.1fr 1fr 1fr 1.05fr;background:var(--basalt);color:#fff;border-radius:.8rem;padding:.9rem .4rem 1rem;flex:none}
-.kp{padding:0 1.2rem;border-left:1px solid var(--basalt-3);min-width:0;display:flex;flex-direction:column}
-.kp:first-child{border-left:0}
-.kp>p{font-size:.9rem;color:var(--on-b);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kp .v{display:flex;align-items:baseline;gap:.2rem;line-height:1.05;white-space:nowrap}
-.kp .v b{font-size:3.1rem;font-weight:800;letter-spacing:-.05em}
-.kp .v i{font-size:1.1rem;font-weight:500;color:#d5dedf}
-.kp small{font-size:.84rem;color:var(--on-b);margin-top:.45rem;display:flex;flex-wrap:wrap;gap:0 .7rem}
-.kp .bar,.kp .gb{margin-top:.5rem}
-.kp .gb i{height:.62rem;width:1.35rem}
-.kp .gb.long{width:100%;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,.86fr);background:var(--basalt);color:#fff;border-radius:.9rem;padding:1rem .3rem;flex:none;--fc:#fff}
+.kp{min-width:0;padding:0 1rem}
+.kr{border-right:1px solid var(--basalt-3);display:grid;grid-template-columns:minmax(0,1fr) minmax(6.7rem,max-content);grid-template-rows:auto minmax(0,1fr) auto;column-gap:.9rem;row-gap:.35rem;align-items:center}
+.kp>p{grid-column:1/-1;font-size:1.12rem;font-weight:700;white-space:nowrap}
+.kp>p small{margin-left:.5rem;font-size:.82em;font-weight:500;color:var(--on-b)}
+.rw{position:relative;display:grid;place-items:center;container-type:inline-size}
+.rg{display:block;width:100%;max-width:24vh}
+.rg path{fill:none;stroke-width:15;stroke-linecap:round}
+.rg .seg path{stroke-linecap:butt}
+.rg .gt0{stroke:var(--basalt-3)}
+.rg .gv{stroke:var(--td)}
+.rg .ge{stroke:color-mix(in srgb,var(--td) 42%,var(--basalt))}
+.ready .rg .gv,.ready .rg .ge{animation:sweep .9s cubic-bezier(.25,.8,.25,1) backwards}
+@keyframes sweep{from{stroke-dasharray:0 200}}
+.kp .v{display:flex;align-items:baseline;gap:.2rem;line-height:1;white-space:nowrap}
+.kp .v b{font-size:2.9rem;font-weight:800;letter-spacing:-.055em}
+.kp .v i{font-size:1.15rem;font-weight:600;color:#d5dedf}
+.rw .v{position:absolute}
+.rw .v:has(b+i):not(:has(i:empty)){gap:.15rem}
+.kr ul{display:grid;gap:.1rem}
+.kr li button{display:flex;align-items:center;gap:.45rem;width:100%;border:0;background:none;padding:.22rem .3rem;border-radius:.4rem;text-align:left;white-space:nowrap}
+.kr li button:hover{background:rgba(255,255,255,.1)}
+.kr li i{width:.7rem;height:.7rem;border-radius:50%;background:var(--td);flex:none}
+.kr li span{font-size:1rem;color:#d5dedf;font-weight:500}
+.kr li b{margin-left:auto;font-size:1.42rem;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.kr li b small{font-size:.68em;font-weight:600;color:#d5dedf;margin-left:.08em}
+.kr li b.nil{font-size:.95rem}
+.kp .ft{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 .8rem;font-size:.95rem;color:var(--on-b);line-height:1.4;min-height:1.4em}
+.ek{display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;border-radius:.2rem;background:rgba(255,255,255,.42);vertical-align:-.08em}
 .kp .df.up{color:#8fe0c4}.kp .df.dn{color:#ffc0a0}
+.ko{display:grid;grid-template-rows:1fr 1fr;gap:.7rem}
+.ko .kp{display:flex;flex-direction:column;justify-content:center;gap:.3rem}
+.ko .kp+.kp{border-top:1px solid var(--basalt-3);padding-top:.7rem;margin:0}
+.ko .v b{font-size:2.6rem}
+.ko .bar{height:.5rem}
+.sst{display:flex;gap:.45rem;flex:none}
+.ss{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.25rem .5rem;background:var(--paper);border-radius:.7rem;padding:.5rem .95rem .6rem}
+.ss>span:first-child{font-size:1rem;font-weight:600;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss b{font-size:1.65rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ss div i{font-size:.95rem;font-weight:500;color:var(--slate);margin-left:.1rem}
+.sk{grid-column:1/-1;display:flex;gap:2px;height:.4rem;border-radius:99px;background:var(--line2);overflow:hidden}
+.sk i{background:var(--tc)}
+.sb2{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:.6rem}
+.zones{background:var(--paper);border-radius:.9rem;padding:.9rem 1.1rem 1rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;min-height:0}
+.zg{display:grid;column-gap:.3rem;position:relative;flex:none}
+.zg.bars{flex:1.15;min-height:3.6rem}
+.zg.bars+.zg.bars{flex:1}
+.zones h3{grid-column:1;grid-row:1/3;font-size:1.25rem;font-weight:800;align-self:center}
+.zt{grid-row:1;display:flex;align-items:baseline;gap:.5rem;justify-content:center;border:0;border-bottom:3px solid var(--tc);border-radius:.4rem .4rem 0 0;background:none;padding:.1rem 0 .25rem;white-space:nowrap;--fc:var(--tc)}
+.zt:hover{background:color-mix(in srgb,var(--tc) 9%,#fff)}
+.zt b{font-size:1.25rem;font-weight:800;color:var(--tc)}
+.zt span{font-size:1rem;font-weight:600;color:var(--slate)}
+.zh2{grid-row:2;text-align:center;line-height:1.2;padding-top:.3rem;min-width:0}
+.zh2 b{display:block;font-size:1.15rem;font-weight:800}
+.zh2 b span{font-size:.76em;font-weight:600;color:var(--slate)}
+.zh2 small{font-size:.88rem;color:var(--mute);white-space:nowrap}
+.zl{grid-column:1;grid-row:1;align-self:center;line-height:1.25;padding-right:.4rem;min-width:0}
+.zl b{display:block;font-size:1.08rem;font-weight:700;overflow-wrap:anywhere}
+.zl small{font-size:.92rem;color:var(--slate);font-weight:600}
+.zb{grid-row:1;display:grid;padding-top:1.7rem;min-width:0}
+.zb>span{position:relative;display:block;border-radius:.35rem .35rem 0 0;background:linear-gradient(to top,var(--tint),var(--tint))}
+.zb i{position:absolute;left:0;right:0;bottom:0;border-radius:.35rem .35rem 0 0;background:var(--tc);transition:height .4s cubic-bezier(.2,.8,.2,1)}
+.zb b.tp{background:none}
+.zb b{white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);padding:0 .3rem;background:var(--tint);border-radius:.3rem;font-size:1.32rem;font-weight:800;letter-spacing:-.04em;line-height:1.7rem;z-index:2}
+.ready .zb i{animation:grow .7s cubic-bezier(.25,.8,.25,1) backwards}
+@keyframes grow{from{height:0}}
+.av{grid-row:1;grid-column:2/-1;padding-top:1.7rem;display:grid;pointer-events:none;z-index:1;margin:0 -.3rem}
+.av span{position:relative}
+.av i{position:absolute;left:0;right:0;border-top:2px dashed #1720249c}
+.zn{grid-row:1;align-self:center;display:grid;place-items:center;height:2rem;border-radius:.35rem;background:var(--tint);color:#7d8a8e;font-weight:500;font-size:1.05rem}
+.zn.on{background:color-mix(in srgb,var(--tc) 20%,#fff);color:var(--ink);font-weight:800;font-size:1.25rem}
+.hi .zn.on{background:var(--tc);color:#fff}
+.zn.yes{background:color-mix(in srgb,var(--tc) 20%,#fff);color:var(--tc);font-weight:800}
+.zn.yes .ic{stroke-width:3.4;font-size:1.15rem}
+.zn.no{background:#f6e3e1;color:var(--bad);font-weight:800}
+.sc{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.6rem;min-height:0}
 .tw{flex:none;background:var(--paper);border-radius:.8rem;padding:.4rem .8rem .5rem;overflow-x:auto}
 .sumwrap .tw{flex:1.6 1 auto}
 table.all{width:100%;border-collapse:separate;border-spacing:3px 2px;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:1.12rem}
@@ -410,7 +494,8 @@ table.all{width:100%;border-collapse:separate;border-spacing:3px 2px;table-layou
 .all .lt td{font-size:1.02rem}
 .two{flex:1 1 9rem;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:.6rem}
 .look{background:var(--paper);border-radius:.8rem;padding:.8rem 1.1rem;min-height:0;overflow:auto;scrollbar-width:thin}
-.look h3{font-size:1.1rem;font-weight:800;margin-bottom:.35rem}
+.look h3{font-size:1.25rem;font-weight:800;margin-bottom:.35rem}
+.look h3 small{margin-left:.5rem;font-size:.8em;font-weight:600;color:var(--mute)}
 .look dl>div{display:grid;grid-template-columns:8.6rem minmax(0,1fr);align-items:center;padding:.26rem 0}
 .look dt{font-size:1.02rem;color:var(--slate);font-weight:600}
 .look dd{display:flex;flex-wrap:wrap;gap:.3rem}
@@ -418,6 +503,8 @@ table.all{width:100%;border-collapse:separate;border-spacing:3px 2px;table-layou
 .cp b{color:var(--tc)}
 .look .none{color:var(--mute);font-size:1.02rem}
 .nts li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.4rem;padding:.3rem 0;font-size:1.1rem}
+.nts.fx li{font-size:1.4rem}.nts.fl li{font-size:1.25rem}
+.nts li p{font-size:1em!important}
 .nts.many li{font-size:1rem;padding:.2rem 0}
 .nts li b{color:var(--tc)}
 .nts li p{font-weight:500}
@@ -491,19 +578,25 @@ table.all{width:100%;border-collapse:separate;border-spacing:3px 2px;table-layou
 .all[data-do]{border:0;background:none;color:var(--tc);font-size:.86rem;font-weight:700;padding:.15rem .1rem;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,var(--tc) 40%,transparent)}
 .zc header .all{flex-basis:100%;text-align:right;order:9;margin-top:-.35rem}
 .names{flex:1;display:grid;align-content:start;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));gap:.34rem;--nh:clamp(2.7rem,5.3vh,3.9rem)}
-.k-care .names{--nh:clamp(2.9rem,7.4vh,5rem)}
-.k-care .n{font-size:1.12rem}
 .n{position:relative;display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:var(--nh,2.75rem);border:1px solid var(--line);border-radius:.5rem;background:#fff;font-weight:600;font-size:1.06rem;padding:.2rem .3rem;transition:background .12s,border-color .12s,transform .1s;white-space:nowrap}
 button.n:hover{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 7%,#fff)}
 button.n:active{transform:scale(.96)}
 .n.on,button.n.on:hover{background:var(--tc);border-color:var(--tc);color:#fff}
 .n small{position:absolute;top:.16rem;left:.4rem;font-size:.7rem;font-weight:600;color:var(--mute);line-height:1.2}
 .n.on small{color:rgba(255,255,255,.86)}
-.n.r-jang span,.n.r-bu span,.n.out span{padding-top:.55rem}
+.n.up span,.n.up b,.n.out span{padding-top:.55rem}
 .n.out{border-style:dashed;color:var(--mute);font-weight:500;background:none}
-.n em{display:grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:var(--tc);color:#fff;font-size:.72em;font-weight:800;margin-top:.1rem}
-.n.on em{background:#fff;color:var(--tc)}
-.n.r-jang em,.n.r-bu em{margin-top:.55rem}
+.k-care .names{grid-template-columns:repeat(auto-fill,minmax(7.4rem,1fr));--nh:clamp(2.7rem,5.6vh,4.2rem)}
+.vb{position:relative;display:flex;min-width:0}
+.vb .n{flex:1;min-width:0}
+.vb.on .n,.vb.on button.n:hover{background:var(--lv);border-color:var(--lv);color:var(--li);padding-right:2.1rem}
+.vb.on .n small{color:var(--li);opacity:.86}
+.vb .n b{font-size:.92em;font-weight:800}
+.vb u{text-decoration:none}
+.entry.lead .vb{--tc:#566870}
+@media screen and (min-width:1600px){.k-care .names .n{font-size:1.16rem}}
+.vm{position:absolute;right:0;top:0;bottom:0;width:2rem;border:0;border-left:1px solid color-mix(in srgb,var(--li) 26%,transparent);border-radius:0 .5rem .5rem 0;background:none;color:var(--li);display:grid;place-items:center;padding:0;font-size:1rem}
+.vm:hover{background:color-mix(in srgb,var(--li) 18%,transparent)}
 .cnts{margin-top:.8rem;display:grid;gap:.3rem}
 .cnts h4,.gl+label,.rail2 h4{font-size:.86rem}
 .cnts h4{font-weight:700;color:var(--slate);border-top:1px solid var(--line2);padding-top:.6rem}
@@ -524,9 +617,9 @@ button.n:active{transform:scale(.96)}
 .tx{display:block;margin-top:.75rem}
 .tx>span{display:block;font-size:.9rem;font-weight:700;color:var(--slate);margin-bottom:.25rem}
 textarea,.tx input,.fs input,.f input,.ow input,.ow select,.pc4 input,.gate input{width:100%;border:1px solid var(--line);border-radius:.5rem;padding:.55rem .7rem;background:#fff;line-height:1.5;font-weight:500}
-textarea{resize:vertical;display:block}
+textarea{resize:vertical;display:block;field-sizing:content;min-height:calc(var(--r,3)*1.5em + 1.1rem + 2px)}
 @media (min-width:900px){.k-etc .zc textarea[rows='4']{min-height:19vh}}
-textarea:focus,.tx input:focus{outline:2px solid var(--tc,var(--ink));outline-offset:-1px;border-color:transparent}
+textarea:focus,.tx input:focus-visible{outline:2px solid var(--tc,var(--ink));outline-offset:-1px;border-color:transparent}
 ::placeholder{color:#7d8a8e;opacity:1}
 .rail2{position:sticky;top:0;display:flex;flex-direction:column}
 .rail2>h3{font-size:1.15rem;font-weight:800;margin-bottom:.4rem}
@@ -537,9 +630,10 @@ textarea:focus,.tx input:focus{outline:2px solid var(--tc,var(--ink));outline-of
 .gs.warn{color:#7a4b00;background:#fff3d1;border-radius:.4rem;padding:.4rem .6rem}
 .tl{border:0;background:none;padding:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 .me{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line2)}
-.me>span{flex:1 1 8rem;font-weight:600;font-size:.98rem}
-.me:has(.n+.n)>span{flex-basis:100%}
-.me .n+.n,.me:has(.n+.n) .n{flex:1}
+.me>span:first-child{flex:1 1 8rem;font-weight:600;font-size:.98rem}
+.me:has(.vb)>span:first-child{flex-basis:100%}
+.me .vb{flex:1 1 8.4rem}
+.me:has(.vb)>.n{flex:1 1 5rem}
 .me .n{min-height:2.3rem;padding:0 .8rem;font-size:.94rem}
 .btn.nx{margin-top:1rem;background:var(--tc);height:3rem}
 .btn.nx:hover{background:color-mix(in srgb,var(--tc) 86%,#000)}
@@ -553,6 +647,7 @@ textarea:focus,.tx input:focus{outline:2px solid var(--tc,var(--ink));outline-of
 .big3{display:grid;gap:.6rem}
 .big3>div{display:flex;align-items:baseline;gap:.2rem}
 .big3 small{flex:1;font-size:.96rem;font-weight:600;color:var(--slate)}
+.big3 u{min-width:3.6rem;text-align:right;text-decoration:none;font-size:1.05rem;font-weight:600;color:var(--slate)}
 .big3 b{font-size:1.7rem;font-weight:800;letter-spacing:-.04em}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-weight:700}
 .yn{display:inline-flex;border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
@@ -571,8 +666,10 @@ textarea:focus,.tx input:focus{outline:2px solid var(--tc,var(--ink));outline-of
 .mt2 tbody th{text-align:left}
 .dots{display:inline-flex;gap:.28rem;vertical-align:middle}
 .dots i{width:.95rem;height:.95rem;border-radius:50%;background:#dbe2e2}
-.dots.sq i{border-radius:.2rem}
+.dots.sq i:not(.on){background:#edf1f1}
+.dots.sq i{border-radius:.2rem;width:1.25rem;height:1.25rem;display:grid;place-items:center;font-size:.8rem;font-weight:800;line-height:1}
 .dots i.on{background:var(--tc)}
+.dots.sq i.on{background:var(--lv);color:var(--li)}
 .dots i.na{background:none;box-shadow:inset 0 0 0 1px var(--line)}
 
 .entry.lead{--tc:#2c393f;background:var(--quartz)}
@@ -603,7 +700,6 @@ textarea:focus,.tx input:focus{outline:2px solid var(--tc,var(--ink));outline-of
 .evs p{margin-top:.5rem;color:var(--slate)}
 .evs b{color:var(--ink)}
 .self .me:first-of-type{margin-top:.5rem}
-.self .me>span{flex-basis:100%}
 
 /* ═════════ 설정 · 입장 · 알림 ═════════ */
 dialog{border:0;padding:0;border-radius:1rem;width:min(46rem,calc(100vw - 1.5rem));max-height:min(88dvh,52rem);background:var(--paper);color:var(--ink);overflow:hidden}
@@ -735,7 +831,8 @@ dialog:focus{outline:none}
   .opens{grid-template-columns:minmax(0,1fr);flex:none}
   .op{padding:1.2rem 1.2rem;overflow:visible}
   .ops{grid-auto-rows:auto;padding-top:.8rem}
-  .or,.ops.one .or{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:.6rem}
+  .or,.ops.one .or,.or.mm:not(.ch1),.ops.one .or.mm:not(.ch1){grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:.6rem}
+  .or.mm:not(.ch1) .om{grid-column:1}
   .cc{flex:none;height:12rem}
   .onum b,.ops.one .onum b,.ev .onum b{font-size:4.2rem}
   .onum i,.ops.one .onum i,.ev .onum i{font-size:1.25rem}
@@ -746,11 +843,36 @@ dialog:focus{outline:none}
   .all th,.all td{height:2.1rem}
   .sh{flex-direction:column;align-items:flex-start;gap:.5rem}
   .sa{flex-wrap:wrap}
-  .kpis{grid-template-columns:1fr 1fr;gap:1.1rem 0;padding:1rem .2rem}
+  .sumwrap .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem 0;padding:1.1rem .1rem}
   .kp{padding:0 .9rem}
-  .kp:nth-child(odd){border-left:0}
-  .kp .v b{font-size:2.3rem}
-  .kp>p{white-space:normal}
+  .kr:nth-child(even){border-right:0}
+  .kr{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start;row-gap:.5rem}
+  .rg{max-width:9rem;margin:auto}
+  .kp .v b{font-size:2.2rem}.kp .v i{font-size:1rem}
+  .kr li b{font-size:1.15rem}
+  .kr li button{padding:.28rem .1rem}
+  .kp>p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem;line-height:1.25}
+  .kp>p small{margin-left:0;white-space:nowrap}
+  .ko{grid-column:1/-1;grid-template:none;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--basalt-3);padding-top:1.1rem}
+  .ko .kp{justify-content:flex-start}
+  .ko .kp+.kp{border-top:0;border-left:1px solid var(--basalt-3);padding-top:0}
+  .sst{display:grid;grid-template-columns:1fr 1fr}
+  .ss:last-child:nth-child(odd){grid-column:1/-1}
+  .ss b{font-size:1.4rem}
+  .sb2{display:flex;flex-direction:column}
+  .zones{--lab:0px;--tgap:.45rem;padding:.9rem .7rem 1rem;gap:.7rem}
+  .zg{column-gap:.16rem}
+  .zones h3{display:none}
+  .zh2 small,.zh2 b span{display:none}
+  .zt span{display:none}
+  .zl{grid-column:1/-1;display:flex;align-items:baseline;gap:.5rem;padding:0 0 .25rem}
+  .zl b{display:inline}
+  .zb,.av,.zn{grid-row:2}
+  .zg.bars,.zg.bars+.zg.bars{flex:none;grid-template-rows:auto 7.6rem}
+  .zb b{font-size:.98rem;letter-spacing:-.06em}
+  .zn{height:1.9rem;font-size:.95rem}.zn.on{font-size:1.05rem}
+  .meet .zn{font-size:.86rem;letter-spacing:-.06em}
+  .sc{display:flex;flex-direction:column}
   .tw{padding:.4rem;-webkit-overflow-scrolling:touch}
   table.all{min-width:52rem}
   .all tr>:first-child{position:sticky;left:0;background:var(--paper);z-index:1;width:7rem;border-radius:0}
@@ -783,7 +905,12 @@ dialog:focus{outline:none}
   .btn.nx{height:3.4rem;font-size:1.08rem}
   .brush{flex-wrap:wrap;padding:.7rem .7rem 0;gap:.4rem}
   .brush button{flex:1;justify-content:center;padding:.6rem .4rem;font-size:1rem;gap:.35rem}
-  .brush p{flex-basis:100%;margin:.1rem 0 0;font-size:.98rem;text-align:center}
+  .brush p{flex-basis:100%;margin:.1rem 0 0;font-size:.95rem;text-align:center}
+  .brush .lvk{margin:auto}
+  .k-care .names{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .vb .n{gap:.25rem}
+  .vb.on .n,.vb.on button.n:hover{padding-right:2rem}
+  .names .vb u{display:none}
   .dg>header{flex-wrap:wrap;gap:.4rem}
   .dg>header .ib{order:-1;margin-left:auto}
   .dg>header h2{order:-2}
@@ -839,10 +966,18 @@ dialog:focus{outline:none}
   .evn dl{gap:.6rem 1rem}.evn dd b{font-size:1.7rem}.evn .bar{margin:.8rem 0 1rem}
   .ev{padding-top:1rem}
   .slab.lite{height:3.2rem}
-  .kpis{padding:.5rem .4rem .55rem}
-  .kp .v b{font-size:2.3rem}
-  .kp small{margin-top:.2rem}
-  .kp .bar,.kp .gb{margin-top:.3rem}
+  .kpis{padding:.65rem .2rem}
+  .kr{row-gap:.1rem}
+  .kp .ft{font-size:.88rem;gap:0 .6rem}
+  .rail{width:1.85rem;height:5.6rem;margin-top:-2.8rem}.rail.prev{left:.15rem}.rail.next{right:.15rem}
+  .kp .v b{font-size:2.3rem}.ko .v b{font-size:2rem}
+  .kr li button{padding:.1rem .3rem}
+  .ko{gap:.4rem}.ko .kp{gap:.15rem}.ko .kp+.kp{padding-top:.4rem}
+  .ss{padding:.3rem .8rem .4rem}.ss b{font-size:1.4rem}
+  .zones{padding:.55rem .9rem .65rem 1rem;gap:.2rem}
+  .zb,.av{padding-top:1.4rem}.zb b{font-size:1.15rem;line-height:1.4rem}
+  .zn{height:1.6rem}
+  .zh2{padding-top:.1rem}
   .sumwrap,.trend{gap:.4rem}
   .sh h2{font-size:1.45rem}
   .sumwrap .tw{padding:.2rem .8rem .3rem}
@@ -877,10 +1012,12 @@ dialog:focus{outline:none}
   body{background:#fff!important;overflow:visible}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #app{display:block;height:auto}
-  #top,.rail,.foot,.sa .btn,.zm,#tip,#toast,#over{display:none!important}
+  #top,.rail,.foot,.sa .btn,.sa .seg,.zm,#tip,#toast,#over{display:none!important}
   .page{position:static;height:192mm}
   .p-sum.page{height:auto}
-  .p-sum .sumwrap{height:auto;min-height:192mm}
+  .p-sum .sumwrap{height:auto;min-height:192mm;padding-right:1px}
+  .p-sum .zones{max-height:41rem}
+  .p-sum .zones,.p-sum .kpis,.p-sum .tw{break-inside:avoid}
   .p-sum .look{overflow:visible}
   .p-sum .tw{flex:none}
   .p-sum .all th,.p-sum .all td{height:3.35rem}
@@ -1008,7 +1145,7 @@ function paint(el, html) {
    S.cfg      { items, social, day, pace }                   설정
    S.rosters  { '적용 시작 주(일요일)': 조직도 }               조직도는 바뀐 주부터 새 판이 적용됨
    S.weeks    { '주 시작(일요일)': {
-                 a:{사람:1}  활동자   g:{사람:1}  심방한 사람   v:{사람:1}  심방받은 사람
+                 a:{사람:1}  활동자   g:{사람:횟수}  심방한 사람   v:{사람:횟수}  심방받은 사람
                  z:{구역:{ r:{항목:수}, s:{항목:수}, m:1|0 구역회의, mn:'회의 내용', n:'특이사항' }}
                  t:{팀:{ goal, exp, plan, sn, m, mn, n, done }}
                  b:{ o:{'2027-01':{n,memo}}, done }           복음방팀장
@@ -1095,9 +1232,9 @@ const asText = v => typeof v === 'string' || typeof v === 'number' ? String(v).s
 const as01 = v => v === 1 || v === 0 ? v : undefined;
 const pickAll = (o, f, key = isId) => { const r = {}; for (const [k, v] of Object.entries(isObj(o) ? o : {})) { const x = key.test(k) ? f(v) : undefined; if (x !== undefined) r[k] = x; } return r; };
 const pickOnly = (o, spec) => { const r = {}; for (const [k, f] of Object.entries(spec)) { const x = isObj(o) && o[k] != null ? f(o[k]) : undefined; if (x !== undefined) r[k] = x; } return r; };
-const marks = o => pickAll(o, v => v ? 1 : undefined), counts = o => pickAll(o, asNum);
+const marks = o => pickAll(o, v => v ? 1 : undefined), counts = o => pickAll(o, asNum), visits = o => pickAll(o, v => Math.min(99, asNum(v) || 0) || undefined);
 const cleanWeek = w => pickOnly(w, {
-  a: marks, g: marks, v: marks,
+  a: marks, g: visits, v: visits,
   z: o => pickAll(o, z => pickOnly(z, { r: counts, s: counts, m: as01, mn: asText, n: asText }), isNo),
   t: o => pickAll(o, t => pickOnly(t, { goal: asNum, exp: asNum, plan: asText, sn: asText, m: as01, mn: asText, n: asText, done: asNum }), isNo),
   b: b => pickOnly(b, { o: o => pickAll(o, r => pickOnly(r, { n: asNum, memo: asText, keep: asNum, off: asNum }), isMon), done: asNum }),
@@ -1139,7 +1276,8 @@ function teamTouched(W, R, t) {
   return t.zones.some(z => { const Z = getAt(W, ['z', z]); return Z && (filled(Z) || Z.m === 0); });
 }
 const newUnit = () => ({
-  base: 0, in: 0, sumBase: 0, weeks: 0, act: 0, g: new Set(), v: new Set(), r: {}, s: {},
+  base: 0, in: 0, sumBase: 0, weeks: 0, act: 0, g: new Set(), v: new Set(), gn: 0, vn: 0,      // g·v = 사람, gn·vn = 횟수
+  r: {}, s: {},
   goal: 0, hasGoal: false, exp: 0, m1: 0, m0: 0, notes: [], meets: [], plans: [], sns: [], done: 0, touched: false,
 });
 const addN = (o, src) => { for (const [k, v] of Object.entries(src || {})) o[k] = (o[k] || 0) + (Number(v) || 0); };
@@ -1153,7 +1291,7 @@ function calc(weeks) {
     t.zones.forEach(z => { out.z[z] = newUnit(); out.z[z].base = counted(R, z).length; });
   });
   out.region.base = sum(R.teams, t => out.t[t.no].base) + R.leaders.length;
-  const mark = (id, f) => { (out.p[id] ??= { a: 0, g: 0, v: 0 })[f]++; };
+  const mark = (id, f, n = 1) => { (out.p[id] ??= { a: 0, g: 0, v: 0 })[f] += n; };
 
   for (const w of weeks) {
     const W = S.weeks[w] || {}, RW = rosterFor(w);
@@ -1168,8 +1306,7 @@ function calc(weeks) {
       T.sumBase += tb; T.in = out.t[t.no].base;
       const hit = (id, units) => {
         if (W.a?.[id]) { units.forEach(u => u.act++); mark(id, 'a'); }
-        if (W.g?.[id]) { units.forEach(u => u.g.add(id)); mark(id, 'g'); }
-        if (W.v?.[id]) { units.forEach(u => u.v.add(id)); mark(id, 'v'); }
+        for (const f of ['g', 'v']) { const n = W[f]?.[id]; if (n) { units.forEach(u => { u[f].add(id); u[f + 'n'] += n; }); mark(id, f, n); } }
       };
       hit(t.lead.i, [T]);
       for (const z of t.zones) {
@@ -1194,8 +1331,7 @@ function calc(weeks) {
       G.weeks++; G.touched = true; G.sumBase += RW.leaders.length;
       RW.leaders.forEach(p => {
         if (W.a?.[p.i]) { G.act++; mark(p.i, 'a'); }
-        if (W.g?.[p.i]) { G.g.add(p.i); mark(p.i, 'g'); }
-        if (W.v?.[p.i]) { G.v.add(p.i); mark(p.i, 'v'); }
+        for (const f of ['g', 'v']) { const n = W[f]?.[p.i]; if (n) { G[f].add(p.i); G[f + 'n'] += n; mark(p.i, f, n); } }
       });
     }
   }
@@ -1206,7 +1342,7 @@ function calc(weeks) {
     G.act += T.act; G.sumBase += T.sumBase; G.in += T.in; G.exp += T.exp; G.goal += T.goal; G.hasGoal ||= T.hasGoal;
     G.m1 += T.m1; G.m0 += T.m0; G.zm1 += T.zm1 || 0; G.zm0 += T.zm0 || 0;
     addN(G.r, T.r); addN(G.s, T.s);
-    T.g.forEach(i => G.g.add(i)); T.v.forEach(i => G.v.add(i));
+    T.g.forEach(i => G.g.add(i)); T.v.forEach(i => G.v.add(i)); G.gn += T.gn; G.vn += T.vn;
     if (!T.touched) out.miss.push(t.no);
   });
   for (const u of [G, ...Object.values(out.t), ...Object.values(out.z)]) {
@@ -1397,7 +1533,7 @@ const PAGES = [
 ];
 const SECS = [['main', '메인'], ['ev', '전도'], ['care', '신앙관리'], ['etc', '기타'], ['open', '개강 현황'], ['sum', '지역 결과']];
 const TABS = [['ev', '전도'], ['care', '신앙관리'], ['etc', '기타']];
-const ui = { view: 'deck', page: 0, team: 0, tab: 'ev', brush: 'v', mode: 'week', week: '', month: '', tmode: 'week', ttable: false };
+const ui = { view: 'deck', page: 0, team: 0, tab: 'ev', brush: 'v', mode: 'week', week: '', month: '', tmode: 'week', ttable: false, stable: false };
 
 /* ───────── 화면 조각 ───────── */
 const f1 = n => Number.isInteger(n) ? String(n) : (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '');
@@ -1405,6 +1541,10 @@ const rateHTML = r => r == null ? '<b class="nil">–</b>' : `<b>${p100(r)}</b><
 const numHTML = (n, u = '') => n == null ? '<b class="nil">–</b>' : `<b>${f1(n)}</b>${u ? `<i>${u}</i>` : ''}`;
 const barHTML = r => `<span class="bar"><i style="width:${r == null ? 0 : clamp(r * 100, 0, 100)}%"></i></span>`;
 const oneLine = s => esc(s).replace(/\n+/g, ' · ');
+
+/* 심방 횟수 → 색 단계 (1회 옅게 … 5회부터 가장 진하게) */
+const lv = n => 'l' + clamp(n, 1, 5);
+const lvKey = () => `<span class="lvk"><i class="l1">1</i><i class="l2">2</i><i class="l3">3</i><i class="l4">4</i><i class="l5">5회 이상</i></span>`;
 
 /* 지난주(지난달)와의 차이 */
 function diffHTML(cur, prev, unit) {
@@ -1481,7 +1621,7 @@ function coreRing(C) {
   const at = (deg, r) => [Math.round(Math.cos((deg - 90) * D) * r * 10) / 10, Math.round(Math.sin((deg - 90) * D) * r * 10) / 10];
   const dot = (p, deg, r, size, tag, cap = '') => {
     const [x, y] = at(deg, r), f = C.p[p.i], on = f && (f.a || f.g || f.v);
-    const did = f ? [f.a && '활동', f.g && '심방함', f.v && '심방받음'].filter(Boolean).join(' · ') : '';
+    const did = f ? [f.a && '활동', f.g && `심방함 ${f.g}회`, f.v && `심방받음 ${f.v}회`].filter(Boolean).join(' · ') : '';
     return `<circle cx="${x}" cy="${y}" r="${size}" class="d${cap}${on ? ' on' : ''}${COUNTED[p.r] || cap ? '' : ' out'}" data-p="${p.i}" style="--o:${Math.round(r)}" data-tip="${esc(p.n)}|${tag}${did ? ' · ' + did : ''}"/>`;
   };
   let deg = TG / 2, html = '';
@@ -1537,7 +1677,7 @@ function pageMain(C) {
       <div class="cta"><button type="button" class="btn go" data-do="start">${icon('play')}회의 시작</button>${demo()
         ? '<button type="button" class="btn line" data-do="demo">예시 끝내기</button>'
         : '<button type="button" class="btn line" data-do="demo">예시로 둘러보기</button>'}</div>
-      <p class="tipline">${phone() ? '회의 화면은 아래 화살표로 넘깁니다.' : '회의 화면은 빈 곳을 누르거나 → 키로 넘어갑니다.'}</p>
+      <p class="tipline">${phone() ? '회의 화면은 아래 화살표로 넘깁니다.' : '회의 화면은 양옆의 화살표 단추로 넘깁니다.'}</p>
     </div>`;
 }
 
@@ -1552,11 +1692,11 @@ function namesBoard(C, kind) {
     const n = kind === 'act' ? f.a : f.v, seen = C.z[z].touched;
     const what = kind === 'act'
       ? (C.month ? `${C.W}주 중 ${f.a}주 활동` : f.a ? '활동함' : '활동 기록 없음')
-      : (C.month ? `심방받음 ${f.v}주 · 심방함 ${f.g}주` : [f.v && '심방받음', f.g && '심방함'].filter(Boolean).join(' · ') || '심방 기록 없음');
+      : [f.v && `심방받음 ${f.v}회`, f.g && `심방함 ${f.g}회`].filter(Boolean).join(' · ') || '심방 기록 없음';
     const tip = `${esc(p.n)}|${z}구역 ${ROLE[p.r]}${out ? ' · 재적 계산에서 뺌' : seen ? ' · ' + what : ''}`;
-    const badge = kind === 'care' && f.g && !out ? '<em>한</em>' : '';
-    const k = C.month && n ? ` k" style="grid-column:${L.z[z]};grid-row:${row};--k:${Math.round(n / W * 100)}%` : `" style="grid-column:${L.z[z]};grid-row:${row}`;
-    return `<div class="c t${t.no}${out ? ' out' : n ? ' on' + (C.month && n / W < .55 ? ' lo' : '') : ''}${k}" data-p="${p.i}" data-tip="${tip}"><span>${esc(p.n)}</span>${badge}</div>`;
+    const care = kind === 'care' && !out, badge = (care && n > 1 ? `<b class="q">${n}</b>` : '') + (care && f.g ? `<em>한${f.g > 1 ? f.g : ''}</em>` : '');
+    const k = !care && C.month && n ? ` k" style="grid-column:${L.z[z]};grid-row:${row};--k:${Math.round(n / W * 100)}%` : `" style="grid-column:${L.z[z]};grid-row:${row}`;
+    return `<div class="c t${t.no}${out ? ' out' : !n ? '' : care ? ' on ' + lv(n) : ' on' + (C.month && n / W < .55 ? ' lo' : '')}${k}" data-p="${p.i}" data-tip="${tip}"><span>${esc(p.n)}</span>${badge}</div>`;
   };
   const cells = zs.map(([z, t]) => of(z, 'jang').map((p, i) => cell(p, z, t, r1 + i)).join('') + of(z, 'bu').map((p, i) => cell(p, z, t, r2 + i)).join('') + of(z, 'won', 'excl', 'ga').map((p, i) => cell(p, z, t, r3 + i)).join('')).join('');
   const heads = zs.map(([z, t]) => {
@@ -1649,9 +1789,9 @@ function pageCare(C) {
   const G = C.region, W = C.month;
   const top = slab(C, 'care',
     metric(W ? '심방률 (한 번이라도 받은 사람)' : '심방률', rateHTML(G.vRate), diffRate(G.vRate, C.pv.region.vRate), 'big') +
-    metric('심방받은 사람', numHTML(G.touched ? G.v.size : null, '명'), G.touched ? `재적 ${G.in}명 가운데` : '') +
-    metric('심방한 사람', numHTML(G.touched ? G.g.size : null, '명'), G.g.size ? `한 사람이 평균 ${f1(G.v.size / G.g.size)}명` : ''),
-    `<span class="lg"><i class="lo1"></i>심방받음</span><span class="lg"><em class="bd">한</em>심방함</span>`);
+    metric('심방받은 사람', numHTML(G.touched ? G.v.size : null, '명'), G.touched ? `모두 ${G.vn}회 받음` : '') +
+    metric('심방한 사람', numHTML(G.touched ? G.g.size : null, '명'), G.touched ? `모두 ${G.gn}회 함` : ''),
+    `<span class="lg">심방받은 횟수</span>${lvKey()}<span class="lg"><em class="bd">한</em>심방한 사람 (숫자는 횟수)</span>`);
   if (phone()) return top + listBoard(C, (z, Z) => zoneLine(C, z, `${barHTML(Z.vRate)}<span class="pzv">${rateHTML(Z.vRate)}</span><small>${Z.touched ? `받음 ${Z.v.size} · 함 ${Z.g.size}` : '기입 전'}</small>`, 'w2'), (t, T) => `<span class="ptv">${rateHTML(T.vRate)}</span>`);
   return top + namesBoard(C, 'care');
 }
@@ -1686,19 +1826,20 @@ function pageOpen(C) {
   const O = openInfo(C.last), R = C.R, L = r => R.leaders.find(p => p.role === r)?.n || '', one = O.bi.rows.length === 1;
   const row = r => {
     const hist = biHistory(r.k, C.last), now = hist.length ? hist[hist.length - 1].v : r.n;
-    return `<div class="or"><div class="oh"><h3>${openName(r.k)}</h3><div class="onum">${r.n == null ? '<b class="nil">–</b><i>기입 전</i>' : `<b>${r.n}</b><i>명 진행 중</i>`}</div>
+    const chart = hist.length > 1;
+    return `<div class="or${chart ? ' ch1' : ''}${r.memo ? ' mm' : ''}"><div class="oh"><h3>${openName(r.k)}</h3><div class="onum">${r.n == null ? '<b class="nil">–</b><i>기입 전</i>' : `<b>${r.n}</b><i>명 진행 중</i>`}</div>
       <p>${r.n != null && r.prev != null ? diffHTML(r.n, r.prev, '명') : r.prev != null ? `지난 기록 ${r.prev}명` : ''}</p></div>
-      ${hist.length > 1 ? colsHTML(hist.map(h => ({ x: h.x, v: h.v, now: h.k === C.last, tip: `${weekInfo(h.k).label}|${openName(r.k)} 진행 ${h.v}명` })), Math.max(...hist.map(h => h.v), 1), `${openName(r.k)} 주차별 진행 인원`) : ''}
-      ${r.memo ? `<div class="om">${esc(r.memo)}</div>` : ''}</div>`;
+      ${chart ? colsHTML(hist.map(h => ({ x: h.x, v: h.v, now: h.k === C.last, tip: `${weekInfo(h.k).label}|${openName(r.k)} 진행 ${h.v}명` })), Math.max(...hist.map(h => h.v), 1), `${openName(r.k)} 주차별 진행 인원`) : ''}
+      ${r.memo ? `<div class="om ${fit([r.memo])}">${esc(r.memo)}</div>` : ''}</div>`;
   };
-  const bi = `<section class="op"><header><p>복음방팀장 <b>${esc(L('복음방팀장'))}</b></p><h2>복음방 진행 인원</h2>${one ? '' : `<div class="tot">합계 <b>${O.bi.total}명</b></div>`}</header><div class="ops${one ? ' one' : ''}">${O.bi.rows.map(row).join('')}</div></section>`;
+  const bi = `<section class="op"><header><p>복음방팀장 <b>${esc(L('복음방팀장'))}</b></p><h2>개강 진행 인원</h2>${one ? '' : `<div class="tot">합계 <b>${O.bi.total}명</b></div>`}</header><div class="ops${one ? ' one' : ''}">${O.bi.rows.map(row).join('')}</div></section>`;
   const e = O.ev, rate = e.goal ? e.cum / e.goal : null;
   const pace = cfg('pace') || {}, N = Math.max(5, e.steps.length), hasPace = Object.keys(pace).length > 0;
   const cols = Array.from({ length: N }, (_, i) => {
     const n = i + 1, st = e.steps[i], pc = Number(pace[n]) || null;
     return { x: `${n}주`, v: st ? st.cum : null, now: !!st && i === e.steps.length - 1, pace: pc, tip: `${n}주차${st ? ` (${weekInfo(st.k).short})` : ''}|${st ? `누적 ${st.cum}명 · 이 주 ${st.add}명` : '아직 오지 않은 주'}${pc ? `|기준 ${pc}명` : ''}` };
   });
-  return `<header class="slab lite"><div class="s-t"><p>개강 현황</p><h2>복음방과 도구받기 진행</h2></div><div class="s-m"></div><div class="s-e"><button type="button" class="btn line sm" data-do="lead">${icon('zoom')}크게 열어 기입</button></div></header>
+  return `<header class="slab lite"><div class="s-t"><p>개강 현황</p><h2>개강과 도구받기 진행</h2></div><div class="s-m"></div><div class="s-e"><button type="button" class="btn line sm" data-do="lead">${icon('zoom')}크게 열어 기입</button></div></header>
     <div class="opens">${bi}<section class="op dark"><header><p>전도팀장 <b>${esc(L('전도팀장'))}</b></p><h2>${openName(e.o)} 도구받기 진행</h2></header>
       <div class="ev"><div class="evn"><div class="onum"><b>${e.cum}</b><i>/ 목표 ${e.goal}명</i></div>${barHTML(rate)}
           <dl><div><dt>달성률</dt><dd>${rateHTML(rate)}</dd></div><div><dt>남은 수</dt><dd>${numHTML(e.need, '명')}</dd></div><div><dt>${C.month ? '마지막 주 달성' : '이번 주 달성'}</dt><dd>${numHTML(e.week, '명')}</dd></div><div><dt>지금</dt><dd>${e.no ? numHTML(e.no, '주차') : '<b class="nil">–</b>'}</dd></div></dl>${e.memo ? `<div class="om">${esc(e.memo)}</div>` : ''}</div>
@@ -1720,51 +1861,84 @@ function colsHTML(cols, top, label, goal) {
 }
 
 /* ───────── 지역 전체 결과: 이 한 장으로 끝 ───────── */
+/* 코어 고리: 로고처럼 팀마다 호 하나. 호가 찬 만큼이 그 팀의 비율.
+   f(팀) = { v: 0~1 채움, e: 0~1 예정까지 } 또는 { parts: [구역마다 0~1] } */
+function gaugeHTML(R, f, label) {
+  const N = R.teams.length, span = 360 / N, D = Math.PI / 180, r = 84;
+  const pt = d => `${(100 + r * Math.sin(d * D)).toFixed(2)} ${(100 - r * Math.cos(d * D)).toFixed(2)}`;
+  const arc = (a, b, cls, k) => `<path class="${cls}" d="M${pt(a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${pt(b)}" pathLength="100"${k == null ? '' : ` stroke-dasharray="${(clamp(k, 0, 1) * 100).toFixed(1)} 200"`}/>`;
+  return `<svg class="rg" viewBox="0 0 200 200" role="img" aria-label="${esc(label)}">${R.teams.map((t, i) => {
+    const u = f(t), at = span * i, fill = (a, b, k, cls) => k ? arc(a, b, cls, k) : '';
+    if (u.parts) {
+      const a = at + 3.5, w = (span - 7) / u.parts.length;
+      return `<g class="t${t.no} seg">${u.parts.map((p, k) => arc(a + w * k + 1.1, a + w * (k + 1) - 1.1, 'gt0') + fill(a + w * k + 1.1, a + w * (k + 1) - 1.1, p, 'gv')).join('')}</g>`;
+    }
+    const a = at + 8.5, b = at + span - 8.5;
+    return `<g class="t${t.no}">${arc(a, b, 'gt0')}${u.e > (u.v || 0) ? fill(a, b, u.e, 'ge') : ''}${fill(a, b, u.v, 'gv')}</g>`;
+  }).join('')}</svg>`;
+}
 function pageSum(C) {
-  const { R } = C, G = C.region, O = openInfo(C.last), gi = goalItem(), P = C.pv.region, zs = zonesOf(R), W = C.month;
-  const nz = zs.length * Math.max(1, C.W), nt = R.teams.length * Math.max(1, C.W);
-  const k = (label, value, sub, extra = '', cls = '') => `<div class="kp ${cls}"><p>${label}</p><div class="v">${value}</div>${extra}<small>${sub || '&nbsp;'}</small></div>`;
-  const kpi = `<div class="kpis">
-    ${k(W ? '활동률 (주 평균)' : '활동률', rateHTML(G.aRate), G.touched ? `${f1(G.aN)} / ${G.in}명${diffRate(G.aRate, P.aRate)}` : '기입 전', barHTML(G.aRate))}
-    ${k(`${esc(gi.name)} 목표 대비`, G.hasGoal || G.touched ? `<b>${f1(G.tool)}</b><i>/ ${G.hasGoal ? G.goal : '–'}명</i>` : '<b class="nil">–</b>', G.touched ? `${G.gRate == null ? '목표 미정' : `달성률 ${p100(G.gRate)}%`} · 예정 ${G.exp}명` : '기입 전', goalHTML(G.tool, G.exp, G.goal))}
-    ${k(W ? '심방률 (한 번이라도)' : '심방률', rateHTML(G.vRate), G.touched ? `받음 ${G.v.size}명 · 함 ${G.g.size}명${diffRate(G.vRate, P.vRate)}` : '기입 전', barHTML(G.vRate))}
-    ${k('구역회의', G.touched ? `<b>${G.zm1}</b><i>/ ${nz}</i>` : '<b class="nil">–</b>', G.touched ? `팀회의 ${G.m1} / ${nt}` : '기입 전', barHTML(G.touched ? G.zm1 / nz : null))}
-    ${k(O.bi.rows.length > 1 ? '복음방 합계' : `${openName(O.bi.rows[0].k)} 복음방`, O.bi.any ? `<b>${O.bi.total}</b><i>명 진행</i>` : '<b class="nil">–</b>', O.bi.any ? (O.bi.rows.length > 1 ? O.bi.rows.map(r => `${monthNo(r.k)}월 ${r.n ?? '–'}`).join(' · ') : diffHTML(O.bi.rows[0].n, O.bi.rows[0].prev, '명')) : '기입 전', '', 'op1')}
-    ${k(`${openName(O.ev.o)} 도구받기`, `<b>${O.ev.cum}</b><i>/ ${O.ev.goal}명</i>`, `${O.ev.no ? O.ev.no + '주차 · ' : ''}남은 수 ${O.ev.need}명`, barHTML(O.ev.goal ? O.ev.cum / O.ev.goal : null), 'op2')}</div>`;
+  const { R, L } = C, G = C.region, O = openInfo(C.last), gi = goalItem(), P = C.pv.region, zs = zonesOf(R), W = C.month;
+  const nz = zs.length * Math.max(1, C.W), nt = R.teams.length * Math.max(1, C.W), T = t => C.t[t.no], pc = r => r == null ? '–' : `${p100(r)}<small>%</small>`;
+  const ring = (name, note, f, value, list, foot) => `<section class="kp kr"><p>${name}${note ? `<small>${note}</small>` : ''}</p>
+      <div class="rw">${gaugeHTML(R, f, `${name}: ${R.teams.map(t => `${t.no}팀 ${String(list(T(t), t)).replace(/<[^>]+>/g, '')}`).join(', ')}`)}<div class="v">${value}</div></div>
+      <ul>${R.teams.map(t => `<li class="t${t.no}"><button type="button" data-do="team:${t.no}" data-team="${t.no}"><i></i><span>${t.no}팀</span><b class="${T(t).touched ? '' : 'nil'}">${T(t).touched ? list(T(t), t) : '기입 전'}</b></button></li>`).join('')}</ul>
+      <small class="ft">${foot}</small></section>`;
+  const band = `<div class="kpis">
+    ${ring('활동률', W ? '주 평균' : '', t => ({ v: T(t).aRate }), rateHTML(G.aRate), u => pc(u.aRate), G.touched ? `<span>활동자 ${f1(G.aN)}/${G.in}명</span>${diffRate(G.aRate, P.aRate)}` : '기입 전')}
+    ${ring(esc(gi.name), '목표 대비', t => ({ v: T(t).gRate, e: T(t).goal ? (T(t).tool + T(t).exp) / T(t).goal : 0 }), G.hasGoal || G.touched ? `<b>${f1(G.tool)}</b><i>/ ${G.hasGoal ? G.goal : '–'}명</i>` : '<b class="nil">–</b>', u => `${f1(u.tool)}<small>/${u.hasGoal ? u.goal : '–'}</small>`, G.touched ? `<span>${G.gRate == null ? '목표 미정' : `달성률 ${p100(G.gRate)}%`}</span><span>${G.exp ? '<i class="ek"></i>' : ''}예정 ${G.exp}명</span>` : '기입 전')}
+    ${ring('심방률', W ? '한 번이라도 받은 사람' : '', t => ({ v: T(t).vRate }), rateHTML(G.vRate), u => pc(u.vRate), G.touched ? `<span>받음 ${G.v.size}명 · ${G.vn}회</span>${diffRate(G.vRate, P.vRate)}` : '기입 전')}
+    ${ring('구역회의', '', t => ({ parts: t.zones.map(z => C.z[z].weeks ? C.z[z].m1 / C.z[z].weeks : 0) }), G.touched ? `<b>${G.zm1}</b><i>/ ${nz}</i>` : '<b class="nil">–</b>', (u, t) => `${u.zm1 || 0}<small>/${t.zones.length * u.weeks}</small>`, G.touched ? `<span>팀회의 ${G.m1}/${nt}</span>` : '기입 전')}
+    <div class="ko"><section class="kp op1"><p>개강 진행 인원</p><div class="v">${O.bi.any ? `<b>${O.bi.total}</b><i>명 진행</i>` : '<b class="nil">–</b>'}</div><small class="ft">${O.bi.any ? O.bi.rows.map(r => `<span>${openName(r.k)} ${r.n == null ? '–' : r.n + '명'}</span>`).join('') : '기입 전'}</small></section>
+      <section class="kp op2"><p>${openName(O.ev.o)} 도구받기</p><div class="v"><b>${O.ev.cum}</b><i>/ ${O.ev.goal}명</i></div>${barHTML(O.ev.goal ? O.ev.cum / O.ev.goal : null)}<small class="ft"><span>${O.ev.no ? O.ev.no + '주차' : ''}</span><span>남은 수 ${O.ev.need}명</span></small></section></div></div>`;
 
-  // 한눈표: 행 = 항목, 열 = 지역 · 팀 · 구역
-  // 농도 한 색. 72%에서 글자를 흰색으로 바꾸고, 글자가 흐려지는 중간 농도(66~76)는 건너뜀 (대비 4.5 이상)
-  const heat = r => { if (r == null) return '<td class="z nil">–</td>'; const v = p100(r), dk = v >= 72; return `<td class="z h" style="--k:${Math.round(dk ? 77 + (v - 72) * .82 : v * .92)}%"${dk ? ' data-dk' : ''}>${v}</td>`; };
-  const n0 = (v, on) => `<td class="z${v ? '' : ' nil'}">${on ? f1(v || 0) : '–'}</td>`;
-  const row = (name, unit, reg, team, zone, cls = '') => `<tr class="${cls}"><th scope="row">${name}<small>${unit}</small></th><td class="g">${reg}</td>${R.teams.map(t => `<td class="tc t${t.no}">${team(C.t[t.no], t)}</td>${t.zones.map(z => zone(C.z[z])).join('')}`).join('')}</tr>`;
-  const rt = r => r == null ? '–' : p100(r);
-  const table = `<table class="all"><thead><tr><th></th><th class="g">지역</th>${R.teams.map(t => `<th class="tc t${t.no}"><button type="button" data-do="team:${t.no}" data-team="${t.no}">${t.no}팀<small>${esc(t.lead.n)}</small></button></th>${t.zones.map(z => `<th class="z t${t.no}" data-tip="${z}구역|구역장 ${esc(jangOf(R, z))}">${z}<small>구역</small></th>`).join('')}`).join('')}</tr></thead><tbody>
-    ${row('활동률', '%', rt(G.aRate), T => rt(T.aRate), Z => heat(Z.aRate))}
-    ${cfg('items').map(i => row(esc(i.name), esc(i.unit), G.touched ? f1(G.r[i.id] || 0) + (i === gi && G.hasGoal ? `<i>/${G.goal}</i>` : '') : '–', T => T.touched ? f1(T.r[i.id] || 0) + (i === gi && T.hasGoal ? `<i>/${T.goal}</i>` : '') : '–', Z => n0(Z.r[i.id], Z.touched))).join('')}
-    ${cfg('social').map(i => row(esc(i.name), esc(i.unit), G.touched ? f1(G.s[i.id] || 0) : '–', T => T.touched ? f1(T.s[i.id] || 0) : '–', Z => n0(Z.s[i.id], Z.touched), 'lt')).join('')}
-    ${row('심방률', '%', rt(G.vRate), T => rt(T.vRate), Z => heat(Z.vRate))}
-    ${row('구역회의', W ? '회' : '', G.touched ? `${G.zm1}<i>/${nz}</i>` : '–', (T, t) => T.touched ? `${T.zm1 || 0}<i>/${t.zones.length * T.weeks}</i>` : '–', Z => W ? n0(Z.m1, Z.touched) : `<td class="z ${Z.m1 ? 'yes' : 'nil'}">${Z.m1 ? icon('check') : Z.m0 ? '✕' : '–'}</td>`)}
-  </tbody></table>`;
+  // 작은 합계: 숫자 + 어느 팀에서 나왔는지
+  const tot = (i, key) => { const n = G.touched ? G[key][i.id] || 0 : null; return `<div class="ss" data-tip="${esc(i.name)}|${R.teams.map(t => `#${t.no} ${T(t).touched ? f1(T(t)[key][i.id] || 0) + esc(i.unit) : '기입전'} ${t.no}팀`).join('|')}"><span>${esc(i.name)}</span><div>${numHTML(n, esc(i.unit))}</div><span class="sk">${n ? R.teams.map(t => T(t)[key][i.id] ? `<i class="t${t.no}" style="flex:${T(t)[key][i.id]}"></i>` : '').join('') : ''}</span></div>`; };
+  const strip = `<div class="sst">${cfg('items').filter(i => i !== gi).map(i => tot(i, 'r')).join('')}${cfg('social').map(i => tot(i, 's')).join('')}</div>`;
+
+  // 구역 한눈에: 열 = 구역, 줄 = 활동률 · 심방률(막대) · 결과(숫자) · 구역회의
+  const grid = (cls, name, note, cells, extra = '') => `<div class="zg ${cls}" style="grid-template-columns:${L.tpl}"><div class="zl"><b>${name}</b>${note ? `<small>${note}</small>` : ''}</div>${zs.map(([z, t]) => cells(C.z[z], t, z)).join('')}${extra}</div>`;
+  const bars = (name, f, reg, tip) => grid('bars', name, reg == null ? '' : `지역 ${p100(reg)}%`, (Z, t, z) => { const r = f(Z), v = p100(r) || 0; return `<div class="zb t${t.no}" style="grid-column:${L.z[z]}" data-tip="${z}구역 ${name}|${r == null ? '기입 전' : `${v}% · ${tip(Z)}`}"><span><i style="height:${clamp(v, 0, 100)}%"></i><b class="${r == null ? 'nil' : v > 92 ? 'tp' : ''}" style="bottom:${clamp(v, 0, 100)}%">${r == null ? '–' : v}</b></span></div>`; }, reg == null ? '' : `<div class="av"><span><i style="bottom:${clamp(p100(reg), 0, 100)}%"></i></span></div>`);
+  const nums = i => grid('num' + (i === gi ? ' hi' : ''), esc(i.name), '', (Z, t, z) => { const n = Z.r[i.id] || 0; return `<div class="zn t${t.no}${n ? ' on' : ''}" style="grid-column:${L.z[z]}">${Z.touched ? f1(n) : '–'}</div>`; });
+  const chart = `<section class="zones"><div class="zg hd" style="grid-template-columns:${L.tpl}"><h3>구역별</h3>${R.teams.map(t => `<button type="button" class="zt t${t.no}" style="grid-column:${L.t[t.no]}" data-do="team:${t.no}" data-team="${t.no}"><b>${t.no}팀</b><span>${esc(t.lead.n)}</span></button>`).join('')}${zs.map(([z, t]) => `<div class="zh2" style="grid-column:${L.z[z]}"><b>${z}<span>구역</span></b><small>${esc(jangOf(R, z))}</small></div>`).join('')}</div>
+    ${bars('활동률', Z => Z.aRate, G.aRate, Z => `활동 ${f1(Z.aN)}/${Z.base}명`)}${bars('심방률', Z => Z.vRate, G.vRate, Z => `받은 사람 ${Z.v.size}/${Z.base}명 · ${Z.vn}회`)}${cfg('items').map(nums).join('')}
+    ${grid('num meet', '구역회의', '', (Z, t, z) => `<div class="zn t${t.no}${Z.m1 ? ' yes' : Z.m0 ? ' no' : ''}" style="grid-column:${L.z[z]}">${!Z.touched ? '–' : W ? `${Z.m1}/${Z.weeks}` : Z.m1 ? icon('check') : Z.m0 ? '✕' : '–'}</div>`)}</section>`;
 
   const seen = zs.filter(([z]) => C.z[z].touched).map(([z]) => z), low = f => [...seen].filter(z => f(z) != null).sort((a, b) => f(a) - f(b) || a - b).slice(0, 3);
   const chip = (z, v) => `<span class="cp t${teamOf(R, z).no}"><b>${z}구역</b>${v}</span>`;
   const look = [];
   if (C.miss.length) look.push(['기입 전', C.miss.map(n => `<span class="cp t${n}"><b>${n}팀</b></span>`).join('')]);
   if (seen.length) {
+    const left = R.teams.filter(t => T(t).hasGoal && T(t).tool < T(t).goal), nm = seen.filter(z => W ? C.z[z].m1 < C.z[z].weeks : !C.z[z].m1);
+    look.push(['목표까지', left.length ? left.map(t => `<span class="cp t${t.no}"><b>${t.no}팀</b>${T(t).goal - T(t).tool}명</span>`).join('') : `<span class="none">${G.hasGoal ? '모두 달성' : '목표 미정'}</span>`]);
     look.push(['활동률 낮은 순', low(z => C.z[z].aRate).map(z => chip(z, p100(C.z[z].aRate) + '%')).join('')]);
     look.push(['심방률 낮은 순', low(z => C.z[z].vRate).map(z => chip(z, p100(C.z[z].vRate) + '%')).join('')]);
-    const nm = seen.filter(z => W ? C.z[z].m1 < C.z[z].weeks : !C.z[z].m1);
     look.push([W ? '구역회의 빠진 주' : '구역회의 미진행', nm.length ? nm.map(z => chip(z, W ? `${C.z[z].weeks - C.z[z].m1}회` : '')).join('') : '<span class="none">없음</span>']);
-    const left = R.teams.filter(t => C.t[t.no].hasGoal && C.t[t.no].tool < C.t[t.no].goal);
-    look.push(['목표까지', left.length ? left.map(t => `<span class="cp t${t.no}"><b>${t.no}팀</b>${C.t[t.no].goal - C.t[t.no].tool}명</span>`).join('') : `<span class="none">${G.hasGoal ? '모두 달성' : '목표 미정'}</span>`]);
   }
   const notes = [];
-  R.teams.forEach(t => { C.t[t.no].notes.forEach(x => notes.push([`${t.no}팀`, x, t.no])); t.zones.forEach(z => C.z[z].notes.forEach(x => notes.push([`${z}구역`, x, t.no]))); });
-  return `<div class="sumwrap"><header class="sh"><div><p>${APP.org} 지역장 ${esc(R.leaders[0]?.n || '')}</p><h2>지역 전체 결과<span>${C.label}</span></h2></div>
-      <div class="sa">${missText(C) ? `<span class="miss">${missText(C)}</span>` : ''}<button type="button" class="btn line sm" data-do="trend">${icon('trend')}추이 보기</button><button type="button" class="btn line sm" data-do="copy">${icon('copy')}글로 복사</button><button type="button" class="btn line sm hide-p" data-do="print">${icon('print')}인쇄</button></div></header>
-    ${kpi}<div class="tw">${table}</div>
-    <div class="two"><section class="look"><h3>챙겨볼 곳</h3>${look.length ? `<dl>${look.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '<p class="empty">팀 기입이 들어오면 자동으로 나옵니다</p>'}</section>
-    <section class="look nts ${notes.length > 6 ? 'many' : ''}"><h3>특이사항</h3>${notes.length ? `<ul>${notes.map(([a, x, t]) => `<li class="t${t}"><b>${a}</b><p>${weekTag(C, x.w)}${oneLine(x.x)}</p></li>`).join('')}</ul>` : '<p class="empty">없음</p>'}</section></div></div>`;
+  R.teams.forEach(t => { T(t).notes.forEach(x => notes.push([`${t.no}팀`, x, t.no])); t.zones.forEach(z => C.z[z].notes.forEach(x => notes.push([`${z}구역`, x, t.no]))); });
+  const lookBox = `<section class="look"><h3>챙겨볼 곳</h3>${look.length ? `<dl>${look.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '<p class="empty">팀 기입이 들어오면 자동으로 나옵니다</p>'}</section>`;
+  const noteBox = `<section class="look nts ${notes.length > 6 ? 'many' : notes.length && notes.length < 5 ? fit(notes.map(x => x[1].x + '                    ')) : ''}"><h3>특이사항${notes.length ? `<small>${notes.length}건</small>` : ''}</h3>${notes.length ? `<ul>${notes.map(([a, x, t]) => `<li class="t${t}"><b>${a}</b><p>${weekTag(C, x.w)}${oneLine(x.x)}</p></li>`).join('')}</ul>` : '<p class="empty">없음</p>'}</section>`;
+  const body = ui.stable ? `<div class="tw">${sumTable(C)}</div><div class="two">${lookBox}${noteBox}</div>` : `${band}${strip}<div class="sb2">${chart}<div class="sc">${lookBox}${noteBox}</div></div>`;
+  return `<div class="sumwrap${ui.stable ? ' tbl' : ''}"><header class="sh"><div><p>${APP.org} 지역장 ${esc(R.leaders[0]?.n || '')}</p><h2>지역 전체 결과<span>${C.label}</span></h2></div>
+      <div class="sa">${missText(C) ? `<span class="miss">${missText(C)}</span>` : ''}<div class="seg" role="group" aria-label="보는 방식"><button type="button" data-do="stable:0" aria-pressed="${!ui.stable}">그림</button><button type="button" data-do="stable:1" aria-pressed="${ui.stable}">표</button></div><button type="button" class="btn line sm" data-do="trend">${icon('trend')}추이 보기</button><button type="button" class="btn line sm" data-do="copy">${icon('copy')}글로 복사</button><button type="button" class="btn line sm hide-p" data-do="print">${icon('print')}인쇄</button></div></header>
+    ${body}</div>`;
+}
+/* 표로 보기: 행 = 항목, 열 = 지역 · 팀 · 구역 */
+function sumTable(C) {
+  const { R } = C, G = C.region, gi = goalItem(), W = C.month, nz = zonesOf(R).length * Math.max(1, C.W);
+  // 농도 한 색. 72%에서 글자를 흰색으로 바꾸고, 글자가 흐려지는 중간 농도(66~76)는 건너뜀 (대비 4.5 이상)
+  const heat = r => { if (r == null) return '<td class="z nil">–</td>'; const v = p100(r), dk = v >= 72; return `<td class="z h" style="--k:${Math.round(dk ? 77 + (v - 72) * .82 : v * .92)}%"${dk ? ' data-dk' : ''}>${v}</td>`; };
+  const n0 = (v, on) => `<td class="z${v ? '' : ' nil'}">${on ? f1(v || 0) : '–'}</td>`;
+  const row = (name, unit, reg, team, zone, cls = '') => `<tr class="${cls}"><th scope="row">${name}<small>${unit}</small></th><td class="g">${reg}</td>${R.teams.map(t => `<td class="tc t${t.no}">${team(C.t[t.no], t)}</td>${t.zones.map(z => zone(C.z[z])).join('')}`).join('')}</tr>`;
+  const rt = r => r == null ? '–' : p100(r);
+  return `<table class="all"><thead><tr><th></th><th class="g">지역</th>${R.teams.map(t => `<th class="tc t${t.no}"><button type="button" data-do="team:${t.no}" data-team="${t.no}">${t.no}팀<small>${esc(t.lead.n)}</small></button></th>${t.zones.map(z => `<th class="z t${t.no}" data-tip="${z}구역|구역장 ${esc(jangOf(R, z))}">${z}<small>구역</small></th>`).join('')}`).join('')}</tr></thead><tbody>
+    ${row('활동률', '%', rt(G.aRate), T => rt(T.aRate), Z => heat(Z.aRate))}
+    ${cfg('items').map(i => row(esc(i.name), esc(i.unit), G.touched ? f1(G.r[i.id] || 0) + (i === gi && G.hasGoal ? `<i>/${G.goal}</i>` : '') : '–', T => T.touched ? f1(T.r[i.id] || 0) + (i === gi && T.hasGoal ? `<i>/${T.goal}</i>` : '') : '–', Z => n0(Z.r[i.id], Z.touched))).join('')}
+    ${cfg('social').map(i => row(esc(i.name), esc(i.unit), G.touched ? f1(G.s[i.id] || 0) : '–', T => T.touched ? f1(T.s[i.id] || 0) : '–', Z => n0(Z.s[i.id], Z.touched), 'lt')).join('')}
+    ${row('심방률', '%', rt(G.vRate), T => rt(T.vRate), Z => heat(Z.vRate))}
+    ${row('구역회의', W ? '회' : '', G.touched ? `${G.zm1}<i>/${nz}</i>` : '–', (T, t) => T.touched ? `${T.zm1 || 0}<i>/${t.zones.length * T.weeks}</i>` : '–', Z => W ? n0(Z.m1, Z.touched) : `<td class="z ${Z.m1 ? 'yes' : 'nil'}">${Z.m1 ? icon('check') : Z.m0 ? '✕' : '–'}</td>`)}
+  </tbody></table>`;
 }
 const RENDER = { main: pageMain, act: pageAct, res: pageRes, plan: pagePlan, care: pageCare, etc: pageEtc, open: pageOpen, sum: pageSum };
 
@@ -1778,11 +1952,11 @@ function sumText() {
   L.push(`${gi.name} ${f1(G.tool)}명 / 목표 ${G.hasGoal ? G.goal + '명' : '미정'}${G.gRate == null ? '' : ` (${r(G.gRate)})`} · 예정 ${G.exp}명`);
   cfg('items').filter(i => i !== gi).forEach(i => L.push(`${i.name} ${f1(G.r[i.id] || 0)}${i.unit}`));
   L.push(cfg('social').map(i => `${i.name} ${f1(G.s[i.id] || 0)}`).join(' · '));
-  L.push('', '■ 신앙관리', `심방률 ${r(G.vRate)} · 심방받은 사람 ${G.v.size}명 · 심방한 사람 ${G.g.size}명`);
+  L.push('', '■ 신앙관리', `심방률 ${r(G.vRate)} · 심방받은 사람 ${G.v.size}명(${G.vn}회) · 심방한 사람 ${G.g.size}명(${G.gn}회)`);
   const zs = zonesOf(R).map(([z]) => z);
   L.push('', '■ 기타', `구역회의 ${G.zm1}/${zs.length * Math.max(1, C.W)} · 팀회의 ${G.m1}/${R.teams.length * Math.max(1, C.W)}`);
   if (!C.month) { const no = zs.filter(z => C.z[z].touched && !C.z[z].m1); if (no.length) L.push(`구역회의 미진행: ${no.join(', ')}구역`); }
-  L.push('', '■ 개강 현황', ...O.bi.rows.map(b => `${openName(b.k)} 복음방 ${b.n == null ? '기입 전' : b.n + '명 진행 중'}`), `${openName(O.ev.o)} 도구받기 ${O.ev.cum}/${O.ev.goal}명${O.ev.no ? ` (${O.ev.no}주차)` : ''}`);
+  L.push('', '■ 개강 현황', ...O.bi.rows.map(b => `${openName(b.k)} ${b.n == null ? '기입 전' : b.n + '명 진행 중'}`), `${openName(O.ev.o)} 도구받기 ${O.ev.cum}/${O.ev.goal}명${O.ev.no ? ` (${O.ev.no}주차)` : ''}`);
   return L.join('\n');
 }
 
@@ -1794,15 +1968,20 @@ function stepper(path, value, label, o = {}) {
     <input type="text" inputmode="numeric" autocomplete="off" data-num value="${value ?? ''}" placeholder="${o.ph ?? '0'}" aria-label="${esc(label)}">
     <button type="button" data-do="step:1" aria-label="${esc(label)} 1 늘리기">${icon('plus')}</button></span>`;
 }
-const area = (path, value, label, ph, rows = 3) => `<label class="tx"><span>${label}</span><textarea rows="${rows}" data-text="${path}" maxlength="600" placeholder="${esc(ph)}">${esc(value || '')}</textarea></label>`;
+/* 글 칸: Enter로 줄을 바꾸고, 적는 만큼 칸이 길어짐 (2,000자까지. 받을 때의 한도 asText와 같음) */
+const area = (path, value, label, ph, rows = 3) => `<label class="tx"><span>${label}</span><textarea rows="${rows}" style="--r:${rows}" data-text="${path}" maxlength="2000" placeholder="${esc(ph)}">${esc(value || '')}</textarea></label>`;
 const yesNo = (path, v, label) => `<div class="yn" role="group" aria-label="${esc(label)}"><button type="button" data-do="yn:1" data-path="${path}" aria-pressed="${v === 1}">${icon('check')}진행</button><button type="button" data-do="yn:0" data-path="${path}" aria-pressed="${v === 0}">미진행</button></div>`;
 const shortRole = { jang: '구역장', bu: '부' };
 
 function nameBtn(p, flag, W) {
-  const on = !!W[flag]?.[p.i], other = flag === 'g' ? 'v' : flag === 'v' ? 'g' : '';
-  const badge = other && W[other]?.[p.i] ? `<em>${other === 'g' ? '한' : '받'}</em>` : '';
-  const role = shortRole[p.r] ? `<small>${shortRole[p.r]}</small>` : '';
-  return `<button type="button" class="n${on ? ' on' : ''} r-${p.r || 'lead'}" data-do="tg:${flag}:${p.i}" data-p="${p.i}" aria-pressed="${on}">${role}<span>${esc(p.n)}</span>${badge}</button>`;
+  if (flag !== 'a') return visitBtn(p, flag, W, p.n, [shortRole[p.r], W[flag === 'g' ? 'v' : 'g']?.[p.i] && `${flag === 'g' ? '받음' : '함'} ${W[flag === 'g' ? 'v' : 'g'][p.i]}`].filter(Boolean).join(' · '));
+  const on = !!W.a?.[p.i], role = shortRole[p.r] ? `<small>${shortRole[p.r]}</small>` : '';
+  return `<button type="button" class="n${on ? ' on' : ''}${role ? ' up' : ''}" data-do="tg:a:${p.i}" data-p="${p.i}" aria-pressed="${on}">${role}<span>${esc(p.n)}</span></button>`;
+}
+/* 심방 칸: 누를 때마다 1회씩 늘고 색이 진해짐. 오른쪽 −로 1회씩 줄임 */
+function visitBtn(p, f, W, label, note = '') {
+  const n = W[f]?.[p.i] || 0, act = f === 'g' ? '심방함' : '심방받음';
+  return `<span class="vb${n ? ' on ' + lv(n) : ''}"><button type="button" class="n${note ? ' up' : ''}" data-do="visit:${f}:${p.i}:1" data-p="${p.i}" aria-label="${esc(p.n)} ${act} ${n}회, 누르면 1회 늘어남">${note ? `<small>${note}</small>` : ''}<span>${esc(label)}</span>${n ? `<b>${n}<u>회</u></b>` : ''}</button>${n ? `<button type="button" class="vm" data-do="visit:${f}:${p.i}:-1" aria-label="${esc(p.n)} ${act} 1회 줄이기">${icon('minus')}</button>` : ''}</span>`;
 }
 const weekNav = () => `<div class="ewk"><button type="button" class="ib" data-do="shift:-1" aria-label="이전">${icon('prev')}</button><div><b>${ui.mode === 'month' ? `${monthNo(ui.month)}월` : weekInfo(ui.week).label}</b><small>${ui.mode === 'month' ? '월간' : weekInfo(ui.week).short}</small></div><button type="button" class="ib" data-do="shift:1" aria-label="다음">${icon('next')}</button></div>`;
 
@@ -1834,7 +2013,7 @@ function viewTeam() {
     return `<article class="zc" id="zone-${z}"><header><h3><b>${z}</b>구역<small>${esc(jangOf(R, z))}</small></h3><div class="zs">${stat}</div>${tab === 'etc' ? '' : `<button type="button" class="all" data-do="all:${flag}:${z}">${all ? '모두 해제' : '모두 선택'}</button>`}</header>${body}</article>`;
   };
 
-  const lead = (f, name) => `<button type="button" class="n lead${W[f]?.[t.lead.i] ? ' on' : ''}" data-do="tg:${f}:${t.lead.i}" aria-pressed="${!!W[f]?.[t.lead.i]}"><span>${name}</span></button>`;
+  const lead = (f, name) => f !== 'a' ? visitBtn(t.lead, f, W, name) : `<button type="button" class="n lead${W[f]?.[t.lead.i] ? ' on' : ''}" data-do="tg:${f}:${t.lead.i}" aria-pressed="${!!W[f]?.[t.lead.i]}"><span>${name}</span></button>`;
   let rail;
   if (tab === 'ev') {
     const left = tw.goal ? Math.max(0, tw.goal - T.tool) : null;
@@ -1846,16 +2025,16 @@ function viewTeam() {
       ${area(`t/${t.no}/plan`, tw.plan, '달성 예정 방안', '누구를 언제 어떻게 연결할지', 4)}${area(`t/${t.no}/sn`, tw.sn, '소모임 · 지인 메모 (선택)', '운영 중인 소모임, 다음 만남', 2)}
       <div class="me"><span>${t.no}팀 팀장 ${esc(t.lead.n)}</span>${lead('a', '활동함')}</div>`;
   } else if (tab === 'care') {
-    rail = `<h3>팀 전체</h3><div class="big3"><div><small>심방률</small>${rateHTML(T.touched ? T.v.size / T.base : null)}</div><div><small>받은 사람</small>${numHTML(T.v.size, '명')}</div><div><small>한 사람</small>${numHTML(T.g.size, '명')}</div></div>
+    rail = `<h3>팀 전체</h3><div class="big3"><div><small>심방률</small>${rateHTML(T.touched ? T.v.size / T.base : null)}</div><div><small>받은 사람</small>${numHTML(T.v.size, '명')}<u>${T.vn}회</u></div><div><small>한 사람</small>${numHTML(T.g.size, '명')}<u>${T.gn}회</u></div></div>
       <div class="me"><span>${t.no}팀 팀장 ${esc(t.lead.n)}</span>${lead('g', '심방함')}${lead('v', '심방받음')}</div><p class="gs">심방률 = 심방받은 사람 ÷ 재적</p>`;
   } else {
     rail = `<h3>팀 전체</h3><div class="mrow"><span>팀회의</span>${yesNo(`t/${t.no}/m`, tw.m, '팀회의')}</div>${area(`t/${t.no}/mn`, tw.mn, '팀회의 내용 (선택)', '정한 것만 짧게', 3)}${area(`t/${t.no}/n`, tw.n, '팀 특이사항', '지역에서 함께 알아야 할 일', 5)}`;
   }
   const ti = TABS.findIndex(x => x[0] === tab), nx = TABS[ti + 1];
   const brush = tab === 'care' ? `<div class="brush" role="group" aria-label="무엇을 표시할까요">
-    <button type="button" data-do="brush:g" aria-pressed="${ui.brush === 'g'}"><b>심방한 사람</b><small>${T.g.size}명</small></button>
-    <button type="button" data-do="brush:v" aria-pressed="${ui.brush === 'v'}"><b>심방받은 사람</b><small>${T.v.size}명</small></button>
-    <p>${ui.brush === 'g' ? '심방을 <b>한</b> 사람의 이름을 누르세요' : '심방을 <b>받은</b> 사람의 이름을 누르세요'}</p></div>` : '';
+    <button type="button" data-do="brush:g" aria-pressed="${ui.brush === 'g'}"><b>심방한 사람</b><small>${T.g.size}명 · ${T.gn}회</small></button>
+    <button type="button" data-do="brush:v" aria-pressed="${ui.brush === 'v'}"><b>심방받은 사람</b><small>${T.v.size}명 · ${T.vn}회</small></button>
+    <p>심방을 <b>${ui.brush === 'g' ? '한' : '받은'}</b> 사람을 누르세요. 누를 때마다 1회씩 늘고, −를 누르면 줄어듭니다</p>${lvKey()}</div>` : '';
   const stat = tab === 'ev' ? `<span>활동률</span><b>${p100(act / teamBase(R, t))}%</b><small>${act}/${teamBase(R, t)}명</small>` : tab === 'care' ? `<span>심방률</span><b>${p100(T.v.size / teamBase(R, t))}%</b><small>${T.v.size}/${teamBase(R, t)}명</small>` : `<span>구역회의</span><b>${nm1}</b><small>/ ${t.zones.length}구역</small>`;
   return `<section tabindex="-1" class="entry t${t.no} k-${tab}" aria-label="${t.no}팀 기입">
     <header class="eh"><button type="button" class="btn back" data-do="close">${icon('back')}<span>조직도</span></button>
@@ -1870,11 +2049,11 @@ function viewTeam() {
 /* 월간: 사람마다 몇 주 활동했는지 (읽기 전용) */
 function viewTeamMonth() {
   const weeks = weeksOfMonth(ui.month), C = calc(weeks), R = C.R, t = R.teams.find(x => x.no === ui.team) || R.teams[0], T = C.t[t.no];
-  const dots = (id, f) => weeks.map(w => { const on = S.weeks[w]?.[f]?.[id], has = hasData(w); return `<i class="${on ? 'on' : has ? '' : 'na'}"></i>`; }).join('');
+  const dots = (id, f) => weeks.map(w => { const n = S.weeks[w]?.[f]?.[id], has = hasData(w); return `<i class="${n ? 'on' + (f === 'a' ? '' : ' ' + lv(n)) : has ? '' : 'na'}">${n && f !== 'a' ? n : ''}</i>`; }).join('');
   const card = z => `<article class="zc month"><header><h3><b>${z}</b>구역<small>${esc(jangOf(R, z))}</small></h3><div class="zs"><b>${rateHTML(C.z[z].aRate)}</b><small>활동률</small></div><div class="zs"><b>${rateHTML(C.z[z].vRate)}</b><small>심방률</small></div></header>
-    <table class="mt2"><thead><tr><th></th><th>활동</th><th>심방받음</th></tr></thead><tbody>${counted(R, z).map(p => `<tr><th scope="row">${esc(p.n)}</th><td><span class="dots" aria-label="${C.p[p.i]?.a || 0}주">${dots(p.i, 'a')}</span></td><td><span class="dots sq" aria-label="${C.p[p.i]?.v || 0}주">${dots(p.i, 'v')}</span></td></tr>`).join('')}</tbody></table></article>`;
+    <table class="mt2"><thead><tr><th></th><th>활동</th><th>심방받음</th></tr></thead><tbody>${counted(R, z).map(p => `<tr><th scope="row">${esc(p.n)}</th><td><span class="dots" aria-label="${C.p[p.i]?.a || 0}주">${dots(p.i, 'a')}</span></td><td><span class="dots sq" aria-label="${C.p[p.i]?.v || 0}회">${dots(p.i, 'v')}</span></td></tr>`).join('')}</tbody></table></article>`;
   return `<section tabindex="-1" class="entry t${t.no}" aria-label="${t.no}팀 월간"><header class="eh"><button type="button" class="btn back" data-do="close">${icon('back')}<span>조직도</span></button>
-      <h2><b>${t.no}팀</b>${esc(t.lead.n)}</h2><p class="ro">점 하나가 한 주입니다 (${weeks.map(w => weekInfo(w).n).join(' · ')}주차 순)</p>
+      <h2><b>${t.no}팀</b>${esc(t.lead.n)}</h2><p class="ro">점 하나가 한 주입니다 (${weeks.map(w => weekInfo(w).n).join(' · ')}주차 순). 심방 칸의 숫자는 횟수입니다</p>
       <div class="est"><span>활동률</span>${rateHTML(T.aRate)}</div>${weekNav()}<button type="button" class="btn done" data-do="mode:week">주간에서 기입</button></header>
     <div class="eb"><div class="zcs wide" style="--n:${t.zones.length}">${t.zones.map(card).join('')}</div></div></section>`;
 }
@@ -1885,10 +2064,10 @@ function viewLead() {
   const R = rosterFor(ui.week), W = S.weeks[ui.week] || {}, O = openInfo(ui.week), e = O.ev, L = r => R.leaders.find(p => p.role === r)?.n || '';
   const rows = O.bi.rows.map(r => `<div class="brow" data-key="${r.k}"><h4>${openName(r.k)}<small>${r.prev != null ? `지난 기록 ${r.prev}명` : ''}</small></h4>
     <div class="cnt big"><span>진행 중</span>${stepper(`b/o/${r.k}/n`, r.n, `${openName(r.k)} 진행 인원`, { zero: 1, ph: '–' })}<i>명</i></div>
-    <label class="tx one"><span>메모 (선택)</span><input type="text" data-text="b/o/${r.k}/memo" maxlength="200" value="${esc(r.memo)}" placeholder="진행 단계, 함께 볼 점"></label>
+    ${area(`b/o/${r.k}/memo`, r.memo, '메모 (선택)', '진행 단계, 함께 볼 점', 3)}
     ${O.bi.rows.length > 1 ? `<button type="button" class="x" data-do="offOpen:${r.k}" aria-label="${openName(r.k)} 빼기">${icon('close')}</button>` : ''}</div>`).join('');
   const done = (k, ts) => `<button type="button" class="btn done${ts ? ' ok' : ''}" data-do="doneLead:${k}">${icon('check')}${ts ? '기입 완료됨' : '기입 완료'}</button>`;
-  const me = R.leaders.map(p => `<div class="me"><span>${p.role} ${esc(p.n)}</span>${[['a', '활동함'], ['g', '심방함'], ['v', '심방받음']].map(([f, n]) => `<button type="button" class="n lead${W[f]?.[p.i] ? ' on' : ''}" data-do="tg:${f}:${p.i}" aria-pressed="${!!W[f]?.[p.i]}"><span>${n}</span></button>`).join('')}</div>`).join('');
+  const me = R.leaders.map(p => `<div class="me"><span>${p.role} ${esc(p.n)}</span>${[['a', '활동함'], ['g', '심방함'], ['v', '심방받음']].map(([f, n]) => f !== 'a' ? visitBtn(p, f, W, n) : `<button type="button" class="n lead${W[f]?.[p.i] ? ' on' : ''}" data-do="tg:${f}:${p.i}" aria-pressed="${!!W[f]?.[p.i]}"><span>${n}</span></button>`).join('')}</div>`).join('');
   return `<section tabindex="-1" class="entry lead" aria-label="복음방팀장 전도팀장 기입">
     <header class="eh"><button type="button" class="btn back" data-do="close">${icon('back')}<span>조직도</span></button><h2><b>개강 현황</b>복음방팀장 · 전도팀장</h2><span class="sp"></span>${weekNav()}</header>
     <div class="eb lead2" data-scroll="lead">
@@ -2038,7 +2217,7 @@ const roleSort = list => Object.keys(ROLE).flatMap(r => list.filter(p => p.r ===
 function makeDemo() {
   const T = tidy(JSON.parse(JSON.stringify({ cfg: S.cfg, rosters: S.rosters }))), R = rosterFor(ui.week);
   let seed = 20261220;
-  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648, ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648, ri = (a, b) => a + Math.floor(rnd() * (b - a + 1)), many = () => [1, 1, 1, 2, 2, 3, 4, 5][ri(0, 7)];
   const plans = ['지인 만남 2명을 목요일까지 끝내고 토요일에 도구받기로 연결', '2차만남 확답받은 3명, 화·목 저녁으로 시간 고정', '소모임 참여자 가운데 1명 먼저, 나머지는 다음 주로'];
   const notes = ['시험 기간이라 평일 활동 인원이 줄었음', '부구역장이 새가족 돌봄을 맡기로 함', '이번 주 결석 2명, 연락 닿음', '구역회의를 토요일로 옮김', '연말 근무로 참석이 어려운 인원 3명'];
   for (let w = 9; w >= 0; w--) {
@@ -2046,16 +2225,16 @@ function makeDemo() {
     R.teams.forEach((t, ti) => {
       t.zones.forEach(z => {
         const base = .36 + ((z * 37) % 11) / 28 + lift, care = .16 + ((z * 23) % 9) / 40 + lift / 2;
-        counted(R, z).forEach(p => { const up = p.r === 'won' ? 0 : .3; if (rnd() < base + up) W.a[p.i] = 1; if (rnd() < care) W.v[p.i] = 1; if (rnd() < (p.r === 'won' ? .03 : .55)) W.g[p.i] = 1; });
+        counted(R, z).forEach(p => { const up = p.r === 'won' ? 0 : .3; if (rnd() < base + up) W.a[p.i] = 1; if (rnd() < care) W.v[p.i] = many(); if (rnd() < (p.r === 'won' ? .03 : .55)) W.g[p.i] = many(); });
         const Z = W.z[z] = { r: {}, s: {}, m: rnd() < .68 ? 1 : 0 };
         cfg('items').forEach(i => { const n = i.goal ? (rnd() < .32 ? 1 : 0) : ri(0, 3); if (n) Z.r[i.id] = n; });
         cfg('social').forEach(i => { const n = ri(0, 2); if (n) Z.s[i.id] = n; });
         if (rnd() < (w ? .1 : .28)) Z.n = notes[ri(0, notes.length - 1)];
       });
-      [['a', .85], ['g', .7], ['v', .3]].forEach(([f, q]) => { if (rnd() < q) W[f][t.lead.i] = 1; });
+      [['a', .85], ['g', .7], ['v', .3]].forEach(([f, q]) => { if (rnd() < q) W[f][t.lead.i] = f === 'a' ? 1 : many(); });
       W.t[t.no] = { goal: 2, exp: ri(0, 2), plan: plans[ti], m: rnd() < .8 ? 1 : 0, done: day(k).getTime() + 6 * 864e5 + 9 * 36e5 };
     });
-    R.leaders.forEach(p => { if (rnd() < .8) W.a[p.i] = 1; if (rnd() < .6) W.g[p.i] = 1; });
+    R.leaders.forEach(p => { if (rnd() < .8) W.a[p.i] = 1; if (rnd() < .6) W.g[p.i] = many(); });
     W.b = { o: { [addMonths(monthOf(ui.week), 1)]: { n: [6, 7, 9, 9, 11, 12, 14, 15, 17, 18][9 - w] } }, done: day(k).getTime() + 6 * 864e5 + 8 * 36e5 };
   }
   T.weeks[ui.week].e = { o: FIRST_OPEN.o, goal: 20, from: addWeeks(ui.week, -1), done: day(ui.week).getTime() + 6 * 864e5 + 8.5 * 36e5 };
@@ -2117,10 +2296,14 @@ function render(dir = 0) {
   if (ui.view === 'team' || ui.view === 'lead') { over.hidden = false; paint(over, ui.view === 'team' ? viewTeam() : viewLead()); }
   else if (!over.hidden && !over.dataset.closing) { over.hidden = true; over.innerHTML = ''; }
   if (key === 'trend') drawCharts();
+  fitAreas();
   if (SET.open && SET.tab !== 'org') paintSet();
   app.dataset.page = key;
   if (goAfter) { const to = goAfter; goAfter = ''; setTimeout(() => goTo(to)); }
 }
+/* 글 칸을 글 길이에 맞춤: 최신 브라우저는 CSS(field-sizing)가 하고, 못 하는 브라우저만 여기서 */
+const selfSized = CSS.supports('field-sizing', 'content');
+const fitAreas = (list = $$('#over textarea')) => { if (!selfSized) list.forEach(a => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 2 + 'px'; }); };
 /* 링크 끝에 붙은 자리로 바로 가기: p8 = 8번째 장, t1 = 1팀 기입, lead = 복음방팀장·전도팀장 */
 let goAfter = '';
 function goTo(to) {
@@ -2241,7 +2424,7 @@ const ACT = {
   brush(k) { ui.brush = k; render(); },
   full: () => document.fullscreenElement ? document.exitFullscreen() : fullOn(),
   trend() { ui.view = ui.view === 'trend' ? 'deck' : 'trend'; if (ui.view === 'trend') { $('#over').hidden = true; } hash(ui.view === 'trend' ? 'trend' : 'p' + (ui.page + 1)); render(1); },
-  tmode(m) { ui.tmode = m; render(); }, ttable() { ui.ttable = !ui.ttable; render(); },
+  tmode(m) { ui.tmode = m; render(); }, ttable() { ui.ttable = !ui.ttable; render(); }, stable(v) { ui.stable = v === '1'; render(); },
   set: () => openSet(), settab(k) { SET.tab = k; SET.msg = ''; SET.draft = null; paintSet(); }, setclose: closeSet,
   print: () => window.print(),
   copy: () => copyText(sumText(), '결과를 글로 복사했습니다'),
@@ -2254,9 +2437,10 @@ const ACT = {
 
   /* 기입 */
   tg(f, id) { put(wk([f, id], weekGet([f, id]) ? null : 1)); },
-  all(f, z) {
-    const ids = counted(rosterFor(ui.week), z).map(p => p.i), was = ids.map(i => weekGet([f, i]) ? 1 : null), clear = was.every(Boolean), week = ui.week;
-    put(ids.map(i => wk([f, i], clear ? null : 1)));
+  visit(f, id, d) { put(wk([f, id], clamp((weekGet([f, id]) || 0) + +d, 0, 99) || null)); },
+  all(f, z) {                                              // 이미 적힌 심방 횟수는 그대로 두고 빈 사람만 채움
+    const ids = counted(rosterFor(ui.week), z).map(p => p.i), was = ids.map(i => weekGet([f, i]) || null), clear = was.every(Boolean), week = ui.week;
+    put(ids.map((i, k) => wk([f, i], clear ? null : was[k] || 1)));
     toast(`${z}구역을 ${clear ? '모두 해제' : '모두 선택'}했습니다`, '되돌리기', () => put(ids.map((i, k) => ({ d: 'w:' + week, p: [f, i], v: was[k] }))));
   },
   yn(v, el) { const path = el.dataset.path.split('/'), cur = weekGet(path); put(wk(path, cur === +v ? null : +v)); },
@@ -2323,12 +2507,9 @@ document.addEventListener('click', e => {
     if (b.disabled) return;
     if (held && b.closest('.step')) { held = 0; return; }        // 길게 눌러 이미 바뀐 뒤의 클릭
     const [cmd, ...a] = b.dataset.do.split(':');
-    ACT[cmd]?.(...a, b); return;
+    ACT[cmd]?.(...a, b);
   }
-  // 빈 곳을 누르면 다음 장 (넓은 화면에서만)
-  if (ui.view !== 'deck' || phone() || gated() || e.target.closest('#top,#over,#dlg,#toast,a,button,input,textarea,select,label') || String(getSelection())) return;
-  if (e.target.closest('#stage')) next();
-});
+});                                                         // 빈 곳을 눌러도 넘어가지 않음: 화살표 단추와 위 이름표로만
 /* 숫자 단추 길게 누르기 */
 let holdT = 0;
 const holdEnd = () => { clearTimeout(holdT); clearInterval(holdT); };
@@ -2346,7 +2527,8 @@ function commit(el) {
   clearTimeout(t.t); typing.delete(el); t.f();
 }
 document.addEventListener('input', e => {
-  const el = e.target, week = ui.week, form = el.closest('[data-form]'), later = f => { clearTimeout(typing.get(el)?.t); typing.set(el, { f, t: setTimeout(() => commit(el), 600) }); };
+  const el = e.target; if (el.nodeName === 'TEXTAREA') fitAreas([el]);
+  const week = ui.week, form = el.closest('[data-form]'), later = f => { clearTimeout(typing.get(el)?.t); typing.set(el, { f, t: setTimeout(() => commit(el), 600) }); };
   if (form) GATE[el.name] = el.value;                   // 다시 그려도 적은 것이 남게
   else if (el.dataset.text !== undefined) { const p = el.dataset.text.split('/'); later(() => put({ d: 'w:' + week, p, v: el.value.trim() ? el.value : null })); }
   else if (el.dataset.num !== undefined) {
@@ -2402,9 +2584,8 @@ document.addEventListener('keydown', e => {
   if (typingNow) { if (e.key === 'Enter' && el.dataset.num !== undefined) el.blur(); return; }
   if (e.key === 'f' || e.key === 'F' || e.key === 'ㄹ') { ACT.full(); return; }
   if (ui.view !== 'deck') return;
-  const btn = el.closest?.('button,a');
-  if (['ArrowRight', 'PageDown'].includes(e.key) || ((e.key === ' ' || e.key === 'Enter') && !btn)) { e.preventDefault(); next(); }
-  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+  if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') goPage(0);
   else if (e.key === 'End') goPage(PAGES.length - 1);
 });
