@@ -390,8 +390,18 @@ button.save.demo:hover{background:#ffd357}
 .sh h2{font-size:1.75rem;font-weight:800;letter-spacing:-.04em;line-height:1.2}
 .sh h2 span{margin-left:.7rem;font-weight:500;color:var(--slate);font-size:.72em;letter-spacing:-.02em}
 .sa{display:flex;align-items:center;gap:.45rem}
-/* 위: 지역 전체 (어두운 판) */
-.hero{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:.6rem;background:var(--basalt);color:#fff;border-radius:.9rem;padding:1.1rem 1.2rem .2rem;--fc:#fff}
+/* 이 장만 아래로 내려감: 지역 → 팀 → 구역. 한 묶음이 화면 한 장이고, 다음 묶음의 제목이 아래에 살짝 보임 */
+.cnav{display:flex;gap:.25rem;padding:.25rem;border-radius:.7rem;background:#d9dfdf;margin:0 auto 0 1rem}
+.cnav button{border:0;background:none;border-radius:.5rem;padding:.32rem 1.2rem;font-size:1.05rem;font-weight:700;color:var(--slate);white-space:nowrap}
+.cnav button:hover{color:var(--ink);background:#e9eded}
+.cnav button[aria-pressed=true]{background:var(--basalt);color:#fff}
+.flow{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;container-type:size;scrollbar-width:thin;scrollbar-color:#b3bfc2 transparent;padding-right:.45rem}
+@media screen and (min-width:900px){.p-sum.page{right:1.55rem}.p-sum .sh{padding-right:1.25rem}.p-sum .sumwrap.tbl{padding-right:1.05rem}.p-sum .tbl .sh{padding-right:.2rem}}
+.sec{height:calc(100cqh - 2.5rem);min-height:33rem;display:flex;flex-direction:column;gap:.5rem;padding-bottom:.75rem}
+.sec.s-n{height:auto;min-height:0;padding-bottom:1.5rem}
+.sec:last-child{height:100cqh}.sec.s-n:last-child{height:auto}
+/* 1. 지역 전체 (어두운 판) */
+.hero{flex:1;min-height:0;display:flex;flex-direction:column;gap:1rem;background:var(--basalt);color:#fff;border-radius:.9rem;padding:1.2rem 1.4rem 1.1rem;--fc:#fff}
 .hrs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
 .hk{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;text-align:center}
 .hr{position:relative;flex:1;min-height:0;width:100%;container-type:size;display:grid;place-items:center;margin-bottom:.45rem}
@@ -400,7 +410,7 @@ button.save.demo:hover{background:#ffd357}
 .rg .gt0{stroke:var(--basalt-3)}
 .rg .gv{stroke:#fff}
 .rg .ge{stroke:#66757b}
-.ready .rg .gv,.ready .rg .ge{animation:sweep .9s cubic-bezier(.25,.8,.25,1) backwards}
+.seen .rg .gv,.seen .rg .ge,.seen .rg .za,.seen .rg .zv{animation:sweep .9s cubic-bezier(.25,.8,.25,1) backwards}
 @keyframes sweep{from{stroke-dasharray:0 200}}
 .hc{position:relative;max-width:78cqmin}
 .hc h3{max-width:64cqmin;margin:auto;font-size:9.6cqmin;font-weight:600;color:#d5dedf;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -408,71 +418,144 @@ button.save.demo:hover{background:#ffd357}
 .hc .v b{font-size:35cqmin;font-weight:800;letter-spacing:-.055em}
 .hc .v.w3 b{font-size:29cqmin}
 .hc .v i{font-size:14cqmin;font-weight:700;color:#d5dedf}
-.hm{font-size:1.15rem;font-weight:500;color:#d5dedf;line-height:1.3;white-space:nowrap}
-.hm b{font-size:1.5rem;font-weight:800;color:#fff;letter-spacing:-.03em}
-.hk .ft{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .8rem;font-size:1rem;color:var(--on-b);line-height:1.4;min-height:1.4em}
+.hm{font-size:1.2rem;font-weight:500;color:#d5dedf;line-height:1.3;white-space:nowrap}
+.hm b{font-size:1.6rem;font-weight:800;color:#fff;letter-spacing:-.03em}
+.hk .ft{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .8rem;font-size:1.02rem;color:var(--on-b);line-height:1.4;min-height:1.4em}
 .ek{display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;border-radius:.2rem;background:#66757b;vertical-align:-.08em}
 .hk .df.up{color:#8fe0c4}.hk .df.dn{color:#ffc0a0}
-.sst{display:flex;flex:none;border-top:1px solid var(--basalt-3)}
-.ss{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.2rem .6rem;padding:.55rem 1rem .75rem}
-.ss+.ss{border-left:1px solid var(--basalt-3)}
-.ss>span:first-child{font-size:1rem;font-weight:500;color:#d5dedf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ss>div{white-space:nowrap}
-.ss b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
-.ss div i{font-size:.95rem;font-weight:500;color:#d5dedf;margin-left:.1rem}
-.sk{grid-column:1/-1;display:flex;gap:2px;height:.36rem;border-radius:99px;background:var(--basalt-3);overflow:hidden}
-.sk i{background:var(--td,#fff)}
-/* 아래: 팀별 (팀 색) */
-.tsh{flex:none;display:flex;align-items:baseline;justify-content:space-between;padding:.1rem .3rem 0;line-height:1.3}
-.tsh h3{font-size:1.25rem;font-weight:800;letter-spacing:-.03em}
-.tsh span{display:inline-flex;align-items:center;gap:.45rem;font-size:.95rem;color:var(--slate)}
-.tsh i{width:3px;height:1.1rem;background:var(--ink);border-radius:2px}
-.tcs{flex:1.36 1 0;min-height:0;display:grid;grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:.6rem}
-.tcs.memo{grid-template-columns:repeat(var(--t),minmax(0,1fr)) minmax(0,.72fr)}
-.tcs.far{grid-template-columns:repeat(var(--t),minmax(0,1fr)) minmax(0,1.08fr)}
-.tcd{background:var(--paper);border-radius:.9rem;border-top:.35rem solid var(--tc);padding:.55rem 1.1rem .9rem;display:flex;flex-direction:column;gap:.5rem;min-width:0;min-height:0}
-.zt{display:flex;align-items:baseline;gap:.55rem;border:0;background:none;border-radius:.4rem;padding:.1rem .3rem;margin:0 -.3rem;white-space:nowrap;text-align:left;--fc:var(--tc)}
+.hlow{flex:none;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--basalt-3);padding-top:.85rem}
+.hlow>*{min-width:0;padding:0 1.5rem}
+.hlow>:first-child{padding-left:.2rem}.hlow>:last-child{padding-right:.2rem}
+.hlow>*+*{border-left:1px solid var(--basalt-3)}
+.hlow h4{font-size:1.08rem;font-weight:700;color:#d5dedf;line-height:1.3;white-space:nowrap}
+.cts{display:grid;gap:.38rem;align-content:center}
+.cts h4{display:flex;justify-content:space-between;margin-bottom:.1rem}
+.cts h4 span{display:flex;align-items:center;font-size:.95rem;font-weight:500;color:var(--on-b)}
+.cts h4 i{width:.85rem;height:.85rem;border-radius:.2rem;background:var(--td);margin:0 .35rem 0 1rem}
+.ctr{display:grid;grid-template-columns:7rem minmax(0,1fr) 3.8rem;align-items:center;gap:.8rem}
+.ctn{font-size:1.05rem;font-weight:500;color:#d5dedf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctk{display:flex;gap:2px;height:1.55rem;border-radius:.3rem;background:color-mix(in srgb,var(--basalt-3) 60%,var(--basalt));overflow:hidden}
+.ctk i{display:grid;place-items:center;min-width:3px;background:var(--td,#fff);color:#0e1417;font-size:1.02rem;font-weight:800;line-height:1}
+.ctr b{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;text-align:right;white-space:nowrap}
+.ctr b small{font-size:.62em;font-weight:500;color:#d5dedf;margin-left:.1rem}
+.opb{display:flex;flex-direction:column;gap:.45rem}
+.opv{font-size:1.2rem;font-weight:500;color:#d5dedf;line-height:1;white-space:nowrap}
+.opv b{font-size:3.4rem;font-weight:800;letter-spacing:-.05em;color:#fff;margin-right:.35rem}
+.opr{display:grid;gap:.4rem;margin-top:auto}
+.opr>div{display:grid;grid-template-columns:auto minmax(0,1fr) 2.4rem;align-items:center;gap:.7rem;font-size:1rem;color:#d5dedf;white-space:nowrap}
+.opr .ctk{height:1rem}.opb>.ctk{height:1.4rem;margin-top:auto}
+.opr b{font-size:1.2rem;font-weight:800;color:#fff;text-align:right}
+.opc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,3.6rem);gap:.5rem;align-items:end;margin-top:auto;text-align:center;font-size:.92rem;color:var(--on-b);white-space:nowrap}
+.opc>div{display:grid;justify-items:center;gap:.12rem;line-height:1.15}
+.opc i{width:100%;border-radius:.25rem .25rem 0 0;background:#66757b}
+.opc .now i{background:#fff}
+.opc b{font-size:1.05rem;color:#d5dedf}.opc .now,.opc .now b{color:#fff}
+.gx{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:4px;margin-top:auto}
+.gx i{height:1.5rem;border-radius:.25rem;background:var(--basalt-3)}
+.gx i.d{background:#fff}
+.opf{font-size:1rem;color:var(--on-b);line-height:1.3}
+/* 묶음 제목 */
+.tsh{flex:none;height:2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .3rem;white-space:nowrap}
+.tsh h3{font-size:1.4rem;font-weight:800;letter-spacing:-.035em;line-height:1}
+.tsh span{display:inline-flex;align-items:center;font-size:1rem;color:var(--slate)}
+.vln{width:3px;height:1.1rem;background:var(--ink);border-radius:2px;margin:0 .45rem 0 1rem}
+.sqk{width:.9rem;height:.9rem;border-radius:.2rem;background:#b9c3c6;margin:0 .4rem 0 1rem}.sqk.d{background:var(--slate)}
+.kr2{width:1.6rem;height:1.6rem;margin-right:.5rem;fill:none;stroke:var(--slate);stroke-width:3.6}.kr2 .v{stroke:#aab5b8}
+/* 2. 팀별 (팀 색) */
+.tcs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--t),minmax(0,1fr));gap:.7rem}
+.tcd{background:var(--paper);border-radius:.9rem;border-top:.4rem solid var(--tc);padding:.7rem 1.4rem 1.1rem;display:flex;flex-direction:column;gap:.6rem;min-width:0;min-height:0}
+.zt{display:flex;align-items:baseline;gap:.6rem;border:0;background:none;border-radius:.4rem;padding:.1rem .3rem;margin:0 -.3rem;white-space:nowrap;text-align:left;--fc:var(--tc)}
 .zt:hover{background:color-mix(in srgb,var(--tc) 9%,#fff)}
-.zt b{font-size:1.5rem;font-weight:800;color:var(--tc);letter-spacing:-.03em;line-height:1.3}
-.zt span{font-size:1.08rem;font-weight:600;color:var(--slate)}
-.zt em{font-size:.9rem;font-weight:600;color:var(--mute)}
+.zt b{font-size:1.9rem;font-weight:800;color:var(--tc);letter-spacing:-.04em;line-height:1.25}
+.zt span{font-size:1.15rem;font-weight:600;color:var(--slate)}
+.zt em{font-size:.95rem;font-weight:600;color:var(--mute)}
 .zt .ic{margin-left:auto;align-self:center;color:var(--tc)}
-.tbs{display:grid;gap:.28rem;flex:none}
-.tb{display:grid;grid-template-columns:4.4rem minmax(0,1fr) 4.5rem 4.6rem;align-items:center;gap:.6rem}
-.tbn{font-size:1.08rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk3{position:relative;height:1.35rem;border-radius:.3rem;background:color-mix(in srgb,var(--tc) 13%,#fff)}
-.tk3 i{display:block;height:100%;border-radius:.3rem;background:var(--tc)}
-.tk3 em{position:absolute;top:-.2rem;bottom:-.2rem;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1.5px #fff}
-.tb b{font-size:1.75rem;font-weight:800;letter-spacing:-.045em;line-height:1.15;text-align:right;white-space:nowrap}
-.tb b small{font-size:.6em;font-weight:700;color:var(--slate);margin-left:.05em}
-.tf{font-size:.98rem;font-weight:500;color:var(--slate);white-space:nowrap}
-.ready .tk3 i{animation:growx .7s cubic-bezier(.25,.8,.25,1) backwards}
+.tbs{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:.3rem}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(1.2rem,2.7rem);align-content:center;align-items:end;gap:.15rem .6rem;min-height:0}
+.tbn{font-size:1.2rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.25rem}
+.tbn small{font-size:.84em;font-weight:500;color:var(--slate);margin-left:.6rem}
+.tb b{font-size:2.5rem;font-weight:800;letter-spacing:-.05em;line-height:1.05;text-align:right;white-space:nowrap}
+.tb b small{font-size:.52em;font-weight:700;color:var(--slate);margin-left:.05em}
+.tk3{position:relative;display:block;height:100%;border-radius:.35rem;background:color-mix(in srgb,var(--tc) 12%,#fff)}
+.tb .tk3{grid-column:1/-1}
+.tk3 i{position:absolute;left:0;top:0;bottom:0;border-radius:.35rem;background:var(--tc)}
+.tk3 i.e{background:color-mix(in srgb,var(--tc) 42%,#fff)}
+.tk3 em,.rkr>em{position:absolute;top:-.25rem;bottom:-.25rem;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1.5px #fff}
+.seen .tk3 i{animation:growx .7s cubic-bezier(.25,.8,.25,1) backwards}
 @keyframes growx{from{width:0}}
-.zz{flex:1;min-height:0;display:grid;grid-template-columns:4.7rem repeat(var(--n),minmax(0,1fr));grid-template-rows:auto minmax(3.4rem,1fr);grid-auto-rows:auto;gap:.28rem .35rem;border-top:1px solid var(--line2);padding-top:.45rem}
-.zh2{text-align:center;line-height:1.2;min-width:0}
-.zh2 b{display:block;font-size:1.1rem;font-weight:800}
-.zh2 b span{font-size:.78em;font-weight:600;color:var(--slate)}
-.zh2 small{font-size:.88rem;color:var(--mute);white-space:nowrap}
-.zl{align-self:center;font-size:1rem;font-weight:600;line-height:1.15;min-width:0}
-.zl.ky{display:grid;gap:.35rem;align-self:end;padding-bottom:.2rem;font-size:.98rem}
-.ky span{display:flex;align-items:center;gap:.35rem;white-space:nowrap}
-.ky i{width:.85rem;height:.85rem;border-radius:.2rem;background:var(--tc);flex:none}
-.ky i.v,.zb.v i{background:color-mix(in srgb,var(--tc) 42%,#fff)}
-.zp{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding-top:1.5rem;min-width:0;border-bottom:1.5px solid #a9b5b8}
-.zb{position:relative;min-width:0}
-.zb i[style='height:0%']{display:none}
-.zb i{position:absolute;left:0;right:0;bottom:0;border-radius:.3rem .3rem 0 0;background:var(--tc);transition:height .4s cubic-bezier(.2,.8,.2,1)}
-.zb b{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.2rem;font-weight:800;letter-spacing:-.05em;line-height:1.5rem}
-.zb.v b{color:var(--slate)}
-.ready .zb i{animation:grow .7s cubic-bezier(.25,.8,.25,1) backwards}
-@keyframes grow{from{height:0}}
-.zn{align-self:center;display:grid;place-items:center;height:1.75rem;border-radius:.35rem;background:var(--tint);color:#7d8a8e;font-weight:500;font-size:1.02rem}
-.zn.on{background:color-mix(in srgb,var(--tc) 20%,#fff);color:var(--ink);font-weight:800;font-size:1.15rem}
-.zn.hi.on{background:var(--tc);color:#fff}
-.zn.yes{background:color-mix(in srgb,var(--tc) 20%,#fff);color:var(--tc);font-weight:800}
-.zn.yes .ic{stroke-width:3.4;font-size:1.1rem}
-.zn.no{background:#f6e3e1;color:var(--bad);font-weight:800}
-.tcs .nts li{grid-template-columns:minmax(0,1fr);gap:0;padding:.35rem 0}
+.tct{flex:none;display:grid;gap:.36rem;border-top:1px solid var(--line2);padding-top:.7rem}
+.tct>div{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 1.9rem;align-items:center;gap:.7rem}
+.tct span:first-child{font-size:1.02rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tct .tk3{height:1.05rem;background:var(--tint)}.tct .tk3 i{background:color-mix(in srgb,var(--tc) 62%,#fff)}
+.tct b{font-size:1.25rem;font-weight:800;text-align:right;line-height:1.1}
+/* 3. 구역별 (그림 위주) */
+.zrw{flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:.6rem}
+.zrt{display:grid;grid-template-columns:4.4rem repeat(var(--c),minmax(0,1fr));gap:.6rem;min-height:0}
+.zrt>button:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;border:0;border-radius:.9rem;background:var(--tc);color:#fff;padding:0;--fc:var(--tc)}
+.zrt>button:first-child b{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.zrt>button:first-child span{font-size:1rem;font-weight:500}
+.zq,.zkey{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(8.7rem,1fr);gap:.9rem;align-items:center;border:0;border-radius:.9rem;background:var(--paper);padding:.7rem .9rem .7rem .8rem;text-align:left;min-width:0;min-height:0;--fc:var(--tc);transition:box-shadow .15s}
+.zkey{background:none;padding-left:1.6rem;--tc:#7b898d}
+.zkey .hr{height:100%;margin:0;max-height:9.5rem}
+.zkey dl{display:grid;gap:.5rem}
+.zkey dl>div{display:flex;align-items:center;gap:.6rem;line-height:1.2}
+.zkey dt{width:1.7rem;display:grid;place-items:center}
+.zkey dt i{width:1.15rem;height:1.15rem;border-radius:50%;border:.34rem solid var(--tc)}
+.zkey .v dt i{border-color:color-mix(in srgb,var(--tc) 46%,#fff)}
+.zkey .d .ppi{fill:var(--tc)}
+.zkey dd{font-size:.92rem;color:var(--slate);white-space:nowrap}
+.zkey dd b{display:block;font-size:1.05rem;color:var(--ink)}
+.zq:hover{box-shadow:inset 0 0 0 2px var(--tc)}
+.zq .hr{height:100%;margin:0}
+.rg .z0{stroke:color-mix(in srgb,var(--tc) 13%,#fff)}
+.rg .za{stroke:var(--tc)}
+.rg .zv{stroke:color-mix(in srgb,var(--tc) 46%,#fff)}
+.zqn{position:relative;display:grid;justify-items:center;line-height:1}
+.zqn b{font-size:27cqmin;font-weight:800;letter-spacing:-.06em}
+.zqn small{font-size:8.6cqmin;font-weight:600;color:var(--slate)}
+.zqb{display:grid;align-content:center;gap:.3rem;min-width:0;height:100%}
+.zqh{display:flex;align-items:center;justify-content:space-between;gap:.3rem;font-size:1rem;font-weight:600;color:var(--slate);white-space:nowrap}
+.zqm{display:inline-flex;align-items:center;gap:.2rem;border-radius:99px;padding:.1rem .55rem;font-size:.88rem;font-weight:700;background:var(--tint);color:var(--slate)}
+.zqm.yes{background:color-mix(in srgb,var(--tc) 16%,#fff);color:color-mix(in srgb,var(--tc) 85%,#000)}
+.zqm.no{background:#f9e7e5;color:var(--bad)}
+.zqm .ic{stroke-width:3.6;font-size:.86rem}
+.zqr{display:flex;align-items:baseline;font-size:.95rem;font-weight:600;line-height:1.15;white-space:nowrap}
+.zqr i{align-self:center;width:.8rem;height:.8rem;border-radius:50%;border:.24rem solid var(--tc);margin-right:.45rem;flex:none}
+.zqr.v i{border-color:color-mix(in srgb,var(--tc) 46%,#fff)}
+.zqr b{font-size:1.45rem;font-weight:800;letter-spacing:-.045em}
+.zqr span{margin-left:.4rem;font-weight:500;color:var(--slate)}
+.zqp{display:grid;min-width:0}
+.zqp small{font-size:.86rem;font-weight:500;color:var(--slate);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zqp>span{display:flex;align-items:center;gap:.14rem;height:2.1rem}
+.zqp b{font-size:1.15rem;font-weight:800;margin-left:.15rem;white-space:nowrap}
+.ppi{height:1.92rem;width:1.6rem;flex:none;fill:color-mix(in srgb,var(--tc) 9%,#fff);stroke:var(--tc);stroke-width:1.9;stroke-linejoin:round}
+.zqp.d .ppi{fill:var(--tc)}
+.p0{width:1.1rem;height:3px;border-radius:2px;background:#c6cfd1}
+.zq.off .zqn b,.zq.off .zqn small{color:var(--mute)}
+.zqb em{font-weight:600;color:var(--mute)}
+/* 구역 비교 */
+.rks{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.rkb{background:var(--paper);border-radius:.9rem;padding:.9rem 1.3rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0;min-height:0}
+.rkb h4{display:flex;align-items:center;justify-content:space-between;font-size:1.25rem;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.rkb h4 span{display:inline-flex;align-items:center;font-size:.95rem;font-weight:500;color:var(--slate);letter-spacing:-.01em}
+.rkr{position:relative;flex:1;min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:.35rem;--w:3.6rem;--n:3.7rem;--g:.7rem}
+.rkr>div{display:grid;grid-template-columns:var(--w) minmax(0,1fr) var(--n);align-items:center;gap:var(--g);min-height:0}
+.rkr>div>span:first-child{font-size:1.12rem;font-weight:700;white-space:nowrap}
+.rkr .tk3{height:100%;max-height:2.6rem}
+.rkr b{font-size:1.4rem;font-weight:800;letter-spacing:-.045em;text-align:right;line-height:1;white-space:nowrap}
+.rkr b small{font-size:.62em;color:var(--slate);margin-left:.05em}
+.rkr>em{left:calc(var(--w) + var(--g) + (100% - var(--w) - var(--n) - 2*var(--g))*var(--p)/100)}
+.rkb[data-k=tool] .rkr{--n:0rem}
+.rkb[data-k=tool] .rkr>div{grid-template-columns:var(--w) minmax(0,1fr)}
+.tk4{display:flex;gap:2px;background:var(--tint)}
+.tk4 i{position:static;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;line-height:1}
+.tk4 i.e{color:var(--ink)}
+/* 특이사항 */
+.nbx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(24rem,100%),1fr));gap:.6rem .7rem}
+.nbx li{break-inside:avoid;background:var(--paper);border-radius:.7rem;border-left:.35rem solid var(--tc);padding:.65rem 1rem .75rem}
+.nbx b{font-size:1.05rem;font-weight:800;color:var(--tc)}
+.nbx p{font-size:1.1rem;line-height:1.5}
+.nbx em{margin-right:.4rem;font-size:.86em;font-weight:700;color:var(--mute)}
 .tw{flex:none;background:var(--paper);border-radius:.8rem;padding:.4rem .8rem .5rem;overflow-x:auto}
 .sumwrap .tw{flex:1.6 1 auto}
 table.all{width:100%;border-collapse:separate;border-spacing:3px 2px;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:1.12rem}
@@ -850,23 +933,34 @@ dialog:focus{outline:none}
   .all th,.all td{height:2.1rem}
   .sh{flex-direction:column;align-items:flex-start;gap:.5rem}
   .sa{flex-wrap:wrap}
-  .hero{flex:none;padding:1.2rem .8rem .2rem;gap:1rem}
+  .sumwrap .sa .btn{display:none}.sumwrap .sa .btn[data-do=copy]{display:inline-flex}
+  .cnav{order:3;margin:0;align-self:stretch}.cnav button{flex:1;padding:.5rem 0}
+  .flow{overflow:visible;container-type:normal;margin:0;padding:0;flex:none}
+  .sec,.sec:last-child{height:auto;min-height:0;padding-bottom:1.6rem}
+  .hero{flex:none;padding:1.2rem .8rem 1.1rem;gap:1.2rem}
   .hrs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4rem .8rem}
   .hr{flex:none;aspect-ratio:1;max-width:11rem;margin-bottom:.6rem}
   .hm{font-size:1rem}.hm b{font-size:1.3rem}
   .hk .ft{font-size:.92rem;gap:0 .6rem}
-  .sst{display:grid;grid-template-columns:1fr 1fr}
-  .ss{padding:.6rem .5rem .7rem}
-  .ss+.ss{border-left:0}
-  .ss:nth-child(even){border-left:1px solid var(--basalt-3)}
-  .ss:nth-child(n+3){border-top:1px solid var(--basalt-3)}
-  .ss.op2{grid-column:1/-1;border-left:0}
-  .ss b{font-size:1.4rem}
-  .tcs,.tcs.memo,.tcs.far{flex:none;grid-template-columns:minmax(0,1fr)}
-  .tcd{padding:.6rem .9rem 1rem;gap:.7rem}
-  .tb{grid-template-columns:4rem minmax(0,1fr) 3.9rem 4.2rem;gap:.45rem}
-  .tbn{font-size:1rem}.tb b{font-size:1.5rem}
-  .zz{grid-template-rows:auto 8rem;grid-template-columns:4.2rem repeat(var(--n),minmax(0,1fr))}
+  .hlow{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+  .hlow>*,.hlow>:first-child,.hlow>:last-child{padding:0 .2rem}
+  .hlow>*+*{border-left:0;border-top:1px solid var(--basalt-3);padding-top:1rem}
+  .ctr{grid-template-columns:auto minmax(0,1fr) 4rem;gap:.5rem}.ctn{width:6.7rem}
+  .tsh{height:auto;flex-wrap:wrap;white-space:normal;gap:.2rem 1rem;padding:.2rem .3rem .3rem}
+  .tcs{flex:none;grid-template-columns:minmax(0,1fr)}
+  .tcd{padding:.6rem 1rem 1.1rem;gap:.7rem}
+  .tb{grid-template-rows:auto 1.5rem}.tbs{grid-auto-rows:auto;gap:.6rem}
+  .tb b{font-size:2rem}.tbn{font-size:1.1rem}
+  .zrw{grid-auto-rows:auto;gap:1rem}
+  .zrt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
+  .zrt>button:first-child{grid-column:1/-1;flex-direction:row;gap:.6rem;height:2.6rem;border-radius:.6rem}
+  .zrt>button:first-child b{font-size:1.25rem}
+  .zq{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:.5rem;padding:.8rem .8rem .9rem}
+  .zq .hr{height:auto;max-width:9rem;margin:auto}
+  .zqb{align-content:start}
+  .zkey{grid-template-columns:auto;padding:.5rem .8rem}.zkey .hr{display:none}
+  .rks{flex:none;grid-template-columns:minmax(0,1fr)}
+  .rkr{flex:none;grid-auto-rows:1.7rem}
   .tw{padding:.4rem;-webkit-overflow-scrolling:touch}
   table.all{min-width:52rem}
   .all tr>:first-child{position:sticky;left:0;background:var(--paper);z-index:1;width:7rem;border-radius:0}
@@ -940,6 +1034,7 @@ dialog:focus{outline:none}
   #app{grid-template-rows:2.9rem minmax(0,1fr)}
   .page{inset:0 2.3rem .55rem;gap:.4rem}
   .slab{height:5.7rem}
+  .s-e{flex-flow:row wrap;justify-content:flex-end;max-width:17.5rem;gap:.2rem .7rem}
   .m.big .v b{font-size:2.5rem}
   .m .v b{font-size:1.75rem}
   .s-t h2{font-size:1.45rem}
@@ -960,22 +1055,24 @@ dialog:focus{outline:none}
   .evn dl{gap:.6rem 1rem}.evn dd b{font-size:1.7rem}.evn .bar{margin:.8rem 0 1rem}
   .ev{padding-top:1rem}
   .slab.lite{height:3.2rem}
-  .hero{flex-grow:1.08;padding:.7rem 1rem .1rem;gap:.35rem}
-  .tcs{flex-grow:1.24}
+  .sec{gap:.35rem;padding-bottom:.55rem;height:calc(100cqh - 2.2rem);min-height:31rem}
+  .hero{padding:.8rem 1.1rem .8rem;gap:.6rem}
   .hr{margin-bottom:.25rem}
   .hm{font-size:1.02rem;line-height:1.2}.hm b{font-size:1.3rem}
   .hk .ft{font-size:.92rem;line-height:1.3}
-  .ss{padding:.35rem .8rem .5rem}.ss b{font-size:1.4rem}
-  .tsh h3{font-size:1.08rem}.tsh{line-height:1.15;padding-top:0}
-  .tcd{padding:.25rem .85rem .55rem;gap:.25rem}
-  .zt b{font-size:1.3rem;line-height:1.2}
-  .tbs{gap:.1rem}
-  .tb{grid-template-columns:4.1rem minmax(0,1fr) 3.75rem 4.1rem;gap:.45rem}
-  .tb b{font-size:1.45rem}.tbn{font-size:1rem}.tf{font-size:.92rem}.tk3{height:1.1rem}
-  .zz{gap:.18rem .3rem;padding-top:.25rem;grid-template-columns:4.3rem repeat(var(--n),minmax(0,1fr))}
-  .zh2 b{font-size:1rem}.zh2 small{font-size:.82rem}
-  .zp{padding-top:1.25rem}.zb b{font-size:1.05rem;line-height:1.25rem}
-  .zn{height:1.4rem}.zl{font-size:.94rem}.zl.ky{font-size:.9rem}
+  .hlow{padding-top:.6rem}
+  .hlow h4{font-size:1rem}
+  .cts{gap:.26rem}.ctk{height:1.25rem}.ctk i{font-size:.95rem}.ctn{font-size:.98rem}.ctr b{font-size:1.28rem}
+  .opv b{font-size:2.6rem}.gx i{height:1.15rem}.opf{font-size:.94rem}
+  .tsh{height:1.7rem}.tsh h3{font-size:1.2rem}.tsh span{font-size:.94rem}
+  .tcd{padding:.35rem 1.1rem .7rem;gap:.35rem}
+  .zt b{font-size:1.5rem;line-height:1.2}
+  .tbn{font-size:1.08rem;padding-bottom:.1rem}.tb b{font-size:2rem}
+  .tct{gap:.22rem;padding-top:.45rem}.tct .tk3{height:.85rem}.tct span:first-child{font-size:.96rem}.tct b{font-size:1.1rem}
+  .zrw,.zrt{gap:.45rem}
+  .zq{padding:.45rem .7rem .45rem .5rem;gap:.7rem}
+  .zkey dl{gap:.25rem}.zqb{gap:.16rem}.zqr b{font-size:1.28rem}.zqp>span{height:1.45rem}.ppi{height:1.35rem;width:1.13rem}
+  .rkb{padding:.6rem 1.1rem .8rem;gap:.35rem}.rkb h4{font-size:1.1rem}.rkr{gap:.28rem}.rkr b{font-size:1.25rem}.rkr>div>span:first-child{font-size:1.02rem}
   .rail{width:1.85rem;height:5.6rem;margin-top:-2.8rem}.rail.prev{left:.15rem}.rail.next{right:.15rem}
   .sumwrap,.trend{gap:.4rem}
   .sh h2{font-size:1.45rem}
@@ -1002,9 +1099,14 @@ dialog:focus{outline:none}
   .slab{gap:1.4rem}.s-m{gap:1.5rem}
   .m.sm{display:none}
   .eh .est{display:none}
-  .tb{grid-template-columns:4.1rem minmax(0,1fr) 3.75rem}.tf{display:none}
-  .zb b{font-size:.92rem;letter-spacing:-.07em}
   .hrs{gap:.5rem}
+  .sumwrap .sa .btn[data-do=trend]{display:none}
+  .cnav{margin-left:.4rem}.cnav button{padding:.32rem .8rem}
+  .hlow>*{padding:0 1rem}.ctr{grid-template-columns:6.1rem minmax(0,1fr) 3rem;gap:.5rem}
+  .tcd{padding-left:.9rem;padding-right:.9rem}.tct>div{grid-template-columns:5.6rem minmax(0,1fr) 1.6rem;gap:.5rem}
+  .zrt{grid-template-columns:3rem repeat(var(--c),minmax(0,1fr))}.zrt>button:first-child b{font-size:1.25rem}.zrt>button:first-child span{font-size:.86rem}
+  .zq{grid-template-columns:minmax(0,1fr) 7.7rem;gap:.4rem}.zqh{font-size:.94rem}
+  .rkb{padding-left:.9rem;padding-right:.9rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
@@ -1017,18 +1119,22 @@ dialog:focus{outline:none}
   #top,.rail,.foot,.sa .btn,.sa .seg,.zm,#tip,#toast,#over{display:none!important}
   .page{position:static;height:192mm}
   .p-sum.page{height:auto}
-  .p-sum .sumwrap{height:auto;min-height:192mm;padding-right:1px}
-  .p-sum .sumwrap:not(.tbl){height:192mm;position:relative}
-  .p-sum .tcs.far{grid-template-columns:repeat(var(--t),minmax(0,1fr))}
-  .p-sum .tcs .far{position:absolute;top:195mm;left:0;right:1px}
-  .p-sum .tcs .far li{grid-template-columns:4.2rem minmax(0,1fr);font-size:1.15rem}
-  .p-sum .hero,.p-sum .tcd,.p-sum .tw{break-inside:avoid}
+  .cnav{display:none}
+  .p-sum .sumwrap{display:block;height:auto;padding-right:1px}
+  .p-sum .sumwrap.tbl{display:flex;min-height:192mm}
+  .flow{display:block;overflow:visible;height:auto;container-type:normal;margin:0;padding:0}
+  .sec,.sec:last-child{height:192mm;min-height:0;padding:0;break-inside:avoid;break-after:page}
+  .sec.s-r{height:177mm;padding-top:2mm}
+  .sec.s-c.part{height:135mm;break-after:avoid;padding-bottom:3mm}
+  .sec.s-n,.sec.s-n:last-child{height:auto;break-inside:auto}
+  .sec:last-child{break-after:auto}
+  .sec *{animation:none!important}
+  .p-sum .tw{break-inside:avoid;flex:none}
   .p-sum .look{overflow:visible}
-  .p-sum .tw{flex:none}
   .p-sum .all th,.p-sum .all td{height:3.35rem}
   .p-sum .two{flex:1 1 auto}
   .p-sum .nts li{break-inside:avoid}
-  .tw,.look,.pn,.op,.ch,.tcd{box-shadow:inset 0 0 0 1px var(--line)}
+  .tw,.look,.pn,.op,.ch,.tcd,.zq,.rkb,.nbx li{box-shadow:inset 0 0 0 1px var(--line)}
 }
 
 </style>
@@ -1160,7 +1266,7 @@ const APP = { id: 'jungbu2-core-review', org: '중부2', name: '코어리뷰' };
 const KEY = { data: APP.id + ':v1', ui: APP.id + ':ui:v1', link: APP.id + ':link:v1' };
 
 const BASE_CFG = {
-  items: [{ id: 'meet', name: '2차만남', unit: '명' }, { id: 'tool', name: '도구받기', unit: '명', goal: 1 }],
+  items: [{ id: 'meet', name: '2차만남 예정', unit: '명' }, { id: 'tool', name: '도구받기', unit: '명', goal: 1 }],
   social: [{ id: 'grp', name: '소모임 만남', unit: '명' }, { id: 'met', name: '지인 만남', unit: '명' }, { id: 'pln', name: '지인 예정', unit: '명' }, { id: 'fb', name: '지인 피드백', unit: '명' }],
   day: 1,                                  // 코어리뷰 하는 요일 (0 일 … 6 토)
   pace: { 2: 6, 3: 11, 4: 16 },            // 주차별 도구받기 기준 (12.21 팀장 회의 자료)
@@ -1216,9 +1322,30 @@ function rootOf(T, doc) {
 const applyOp = (T, op) => setAt(rootOf(T, op.d), op.p, op.v);
 const getAt = (root, path) => path.reduce((o, k) => (o == null ? undefined : o[k]), root);
 
+/* 달성 예정 인원 = 그 팀 구역들의 '2차만남 예정' 합계. 저절로 따라가고 직접 고치지 않음.
+   (구역에 아직 하나도 없으면, 예전에 직접 적어 둔 값을 그대로 보여 줌) */
+const planItem = () => cfg('items').find(i => i.id === 'meet' && !i.goal);
+const planSum = (W, t) => { const i = planItem(); return i ? sum(t.zones, z => Number(getAt(W, ['z', z, 'r', i.id])) || 0) : 0; };
+const expOf = (W, t) => planSum(W, t) || Number(getAt(W, ['t', t.no, 'exp'])) || 0;
+/* 시트의 표도 같은 숫자를 쓰도록, 구역 값이 바뀌거나 기입을 마치면 팀의 예정 인원도 함께 적음 */
+function planOps(ops) {
+  const i = planItem(), hit = new Map();
+  if (!i) return [];
+  ops.forEach(({ d, p }) => {
+    if (!d.startsWith('w:') || p.length < 2) return;
+    const w = d.slice(2), R = rosterFor(w), zone = p[0] === 'z' && (p.length === 2 || (p[2] === 'r' && (p.length === 3 || p[3] === i.id))), end = p[0] === 't' && p[2] === 'done';
+    const t = !R ? null : zone ? teamOf(R, p[1]) : end ? R.teams.find(x => String(x.no) === p[1]) : null;
+    if (t) hit.set(w + '/' + t.no, [w, t, zone || hit.get(w + '/' + t.no)?.[2]]);
+  });
+  return [...hit.values()].map(([w, t, zone]) => ({ d: 'w:' + w, p: ['t', String(t.no), 'exp'], v: planSum(S.weeks[w], t) || (zone ? null : undefined), was: getAt(S.weeks[w], ['t', t.no, 'exp']) }))
+    .filter(o => o.v !== undefined && o.v !== (o.was ?? null)).map(({ d, p, v }) => ({ d, p, v }));
+}
+
 function put(ops, quiet) {
   if (!Array.isArray(ops)) ops = [ops];
   ops.forEach(op => applyOp(S, op));
+  const more = planOps(ops);
+  more.forEach(op => applyOp(S, op)); ops = ops.concat(more);
   if (!demo()) { saveLocal(); Link.push(ops); }
   if (!quiet) render();
 }
@@ -1323,7 +1450,7 @@ function calc(weeks) {
         if (zw.n) Z.notes.push({ w, x: zw.n });
         if (zw.mn) Z.meets.push({ w, x: zw.mn });
       }
-      T.exp += tw.exp || 0;
+      T.exp += expOf(W, t);
       if (tw.m === 1) T.m1++; else if (tw.m === 0) T.m0++;
       if (tw.plan) T.plans.push({ w, x: tw.plan });
       if (tw.sn) T.sns.push({ w, x: tw.sn });
@@ -1538,7 +1665,7 @@ const PAGES = [
 ];
 const SECS = [['main', '메인'], ['ev', '전도'], ['care', '신앙관리'], ['etc', '기타'], ['open', '개강 현황'], ['sum', '지역 결과']];
 const TABS = [['ev', '전도'], ['care', '신앙관리'], ['etc', '기타']];
-const ui = { view: 'deck', page: 0, team: 0, tab: 'ev', brush: 'v', mode: 'week', week: '', month: '', tmode: 'week', ttable: false, stable: false };
+const ui = { view: 'deck', page: 0, team: 0, tab: 'ev', brush: 'v', mode: 'week', week: '', month: '', tmode: 'week', ttable: false, stable: false, sec: 0, seen: 1 };
 
 /* ───────── 화면 조각 ───────── */
 const f1 = n => Number.isInteger(n) ? String(n) : (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '');
@@ -1746,8 +1873,8 @@ function pageRes(C) {
   const { R, L } = C, G = C.region, items = cfg('items'), gi = goalItem(), others = items.filter(i => i !== gi);
   const head = metric(`${esc(gi.name)} 달성`, G.touched || G.hasGoal ? `<b>${f1(G.tool)}</b><i>/ ${G.hasGoal ? `목표 ${G.goal}명` : '목표 미정'}</i>` : '<b class="nil">–</b>', goalHTML(G.tool, G.exp, G.goal), 'big') +
     metric('달성률', rateHTML(G.gRate), C.month ? '' : `예정까지 이루면 ${G.goal ? p100((G.tool + G.exp) / G.goal) + '%' : '–'}`) +
-    metric('달성 예정', numHTML(G.touched ? G.exp : null, '명')) +
-    others.map(i => metric(esc(i.name), numHTML(G.touched ? G.r[i.id] || 0 : null, esc(i.unit)), G.touched && C.pv.region.touched ? diffHTML(G.r[i.id] || 0, C.pv.region.r[i.id] || 0, esc(i.unit)) : '')).join('');
+    metric('달성 예정', numHTML(G.touched ? G.exp : null, '명'), planItem() ? `${esc(planItem().name)} 합계` : '') +
+    others.filter(i => i !== planItem()).map(i => metric(esc(i.name), numHTML(G.touched ? G.r[i.id] || 0 : null, esc(i.unit)), G.touched && C.pv.region.touched ? diffHTML(G.r[i.id] || 0, C.pv.region.r[i.id] || 0, esc(i.unit)) : '')).join('');
   const top = slab(C, 'res', head, `<span class="lg"><i class="lo1"></i>달성</span><span class="lg"><i class="lo2"></i>예정</span><span class="lg"><i class="lo3"></i>남음</span>`);
   const goalLine = T => `<span class="tv">${T.touched || T.hasGoal ? `<b>${f1(T.tool)}</b><i>/ ${T.hasGoal ? T.goal + '명' : '목표 미정'}</i>` : '<b class="nil">–</b>'}</span>`;
   if (phone()) return top + `<div class="plist">${R.teams.map(t => { const T = C.t[t.no]; return `<section class="pt t${t.no}"><button type="button" class="pth" data-do="team:${t.no}" data-team="${t.no}"><b>${t.no}팀</b><span>${esc(t.lead.n)}</span>${goalLine(T).replace('"tv"', '"ptv"')}${icon('next')}</button>
@@ -1871,43 +1998,91 @@ function gaugeHTML(r, e, label) {
   const ring = (k, cls) => k > 0 ? `<circle class="${cls}" cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="${(clamp(k, 0, 1) * 100).toFixed(1)} 200"/>` : '';
   return `<svg class="rg" viewBox="0 0 200 200" role="img" aria-label="${esc(label)} ${r == null ? '기입 전' : p100(r) + '%'}"><g transform="rotate(-90 100 100)"><circle class="gt0" cx="100" cy="100" r="88"/>${e > (r || 0) ? ring(e, 'ge') : ''}${ring(r, 'gv')}</g></svg>`;
 }
-function pageSum(C) {
-  const { R } = C, G = C.region, O = openInfo(C.last), gi = goalItem(), P = C.pv.region, zs = zonesOf(R), W = C.month, on = G.touched;
-  const nz = zs.length * Math.max(1, C.W), nt = R.teams.length * Math.max(1, C.W), T = t => C.t[t.no];
-  const meet = (u, n) => u.touched && n * u.weeks ? (u.zm1 || 0) / (n * u.weeks) : null, mR = meet(G, zs.length);
+/* 구역 고리: 바깥 = 활동률, 안쪽 = 심방률 */
+function coreHTML(a, v) {
+  const ring = (r, k, cls) => `<circle class="z0" cx="100" cy="100" r="${r}"/>${k > 0 ? `<circle class="${cls}" cx="100" cy="100" r="${r}" pathLength="100" stroke-dasharray="${(clamp(k, 0, 1) * 100).toFixed(1)} 200"/>` : ''}`;
+  return `<svg class="rg" viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-90 100 100)">${ring(87, a, 'za')}${ring(61, v, 'zv')}</g></svg>`;
+}
+/* 사람 모양: 채운 것 = 이룬 수, 테두리만 = 예정. 다섯이 넘으면 넷까지 그리고 나머지는 숫자로 */
+const PPL = '<svg class="ppi" viewBox="0 0 20 24" aria-hidden="true"><circle cx="10" cy="6.4" r="4.4"/><path d="M2.2 22.2v-2.6a7.8 7.8 0 0 1 15.6 0v2.6z"/></svg>';
+const pplHTML = (n, most = 5) => !n ? '<i class="p0"></i>' : n > most ? PPL.repeat(most - 1) + `<b>+${f1(n - most + 1)}</b>` : PPL.repeat(Math.round(n));
 
-  // 1. 지역 전체: 비율 네 개를 큰 고리로, 인원은 그 아래 한 줄로
+/* 막대 안 숫자: 글자가 들어갈 만큼 길 때만 (짧으면 말풍선과 합계로) */
+const inBar = (n, top) => n / top >= .04 + .04 * f1(n).length ? f1(n) : '';
+
+function pageSum(C) {
+  const { R } = C, G = C.region, O = openInfo(C.last), gi = goalItem(), P = C.pv.region, zs = zonesOf(R), W = C.month, on = G.touched, no = '기입 전';
+  const nz = zs.length * Math.max(1, C.W), nt = R.teams.length * Math.max(1, C.W), T = t => C.t[t.no], items = cfg('items'), rest = [...items.filter(i => i !== gi).map(i => [i, 'r']), ...cfg('social').map(i => [i, 's'])];
+  const meet = (u, n) => u.touched && n * u.weeks ? (u.zm1 || 0) / (n * u.weeks) : null, mR = meet(G, zs.length);
+  const wide = r => `width:${clamp(p100(r) || 0, 0, 100)}%`, sec = (k, i, html, cls = '') => `<section class="sec ${cls}${k < ui.seen ? ' seen' : ''}" data-sec="${i}">${html}</section>`;
+  const head = (h, key) => `<div class="tsh"><h3>${h}</h3><span>${key}</span></div>`;
+
+  // 1. 지역 전체: 비율 네 개를 큰 고리로, 인원은 그 아래 팀 색 막대로
   const big = (key, name, r, e, main, sub) => `<section class="hk" data-k="${key}"><div class="hr">${gaugeHTML(r, e, `지역 ${name}`)}<div class="hc"><h3>${esc(name)}</h3><div class="v${p100(r) > 99 ? ' w3' : ''}">${rateHTML(r)}</div></div></div>
-      <p class="hm">${on ? main : '기입 전'}</p><p class="ft">${on ? sub : ''}</p></section>`;
-  const tot = (name, unit, n, tip, parts, cls = '') => `<div class="ss ${cls}" data-tip="${esc(name)}|${tip}"><span>${esc(name)}</span><div>${n}${n.includes('nil') ? '' : `<i>${unit}</i>`}</div><span class="sk">${parts}</span></div>`;
-  const cnt = (i, key) => tot(i.name, esc(i.unit), on ? `<b>${f1(G[key][i.id] || 0)}</b>` : '<b class="nil">–</b>', R.teams.map(t => `#${t.no} ${T(t).touched ? f1(T(t)[key][i.id] || 0) + esc(i.unit) : '기입전'} ${t.no}팀`).join('|'),
-    R.teams.map(t => T(t)[key][i.id] ? `<i class="t${t.no}" style="flex:${T(t)[key][i.id]}"></i>` : '').join(''));
-  const hero = `<div class="hero"><div class="hrs">
+      <p class="hm">${on ? main : no}</p><p class="ft">${on ? sub : ''}</p></section>`;
+  const most = Math.max(1, ...rest.map(([i, k]) => G[k][i.id] || 0));
+  const cnt = ([i, k]) => { const v = G[k][i.id] || 0; return `<div class="ctr" data-tip="${esc(i.name)}|${R.teams.map(t => `#${t.no} ${T(t).touched ? f1(T(t)[k][i.id] || 0) + esc(i.unit) : '기입전'} ${t.no}팀`).join('|')}"><span class="ctn">${esc(i.name)}</span>
+      <span class="ctk">${R.teams.map(t => { const n = T(t)[k][i.id]; return n ? `<i class="t${t.no}" style="width:${(n / most * 100).toFixed(1)}%">${inBar(n, most)}</i>` : ''; }).join('')}</span><b class="${on ? '' : 'nil'}">${on ? f1(v) : '–'}${on ? `<small>${esc(i.unit)}</small>` : ''}</b></div>`; };
+  const bi = O.bi.rows, bm = Math.max(1, ...bi.map(r => r.n || 0)), ev = O.ev, hist = bi.length === 1 ? biHistory(bi[0].k, C.last).slice(-6) : [], hm = Math.max(1, ...hist.map(h => h.v));
+  const region = `<div class="hero"><div class="hrs">
       ${big('act', '활동률', G.aRate, 0, `활동자 <b>${f1(G.aN)}</b> / ${G.in}명`, `${W ? '<span>주 평균</span>' : ''}${diffRate(G.aRate, P.aRate)}`)}
       ${big('tool', gi.name, G.gRate, G.goal ? (G.tool + G.exp) / G.goal : 0, `${G.hasGoal ? `목표 ${G.goal}명 중 ` : ''}<b>${f1(G.tool)}</b>명`, `<span>${G.exp ? '<i class="ek"></i>' : ''}예정 ${G.exp}명</span>${G.hasGoal ? diffRate(G.gRate, P.gRate) : '<span>목표 미정</span>'}`)}
       ${big('care', '심방률', G.vRate, 0, `받은 사람 <b>${G.v.size}</b> / ${G.in}명`, `<span>모두 ${G.vn}회</span>${diffRate(G.vRate, P.vRate)}`)}
       ${big('meet', '구역회의', mR, 0, W ? `<b>${G.zm1}</b> / ${nz}회` : `<b>${G.zm1}</b> / ${nz}구역`, `<span>팀회의 ${G.m1}/${nt}</span>${diffRate(mR, meet(P, zs.length))}`)}</div>
-    <div class="sst">${cfg('items').filter(i => i !== gi).map(i => cnt(i, 'r')).join('')}${cfg('social').map(i => cnt(i, 's')).join('')}
-      ${tot('개강 진행 인원', '명', O.bi.any ? `<b>${O.bi.total}</b>` : '<b class="nil">–</b>', O.bi.any ? O.bi.rows.map(r => `${openName(r.k)} ${r.n == null ? '–' : r.n + '명'}`).join('|') : '기입 전', O.bi.any ? O.bi.rows.map((r, k) => r.n ? `<i style="flex:${r.n};opacity:${Math.max(.35, 1 - k * .35)}"></i>` : '').join('') : '', 'op1')}
-      ${tot(`${openName(O.ev.o)} ${gi.name}`, ` / ${O.ev.goal}명`, `<b>${O.ev.cum}</b>`, `${O.ev.no ? O.ev.no + '주차 · ' : ''}남은 수 ${O.ev.need}명`, O.ev.goal ? `<i style="flex:0 0 ${clamp(O.ev.cum / O.ev.goal * 100, 0, 100)}%"></i>` : '', 'op2')}</div></div>`;
+    <div class="hlow"><section class="cts"><h4>만남과 소모임<span>${R.teams.map(t => `<i class="t${t.no}"></i>${t.no}팀`).join('')}</span></h4>${rest.map(cnt).join('')}</section>
+      <section class="opb" data-k="bi"><h4>${bi.length === 1 ? openName(bi[0].k) + ' ' : '개강 '}진행 인원</h4><p class="opv">${O.bi.any ? `<b>${O.bi.total}</b>명` : '<b class="nil">–</b>'}</p>${bi.length === 1 && hist.length > 1 ? `<div class="opc">${hist.map(h => `<div class="${h.k === C.last ? 'now' : ''}" data-tip="${weekInfo(h.k).label}|${h.v}명"><b>${h.v}</b><i style="height:${(h.v / hm * 2.7).toFixed(2)}rem"></i><span>${weekInfo(h.k).n}주</span></div>`).join('')}</div>` : `<div class="opr">${bi.map(r => `<div><span>${openName(r.k)}</span><span class="ctk">${r.n ? `<i style="width:${(r.n / bm * 100).toFixed(1)}%"></i>` : ''}</span><b class="${r.n == null ? 'nil' : ''}">${r.n == null ? '–' : r.n}</b></div>`).join('')}</div>`}</section>
+      <section class="opb" data-k="ev"><h4>${openName(ev.o)} ${esc(gi.name)}</h4><p class="opv"><b>${ev.cum}</b>/ ${ev.goal}명</p>${ev.goal && Math.max(ev.goal, ev.cum) <= 40 ? `<div class="gx" style="--c:${ev.goal > 12 ? Math.ceil(ev.goal / 2) : Math.max(ev.goal, 5)}">${Array.from({ length: Math.max(ev.goal, ev.cum) }, (_, i) => `<i class="${i < ev.cum ? 'd' : ''}"></i>`).join('')}</div>` : `<span class="ctk"><i style="${wide(ev.goal ? ev.cum / ev.goal : 0)}"></i></span>`}<p class="opf">${ev.need ? `목표까지 ${ev.need}명` : '목표 달성'}${ev.no ? ` · ${ev.no}주차` : ''}</p></section></div></div>`;
 
-  // 2. 팀별: 같은 비율 네 개를 막대로(세로선 = 지역 전체), 그 아래 구역
-  const line = (name, r, reg, frac) => `<div class="tb" data-tip="${esc(name)}|${r == null ? '–' : p100(r) + '%'} · ${frac}${reg == null ? '' : `|지역 전체 ${p100(reg)}%`}"><span class="tbn">${esc(name)}</span><span class="tk3"><i style="width:${clamp(p100(r) || 0, 0, 100)}%"></i>${reg == null ? '' : `<em style="left:${clamp(p100(reg), 0, 100)}%"></em>`}</span><b class="${r == null ? 'nil' : ''}">${r == null ? '–' : `${p100(r)}<small>%</small>`}</b><small class="tf">${frac}</small></div>`;
-  const pole = (cls, z, name, Z, r, tip) => { const v = p100(r) || 0; return `<div class="zb ${cls}" data-tip="${z}구역 ${name}|${r == null ? '기입 전' : `${v}% · ${tip}`}"><i style="height:${clamp(v, 0, 100)}%"></i><b class="${r == null ? 'nil' : ''}" style="bottom:${clamp(v, 0, 100)}%">${r == null ? '–' : v}</b></div>`; };
-  const cards = R.teams.map(t => {
-    const u = T(t), n = t.zones.length, no = '기입 전', cells = f => t.zones.map(z => f(C.z[z], z)).join('');
-    return `<section class="tcd t${t.no}"><button type="button" class="zt t${t.no}" data-do="team:${t.no}" data-team="${t.no}"><b>${t.no}팀</b><span>${esc(t.lead.n)}</span>${u.touched ? '' : `<em>${no}</em>`}${icon('next')}</button>
-      <div class="tbs">${line('활동률', u.aRate, G.aRate, u.touched ? `${f1(u.aN)}/${u.in}명` : no)}
-        ${line(gi.name, u.touched ? u.gRate : null, G.gRate, u.touched ? `${f1(u.tool)}${u.hasGoal ? '/' + u.goal : ''}명` : no)}
-        ${line('심방률', u.vRate, G.vRate, u.touched ? `${u.v.size}/${u.in}명` : no)}
-        ${line('구역회의', meet(u, n), mR, u.touched ? `${u.zm1 || 0}/${n * u.weeks}` : no)}</div>
-      <div class="zz" style="--n:${n}"><span></span>${cells((Z, z) => `<div class="zh2"><b>${z}<span>구역</span></b><small>${esc(jangOf(R, z))}</small></div>`)}
-        <div class="zl ky"><span><i></i>활동률</span><span><i class="v"></i>심방률</span></div>${cells((Z, z) => `<div class="zp">${pole('a', z, '활동률', Z, Z.aRate, `활동 ${f1(Z.aN)}/${Z.base}명`)}${pole('v', z, '심방률', Z, Z.vRate, `받은 사람 ${Z.v.size}/${Z.base}명 · ${Z.vn}회`)}</div>`)}
-        ${cfg('items').map(i => `<div class="zl">${esc(i.name)}</div>${cells(Z => { const v = Z.r[i.id] || 0; return `<div class="zn${i === gi ? ' hi' : ''}${v ? ' on' : ''}">${Z.touched ? f1(v) : '–'}</div>`; })}`).join('')}
-        <div class="zl">구역회의</div>${cells(Z => `<div class="zn zmt${Z.m1 ? ' yes' : Z.m0 ? ' no' : ''}">${!Z.touched ? '–' : W ? `${Z.m1}/${Z.weeks}` : Z.m1 ? icon('check') : Z.m0 ? '✕' : '–'}</div>`)}</div></section>`;
-  }).join('');
+  // 2. 팀별: 같은 비율 네 개를 굵은 막대로 (세로선 = 지역 전체)
+  const line = (name, r, reg, frac, e = 0) => `<div class="tb" data-tip="${esc(name)}|${r == null ? '–' : p100(r) + '%'} · ${frac}${reg == null ? '' : `|지역 전체 ${p100(reg)}%`}"><span class="tbn">${esc(name)}<small>${frac}</small></span><b class="${r == null ? 'nil' : ''}">${r == null ? '–' : `${p100(r)}<small>%</small>`}</b><span class="tk3">${e > (r || 0) ? `<i class="e" style="${wide(e)}"></i>` : ''}<i style="${wide(r)}"></i>${reg == null ? '' : `<em style="left:${clamp(p100(reg), 0, 100)}%"></em>`}</span></div>`;
+  const tm = Math.max(1, ...R.teams.flatMap(t => rest.map(([i, k]) => T(t)[k][i.id] || 0)));
+  const teams = head('팀별 결과', '<i class="vln"></i>지역 전체<i class="sqk"></i>달성 예정') + `<div class="tcs" style="--t:${R.teams.length}">${R.teams.map(t => {
+    const u = T(t), n = t.zones.length, ok = u.touched;
+    return `<section class="tcd t${t.no}"><button type="button" class="zt t${t.no}" data-do="team:${t.no}" data-team="${t.no}"><b>${t.no}팀</b><span>${esc(t.lead.n)}</span>${ok ? '' : `<em>${no}</em>`}${icon('next')}</button>
+      <div class="tbs">${line('활동률', u.aRate, G.aRate, ok ? `${f1(u.aN)}/${u.in}명` : no)}
+        ${line(gi.name, ok ? u.gRate : null, G.gRate, ok ? `${f1(u.tool)}${u.hasGoal ? '/' + u.goal : ''}명 · 예정 ${u.exp}명` : no, ok && u.goal ? (u.tool + u.exp) / u.goal : 0)}
+        ${line('심방률', u.vRate, G.vRate, ok ? `${u.v.size}/${u.in}명` : no)}
+        ${line('구역회의', meet(u, n), mR, ok ? `${u.zm1 || 0}/${n * u.weeks}` : no)}</div>
+      <div class="tct">${rest.map(([i, k]) => { const v = u[k][i.id] || 0; return `<div><span>${esc(i.name)}</span><span class="tk3"><i style="width:${(v / tm * 100).toFixed(1)}%"></i></span><b class="${ok && v ? '' : 'nil'}">${ok ? f1(v) : '–'}</b></div>`; }).join('')}</div></section>`;
+  }).join('')}</div>`;
 
-  const seen = zs.filter(([z]) => C.z[z].touched).map(([z]) => z), low = f => [...seen].filter(z => f(z) != null).sort((a, b) => f(a) - f(b) || a - b).slice(0, 3);
+  // 3. 구역별: 숫자보다 그림. 한 구역 = 고리 두 겹 + 사람 모양
+  const cols = Math.max(...R.teams.map(t => t.zones.length));
+  const met = Z => !Z.touched ? '' : W ? `<span class="zqm${Z.m1 === Z.weeks ? ' yes' : ''}">회의 ${Z.m1}/${Z.weeks}</span>` : `<span class="zqm${Z.m1 ? ' yes' : ' no'}">회의 ${Z.m1 ? icon('check') : icon('close')}</span>`;
+  const zone = (z, t) => {
+    const Z = C.z[z], ok = Z.touched, say = ok ? `활동률 ${p100(Z.aRate)}%, 심방률 ${p100(Z.vRate)}%, ${items.map(i => `${i.name} ${f1(Z.r[i.id] || 0)}${i.unit}`).join(', ')}, 구역회의 ${W ? `${Z.m1}/${Z.weeks}` : Z.m1 ? '진행' : '미진행'}` : no;
+    return `<button type="button" class="zq t${t.no}${ok ? '' : ' off'}" data-z="${z}" data-do="team:${t.no}" data-team="${t.no}" aria-label="${z}구역 ${say}" data-tip="${z}구역 ${esc(jangOf(R, z))}|${ok ? `활동 ${f1(Z.aN)}/${Z.base}명|심방받은 사람 ${Z.v.size}/${Z.base}명 · ${Z.vn}회` : no}">
+      <span class="hr">${coreHTML(Z.aRate, Z.vRate)}<span class="zqn"><b>${z}</b><small>구역</small></span></span>
+      <span class="zqb"><span class="zqh"><span>${esc(jangOf(R, z))}</span>${met(Z)}</span>${ok ? `<span class="zqr"><i></i><b>${p100(Z.aRate) ?? '–'}</b>%<span>활동</span></span><span class="zqr v"><i></i><b>${p100(Z.vRate) ?? '–'}</b>%<span>심방</span></span>
+        ${items.slice().sort((a, b) => (b === gi) - (a === gi)).map(i => `<span class="zqp${i === gi ? ' d' : ''}" data-i="${i.id}"><small>${esc(i.name)}</small><span>${pplHTML(Z.r[i.id] || 0)}</span></span>`).join('')}` : `<em>${no}</em>`}</span></button>`;
+  };
+  const lone = R.teams.find(t => t.zones.length < cols);
+  const key = `<div class="zkey"><span class="hr">${coreHTML(.7, .45)}</span><dl><div><dt><i></i></dt><dd>바깥 고리<b>활동률</b></dd></div><div class="v"><dt><i></i></dt><dd>안쪽 고리<b>심방률</b></dd></div><div class="d"><dt>${PPL}</dt><dd>색칠한 사람<b>${esc(gi.name)}</b></dd></div>${items.filter(i => i !== gi).slice(0, 1).map(i => `<div><dt>${PPL}</dt><dd>테두리 사람<b>${esc(i.name)}</b></dd></div>`).join('')}</dl></div>`;
+  const zones = head('구역별 결과', lone ? '' : `<svg class="kr2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><circle class="v" cx="12" cy="12" r="4.8"/></svg>바깥 고리 활동률 · 안쪽 고리 심방률`) +
+    `<div class="zrw" style="--c:${cols}">${R.teams.map(t => `<div class="zrt t${t.no}"><button type="button" data-do="team:${t.no}" data-team="${t.no}"><b>${t.no}팀</b><span>${esc(t.lead.n)}</span></button>${t.zones.map(z => zone(z, t)).join('')}${t === lone ? key : ''}</div>`).join('')}</div>`;
+
+  // 구역 비교: 높은 순으로 줄 세운 막대 (세로선 = 지역 전체)
+  const all = zs.map(([z, t]) => ({ z, t, Z: C.z[z] })), rank = f => all.slice().sort((a, b) => (f(b.Z) ?? -1) - (f(a.Z) ?? -1) || a.z - b.z);
+  const bars = (key, h, f, reg, cls = '') => `<section class="rkb ${cls}" data-k="${key}"><h4>${h}</h4><div class="rkr">${rank(f).map(({ z, t, Z }) => { const r = f(Z); return `<div class="t${t.no}" data-z="${z}"><span>${z}구역</span><span class="tk3"><i style="${wide(r)}"></i></span><b class="${r == null ? 'nil' : ''}">${r == null ? '–' : `${p100(r)}<small>%</small>`}</b></div>`; }).join('')}${reg == null ? '' : `<em style="--p:${clamp(p100(reg), 0, 100)}"></em>`}</div></section>`;
+  const pi = planItem(), many = Z => (Z.r[gi.id] || 0) + (pi ? Z.r[pi.id] || 0 : 0), zm = Math.max(1, ...all.map(x => many(x.Z)));
+  const both = `<section class="rkb" data-k="tool"><h4>${esc(gi.name)}${pi ? `<span><i class="sqk d"></i>달성<i class="sqk"></i>${esc(pi.name)}</span>` : ''}</h4><div class="rkr">${all.slice().sort((a, b) => (b.Z.r[gi.id] || 0) - (a.Z.r[gi.id] || 0) || many(b.Z) - many(a.Z) || a.z - b.z).map(({ z, t, Z }) => { const d = Z.r[gi.id] || 0, e = many(Z) - d; return `<div class="t${t.no}" data-z="${z}" data-tip="${z}구역|${esc(gi.name)} ${f1(d)}명${pi ? `|${esc(pi.name)} ${f1(e)}명` : ''}"><span>${z}구역</span><span class="tk3 tk4">${d ? `<i style="width:${(d / zm * 100).toFixed(1)}%">${inBar(d, zm)}</i>` : ''}${e ? `<i class="e" style="width:${(e / zm * 100).toFixed(1)}%">${inBar(e, zm)}</i>` : ''}</span></div>`; }).join('')}</div></section>`;
+  const comp = head('구역 비교', '높은 순<i class="vln"></i>지역 전체') + `<div class="rks">${bars('act', '활동률', Z => Z.aRate, G.aRate)}${bars('care', '심방률', Z => Z.vRate, G.vRate, 'v')}${both}</div>`;
+
+  const notes = [];
+  R.teams.forEach(t => { T(t).notes.forEach(x => notes.push([`${t.no}팀`, x, t.no])); t.zones.forEach(z => C.z[z].notes.forEach(x => notes.push([`${z}구역`, x, t.no]))); });
+  const memo = notes.length ? head('특이사항', `${notes.length}건`) + `<ul class="nbx">${notes.map(([a, x, t]) => `<li class="t${t}"><b>${a}</b><p>${weekTag(C, x.w)}${oneLine(x.x)}</p></li>`).join('')}</ul>` : '';
+  const far = sum(notes, x => 2 + Math.ceil(x[1].x.length / 40)) > 16;      // 글이 길면 인쇄할 때 따로 한 장
+
+  const body = ui.stable ? sumLook(C, notes) : `<div class="flow">${sec(0, 0, region, 's-r')}${sec(1, 1, teams, 's-t')}${sec(2, 2, zones, 's-z')}${sec(3, 2, comp, `s-c${memo && !far ? ' part' : ''}`)}${memo ? sec(4, 2, memo, `s-n${far ? ' far' : ''}`) : ''}</div>`;
+  return `<div class="sumwrap${ui.stable ? ' tbl' : ''}"><header class="sh"><div><p>${APP.org} 지역장 ${esc(R.leaders[0]?.n || '')}</p><h2>지역 전체 결과<span>${C.label}</span></h2></div>
+      ${ui.stable ? '' : `<nav class="cnav" aria-label="이 장 안에서 이동">${['지역', '팀', '구역'].map((n, i) => `<button type="button" data-do="sec:${i}" aria-pressed="${ui.sec === i}">${n}</button>`).join('')}</nav>`}
+      <div class="sa">${missText(C) ? `<span class="miss">${missText(C)}</span>` : ''}<div class="seg" role="group" aria-label="보는 방식"><button type="button" data-do="stable:0" aria-pressed="${!ui.stable}">그림</button><button type="button" data-do="stable:1" aria-pressed="${ui.stable}">표</button></div><button type="button" class="btn line sm" data-do="trend">${icon('trend')}추이 보기</button><button type="button" class="btn line sm" data-do="copy">${icon('copy')}글로 복사</button><button type="button" class="btn line sm hide-p" data-do="print">${icon('print')}인쇄</button></div></header>
+    ${body}</div>`;
+}
+/* 표 보기: 표 + 챙겨볼 곳 + 특이사항 */
+function sumLook(C, notes) {
+  const { R } = C, G = C.region, W = C.month, T = t => C.t[t.no];
+  const seen = zonesOf(R).filter(([z]) => C.z[z].touched).map(([z]) => z), low = f => [...seen].filter(z => f(z) != null).sort((a, b) => f(a) - f(b) || a - b).slice(0, 3);
   const chip = (z, v) => `<span class="cp t${teamOf(R, z).no}"><b>${z}구역</b>${v}</span>`;
   const look = [];
   if (C.miss.length) look.push(['기입 전', C.miss.map(n => `<span class="cp t${n}"><b>${n}팀</b></span>`).join('')]);
@@ -1918,15 +2093,9 @@ function pageSum(C) {
     look.push(['심방률 낮은 순', low(z => C.z[z].vRate).map(z => chip(z, p100(C.z[z].vRate) + '%')).join('')]);
     look.push([W ? '구역회의 빠진 주' : '구역회의 미진행', nm.length ? nm.map(z => chip(z, W ? `${C.z[z].weeks - C.z[z].m1}회` : '')).join('') : '<span class="none">없음</span>']);
   }
-  const notes = [];
-  R.teams.forEach(t => { T(t).notes.forEach(x => notes.push([`${t.no}팀`, x, t.no])); t.zones.forEach(z => C.z[z].notes.forEach(x => notes.push([`${z}구역`, x, t.no]))); });
-  const far = sum(notes, x => 1 + Math.ceil(x[1].x.length / 18)) > 20;      // 특이사항이 길면: 칸을 넓히고, 인쇄에서는 다음 장으로
-  const lookBox = `<section class="look"><h3>챙겨볼 곳</h3>${look.length ? `<dl>${look.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '<p class="empty">팀 기입이 들어오면 자동으로 나옵니다</p>'}</section>`;
-  const noteBox = `<section class="look nts ${far ? 'many far' : notes.length > 6 ? 'many' : notes.length && notes.length < 5 ? fit(notes.map(x => x[1].x + '                    ')) : ''}"><h3>특이사항${notes.length ? `<small>${notes.length}건</small>` : ''}</h3>${notes.length ? `<ul>${notes.map(([a, x, t]) => `<li class="t${t}"><b>${a}</b><p>${weekTag(C, x.w)}${oneLine(x.x)}</p></li>`).join('')}</ul>` : '<p class="empty">없음</p>'}</section>`;
-  const body = ui.stable ? `<div class="tw">${sumTable(C)}</div><div class="two">${lookBox}${noteBox}</div>` : `${hero}<div class="tsh"><h3>팀별 결과</h3><span><i></i>세로선은 지역 전체</span></div><div class="tcs${notes.length ? far ? ' memo far' : ' memo' : ''}" style="--t:${R.teams.length}">${cards}${notes.length ? noteBox : ''}</div>`;
-  return `<div class="sumwrap${ui.stable ? ' tbl' : ''}"><header class="sh"><div><p>${APP.org} 지역장 ${esc(R.leaders[0]?.n || '')}</p><h2>지역 전체 결과<span>${C.label}</span></h2></div>
-      <div class="sa">${missText(C) ? `<span class="miss">${missText(C)}</span>` : ''}<div class="seg" role="group" aria-label="보는 방식"><button type="button" data-do="stable:0" aria-pressed="${!ui.stable}">그림</button><button type="button" data-do="stable:1" aria-pressed="${ui.stable}">표</button></div><button type="button" class="btn line sm" data-do="trend">${icon('trend')}추이 보기</button><button type="button" class="btn line sm" data-do="copy">${icon('copy')}글로 복사</button><button type="button" class="btn line sm hide-p" data-do="print">${icon('print')}인쇄</button></div></header>
-    ${body}</div>`;
+  const long = sum(notes, x => 1 + Math.ceil(x[1].x.length / 18)) > 20;
+  return `<div class="tw">${sumTable(C)}</div><div class="two"><section class="look"><h3>챙겨볼 곳</h3>${look.length ? `<dl>${look.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : '<p class="empty">팀 기입이 들어오면 자동으로 나옵니다</p>'}</section>
+    <section class="look nts ${long ? 'many far' : notes.length > 6 ? 'many' : notes.length && notes.length < 5 ? fit(notes.map(x => x[1].x + '                    ')) : ''}"><h3>특이사항${notes.length ? `<small>${notes.length}건</small>` : ''}</h3>${notes.length ? `<ul>${notes.map(([a, x, t]) => `<li class="t${t}"><b>${a}</b><p>${weekTag(C, x.w)}${oneLine(x.x)}</p></li>`).join('')}</ul>` : '<p class="empty">없음</p>'}</section></div>`;
 }
 /* 표로 보기: 행 = 항목, 열 = 지역 · 팀 · 구역 */
 function sumTable(C) {
@@ -2024,8 +2193,8 @@ function viewTeam() {
     rail = `<h3>팀 전체</h3>
       <div class="gl"><div class="cnt"><span>이번 주 ${esc(gi.name)} 목표</span>${stepper(`t/${t.no}/goal`, tw.goal, '목표', { ph: '미정' })}</div>
         <div class="cnt auto"><span>달성<small>구역 합계</small></span><b>${f1(T.tool || 0)}</b></div>
-        <div class="cnt"><span>달성 예정 인원</span>${stepper(`t/${t.no}/exp`, tw.exp, '달성 예정 인원')}</div>
-        ${goalHTML(T.tool || 0, tw.exp || 0, tw.goal || 0)}<p class="gs">${tw.goal ? (left ? `목표까지 ${left}명 남았습니다` : '목표를 달성했습니다') : '목표를 넣으면 달성률이 계산됩니다'}</p></div>
+        ${planItem() ? `<div class="cnt auto"><span>달성 예정 인원<small>${esc(planItem().name)} ${planSum(W, t) || !tw.exp ? '합계' : '을 넣기 전에 적은 값'}</small></span><b>${expOf(W, t)}</b></div>` : `<div class="cnt"><span>달성 예정 인원</span>${stepper(`t/${t.no}/exp`, tw.exp, '달성 예정 인원')}</div>`}
+        ${goalHTML(T.tool || 0, expOf(W, t), tw.goal || 0)}<p class="gs">${tw.goal ? (left ? `목표까지 ${left}명 남았습니다` : '목표를 달성했습니다') : '목표를 넣으면 달성률이 계산됩니다'}</p></div>
       ${area(`t/${t.no}/plan`, tw.plan, '달성 예정 방안', '누구를 언제 어떻게 연결할지', 4)}${area(`t/${t.no}/sn`, tw.sn, '소모임 · 지인 메모 (선택)', '운영 중인 소모임, 다음 만남', 2)}
       <div class="me"><span>${t.no}팀 팀장 ${esc(t.lead.n)}</span>${lead('a', '활동함')}</div>`;
   } else if (tab === 'care') {
@@ -2236,7 +2405,7 @@ function makeDemo() {
         if (rnd() < (w ? .1 : .28)) Z.n = notes[ri(0, notes.length - 1)];
       });
       [['a', .85], ['g', .7], ['v', .3]].forEach(([f, q]) => { if (rnd() < q) W[f][t.lead.i] = f === 'a' ? 1 : many(); });
-      W.t[t.no] = { goal: 2, exp: ri(0, 2), plan: plans[ti], m: rnd() < .8 ? 1 : 0, done: day(k).getTime() + 6 * 864e5 + 9 * 36e5 };
+      W.t[t.no] = { goal: 2, exp: planSum(W, t), plan: plans[ti], m: rnd() < .8 ? 1 : 0, done: day(k).getTime() + 6 * 864e5 + 9 * 36e5 };
     });
     R.leaders.forEach(p => { if (rnd() < .8) W.a[p.i] = 1; if (rnd() < .6) W.g[p.i] = many(); });
     W.b = { o: { [addMonths(monthOf(ui.week), 1)]: { n: [6, 7, 9, 9, 11, 12, 14, 15, 17, 18][9 - w] } }, done: day(k).getTime() + 6 * 864e5 + 8 * 36e5 };
@@ -2285,6 +2454,7 @@ function render(dir = 0) {
     paint(stage, viewGate()); return;
   }
   const p = PAGES[ui.page], main = p.id === 'main', key = ui.view === 'trend' ? 'trend' : p.id;
+  if (shown !== key) { ui.sec = 0; ui.seen = 1; flowTo = null; }
   document.body.className = [key === 'main' ? 'v-main' : 'v-page', key === 'trend' ? 'v-trend' : '', ui.view === 'team' || ui.view === 'lead' ? 'has-over' : '', demo() ? 'is-demo' : '', ui.mode === 'month' ? 'is-month' : ''].join(' ');
   paintTop();
   const C = key === 'trend' ? null : context();
@@ -2293,7 +2463,7 @@ function render(dir = 0) {
   const foot = key === 'trend' || main ? '' : `<div class="foot"><button type="button" data-do="prev" aria-label="이전 장">${icon('prev')}</button><span>${ui.page} / ${PAGES.length - 1}<b>${p.title}</b></span><button type="button" data-do="next" aria-label="다음 장"${ui.page < PAGES.length - 1 ? '' : ' disabled'}>${icon('next')}</button></div>`;
   paint(stage, `<section class="page p-${key}" data-key="${key}">${html}</section>${rails}${foot}`);
   if (shown !== key) {
-    const el = $('.page', stage); el.scrollTop = 0;
+    const el = $('.page', stage); el.scrollTop = 0; const fl = $('.flow', el); if (fl) fl.scrollTop = 0;
     if (shown && dir && !calm()) el.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
     shown = key;
   }
@@ -2331,6 +2501,33 @@ function goPage(i) {
   if (fromMain) unroll(fromMain);
 }
 const next = () => goPage(ui.page + 1), prev = () => goPage(ui.page - 1);
+/* 마지막 장만 아래로 내려가며 봄: 지역 → 팀 → 구역 (휴대폰은 화면 자체가 내려감) */
+let flowTo = null, flowT = 0;
+const flowBox = () => ui.view === 'deck' && PAGES[ui.page].id === 'sum' && !ui.stable ? $(phone() ? '#stage .page' : '#stage .flow') : null;
+const flowTops = box => $$('.sec', box).map((s, i) => ({ s, y: i === 0 ? 0 : Math.max(0, Math.min(Math.round(s.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop), box.scrollHeight - box.clientHeight)) }));
+function flowMove(box, y) {
+  flowTo = y; clearTimeout(flowT); flowT = setTimeout(() => { flowTo = null; }, 900);
+  box.scrollTo({ top: y, behavior: calm() ? 'auto' : 'smooth' });
+}
+function flowStep(d) {
+  const box = flowBox(); if (!box) return false;
+  const at = flowTo ?? box.scrollTop, end = box.scrollHeight - box.clientHeight, ys = flowTops(box).map(x => x.y);
+  const to = d > 0 ? ys.find(y => y > at + 12) ?? (at < end - 2 ? Math.min(end, at + box.clientHeight * .8) : null) : [...ys].reverse().find(y => y < at - 12) ?? null;
+  if (to == null) return false;
+  flowMove(box, to); return true;
+}
+/* 지금 보이는 묶음을 위 단추에 표시. 처음 보이는 묶음의 그래프는 그때 차오름 */
+document.addEventListener('scroll', e => {
+  const box = flowBox(); if (!box || e.target !== box) return;
+  const list = flowTops(box), h = box.clientHeight, top = box.scrollTop, end = top >= box.scrollHeight - h - 2;
+  let k = 0; list.forEach((x, i) => { if (x.y <= top + h * .45) k = i; }); if (end) k = list.length - 1;
+  ui.sec = +list[k].s.dataset.sec;
+  $$('.cnav button').forEach((b, i) => b.setAttribute('aria-pressed', i === ui.sec));
+  list.forEach((x, i) => { if (i >= ui.seen && x.s.getBoundingClientRect().top - box.getBoundingClientRect().top < h * .75) { ui.seen = i + 1; $$('.sec', box).slice(0, ui.seen).forEach(s => s.classList.add('seen')); } });
+}, true);
+/* 바깥 여백에서 굴려도 내려감 */
+document.addEventListener('wheel', e => { const box = flowBox(); if (box && !phone() && !e.ctrlKey && !box.contains(e.target)) box.scrollTop += e.deltaY * (e.deltaMode ? 32 : 1); }, { passive: true });
+['wheel', 'pointerdown', 'touchstart'].forEach(n => document.addEventListener(n, () => { flowTo = null; }, { passive: true, capture: true }));
 function shift(n) {
   if (ui.mode === 'month') { ui.month = addMonths(ui.month, n); ui.week = weeksOfMonth(ui.month).filter(hasData).pop() || weeksOfMonth(ui.month)[0]; }
   else { ui.week = addWeeks(ui.week, n); ui.month = monthOf(ui.week); }
@@ -2342,7 +2539,7 @@ function zoomFrom(rect, open) {
   const a = { transform: `translate(${rect.left}px,${rect.top}px) scale(${rect.width / innerWidth},${rect.height / innerHeight})`, opacity: 0 }, b = { transform: 'none', opacity: 1 };
   return over.animate(open ? [a, { opacity: 1, offset: .4 }, b] : [b, { opacity: 1, offset: .45 }, a], { duration: open ? 440 : 300, easing: 'cubic-bezier(.22,.8,.2,1)' });
 }
-const unitRect = no => ($(`#stage [data-panel="${no}"]`) || $(`#stage button[data-team="${no}"]`))?.getBoundingClientRect();
+const unitRect = no => [...$$(`#stage [data-panel="${no}"]`), ...$$(`#stage button[data-team="${no}"]`)].map(e => e.getBoundingClientRect()).find(r => r.width && r.bottom > 60 && r.top < innerHeight - 40);
 function openOver(view, no, tab, el) {
   const rect = view === 'team' ? unitRect(no) : el?.getBoundingClientRect?.();
   if (view === 'team') { ui.team = no; ui.tab = tab || ({ care: 'care', etc: 'etc' }[PAGES[ui.page].sec] || 'ev'); }
@@ -2428,7 +2625,8 @@ const ACT = {
   brush(k) { ui.brush = k; render(); },
   full: () => document.fullscreenElement ? document.exitFullscreen() : fullOn(),
   trend() { ui.view = ui.view === 'trend' ? 'deck' : 'trend'; if (ui.view === 'trend') { $('#over').hidden = true; } hash(ui.view === 'trend' ? 'trend' : 'p' + (ui.page + 1)); render(1); },
-  tmode(m) { ui.tmode = m; render(); }, ttable() { ui.ttable = !ui.ttable; render(); }, stable(v) { ui.stable = v === '1'; render(); },
+  tmode(m) { ui.tmode = m; render(); }, ttable() { ui.ttable = !ui.ttable; render(); }, stable(v) { ui.stable = v === '1'; ui.sec = 0; ui.seen = 1; render(); },
+  sec(i) { const box = flowBox(), x = box && flowTops(box).find(x => x.s.dataset.sec === i); if (x) flowMove(box, x.y); },
   set: () => openSet(), settab(k) { SET.tab = k; SET.msg = ''; SET.draft = null; paintSet(); }, setclose: closeSet,
   print: () => window.print(),
   copy: () => copyText(sumText(), '결과를 글로 복사했습니다'),
@@ -2588,7 +2786,8 @@ document.addEventListener('keydown', e => {
   if (typingNow) { if (e.key === 'Enter' && el.dataset.num !== undefined) el.blur(); return; }
   if (e.key === 'f' || e.key === 'F' || e.key === 'ㄹ') { ACT.full(); return; }
   if (ui.view !== 'deck') return;
-  if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp'].includes(e.key) && flowBox()) { e.preventDefault(); if (!flowStep(/Down/.test(e.key) ? 1 : -1) && e.key === 'PageUp') prev(); }
+  else if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
   else if (e.key === 'Home') goPage(0);
   else if (e.key === 'End') goPage(PAGES.length - 1);
